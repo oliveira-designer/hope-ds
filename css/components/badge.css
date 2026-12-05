@@ -1,0 +1,59 @@
+/* Hope DS: css/components/badge.css
+   Split from css/components.css on 2026-11-20 (D-18). No selector, declaration or rule order changed.
+   Edit this file, then run: npm run css:build */
+
+/* ----------------------------------------------------------
+   BADGES
+   ---------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-medium);
+  padding: var(--space-1) var(--space-3);  /* Figma: 4px 12px */
+  border-radius: var(--radius-pill);
+  line-height: var(--lh-160);                         /* Figma: 160%, one line is 29px high */
+}
+
+.badge--neutral {
+  background-color: var(--color-bg-alt);
+  color: var(--color-text-2);
+  border: var(--border-thin);
+  /* The stroke is drawn inside the box in Figma, so the border is discounted from the padding
+     (rule: DESIGN.md, Shapes, "Borda dentro da caixa"). Box = 28.8px high, as the other styles. */
+  padding: calc(var(--space-1) - var(--border-width-normal)) calc(var(--space-3) - var(--border-width-normal));
+}
+
+.badge--anchor {
+  background-color: var(--color-bg-brand-secondary);
+  color: var(--color-text-brand-secondary);
+}
+
+.badge--solar {
+  background-color: var(--color-bg-accent-secondary);
+  color: var(--color-text-accent-default);
+}
+
+/* Success (12% in Light) and Danger (10% in Light) get their alpha from the Figma
+   tokens, which are solid in Dark. */
+.badge--success {
+  background-color: var(--color-bg-positive-secondary);
+  color: var(--color-text-positive-default);
+}
+
+.badge--danger {
+  background-color: var(--color-bg-danger-secondary);
+  color: var(--color-text-danger-default);
+}
+
+/* Small (Figma Size=Small): 11px Body xs Medium at 160%, space-1 vertical and space-2 horizontal. Medium is 29 high, Small 26.
+   Neutral draws its 1px stroke inside the box, so the border is discounted again (D-23). */
+.badge--sm {
+  font-size: var(--fs-body-xs);
+  padding: var(--space-1) var(--space-2);
+}
+
+.badge--neutral.badge--sm {
+  padding: calc(var(--space-1) - var(--border-width-normal)) calc(var(--space-2) - var(--border-width-normal));
+}

@@ -1,0 +1,513 @@
+/* ============================================================
+   HOPE DESIGN SYSTEM — tokens.css
+   v2.24.0 · December 2026
+   Source of truth: Figma Foundation for VALUES; DESIGN.md
+   for prose and rules (GOVERNANCE.md §7)
+   ============================================================ */
+
+:root {
+  /* ----------------------------------------------------------
+     COLORS — Solar Family
+     Warm, luminous, hopeful
+     ---------------------------------------------------------- */
+  --color-aurora:   #FEF8E0;
+  --color-daybreak: #FAE19A;
+  --color-solar:    #F5C842; /* ★ BRAND ACCENT */
+  --color-amber:    #C49A1F;
+  --color-dusk:     #8B6914;
+
+  /* ----------------------------------------------------------
+     COLORS — Anchor Family
+     Cool, precise, structural
+     ---------------------------------------------------------- */
+  --color-sky:      #E8F0F9;
+  --color-tide:     #8CB4E0;
+  --color-anchor:   #1C5FA8; /* ★ BRAND ACCENT */
+  --color-deep:     #144278;
+  --color-abyss:    #1A1A2E;
+
+  /* ----------------------------------------------------------
+     COLORS — Neutrals
+     ---------------------------------------------------------- */
+  --color-cloud:       #FFFFFF;
+  --color-surface:     #F7F7F9;
+  --color-border-base: #E2E2E8;
+  --color-muted:       #5F5F6E; /* adjusted for WCAG AA */
+  --color-shadow:      #3D3D45;
+  --color-ink:         #0D0D0F;
+
+  /* ----------------------------------------------------------
+     COLORS — Functional
+     ---------------------------------------------------------- */
+  --color-success:      #4A9F6B;
+  --color-bg-positive-secondary: rgba(74, 159, 107, 0.12);  /* 8.6:1 on white */
+  --color-warning:      #C47A1F;  /* Functional primitive only. The Warning component family uses Solar (13/11/2026) */
+  --color-error:        #B83434;
+  --color-bg-danger-secondary:   rgba(184, 52, 52, 0.10);   /* 8.3:1 on white */
+  --color-bg-accent-tertiary:  var(--color-aurora);        /* 9.1:1 on white */
+  --color-info:        #634590;
+  --color-celebrate:   #F5A8C0;
+
+  /* Contrast variants (Figma Foundation v2.2): same hue as the
+     functional color, adjusted so text passes WCAG 1.4.3 (4.5:1). */
+  --color-success-deep: #2A7347;  /* success text on light: 5.77:1 on white */
+  --color-warning-deep: #94540A;  /* warning text on light: 5.94:1 on white */
+  --color-error-light:  #F28585;  /* error text/border on dark: 6.88:1 on abyss */
+  --color-info-light:   #B89EDB;  /* info text on dark: 7.3:1 on abyss */
+  --color-error-deep:   #7a2020;  /* Destructive hover fill (Figma Core, Button) */  /* TODO dark mode */
+
+  /* ----------------------------------------------------------
+     COLORS — Night Family (dark-mode ramp)
+     ---------------------------------------------------------- */
+  --color-night-800:          #242438;
+  --color-night-700:          #2E2E40;
+  --color-night-600:          #4A4A60;
+  --color-night-400:          #9090A8;
+  --color-night-300:          #B4B4C8;
+  --color-night-accent-hover: #FFD96B;
+  --color-night-aurora-soft:  #2A2618;
+  --color-night-success-soft: #162418;
+  --color-night-error-soft:   #261616;
+  --color-night-500:          #69697E;  /* disabled text/icon/stroke and control outline in dark mode */
+  --color-night-warning-soft: #2A1E10;
+  --color-night-info-soft:    #1E182A;
+
+  /* ----------------------------------------------------------
+     SURFACES — Light mode (default)
+     ---------------------------------------------------------- */
+  --color-bg:            var(--color-cloud);
+  --color-bg-alt:        var(--color-surface);
+  --color-bg-inverse:    var(--color-abyss);
+  --color-border:        var(--color-border-base);
+  --color-border-strong: var(--color-muted);
+  --color-border-input:  var(--color-night-400);  /* Figma Border/Utilities/Input: 3.12:1 on white (WCAG 1.4.11); --color-border is 1.29:1 */
+  --color-text-1:        var(--color-ink);
+  --color-text-2:        var(--color-shadow);
+  --color-text-3:        var(--color-muted);
+  --color-text-inverse:  var(--color-cloud);
+  --color-text-brand-default:          var(--color-anchor);
+  --color-text-brand-hover:    var(--color-deep);
+  --color-border-focus-ring:    var(--color-anchor);
+  --color-accent:               var(--color-anchor);
+
+  /* ----------------------------------------------------------
+     STATE + STATUS TOKENS — Light mode (Figma Foundation v2.2)
+     Disabled comes from tokens, never from opacity.
+     ---------------------------------------------------------- */
+  --color-bg-disabled-default:       var(--color-border-base);
+  --color-text-disabled-default:     var(--color-night-400);
+  --color-text-disabled-inverse:  var(--color-night-400);
+  --color-border-disabled-default:   var(--color-border-base);
+
+  --color-bg-scrim: rgba(13, 13, 15, 0.5);  /* behind modals/drawers; not the glass overlay */
+  --color-bg-scrim-strong: rgba(13, 13, 15, 0.88);  /* image focus (Lightbox); same in light and dark. Use this token, never write the rgba by hand. */
+
+  /* Warning is in the Solar family (Figma, 13/11/2026). Dusk on Aurora is 4.78:1.
+     Amber on Aurora is about 2.5:1: accepted, the border is decorative. */
+  --color-bg-warning-default:       var(--color-solar);
+  --color-bg-warning-secondary:  var(--color-aurora);
+  --color-text-warning-default:     var(--color-dusk);
+  --color-text-warning-inverse:  var(--color-ink);
+  --color-border-warning-default:   var(--color-amber);
+
+  --color-bg-info-default:          var(--color-info);
+  --color-bg-info-secondary:     rgba(99, 69, 144, 0.10);
+  --color-text-info-default:        var(--color-info);
+  --color-text-info-inverse:     var(--color-cloud);
+  --color-border-info-default:      var(--color-info);
+
+  --color-text-positive-default:     var(--color-success-deep);
+  --color-text-danger-default:       var(--color-error);
+  --color-border-positive-default:   var(--color-success);
+  --color-border-danger-default:     var(--color-error);
+
+  /* ----------------------------------------------------------
+     ICON COLOR — Figma "Hope · Icon" / Icon/Color (10 modes).
+     Each role aliases a semantic text token, so dark mode follows
+     automatically. Icons still inherit currentColor by default;
+     use .icon--<role> (css/components/icon.css) to pick a role.
+     ---------------------------------------------------------- */
+  --icon-color-default:     var(--color-text-1);
+  --icon-color-secondary:   var(--color-text-2);
+  --icon-color-tertiary:    var(--color-text-3);
+  --icon-color-neutral:     var(--color-text-neutral-default);  /* Figma mode "Neutral" (was "On Neutral") */
+  --icon-color-brand-hover: var(--color-text-brand-hover);
+  --icon-color-disabled:    var(--color-text-disabled-default);
+  --icon-color-danger:      var(--color-text-danger-default);
+  --icon-color-positive:    var(--color-text-positive-default);
+  --icon-color-warning:     var(--color-text-warning-default);
+  --icon-color-info:        var(--color-text-info-default);
+
+  /* ----------------------------------------------------------
+     COMPONENT TOKENS — Light mode (default)
+     ---------------------------------------------------------- */
+  --color-bg-neutral-default:     var(--color-ink);
+  --color-bg-neutral-hover:       var(--color-shadow);
+  --color-text-neutral-default:   var(--color-cloud);
+
+  --color-bg-brand-secondary:     var(--color-sky);
+  --color-bg-brand-tertiary:      rgba(232, 240, 249, 0.40);  /* Sky at 40%. Reserved: no component uses it yet */
+  --color-text-brand-secondary:   var(--color-deep);
+
+  --color-bg-accent-secondary:    var(--color-aurora);
+  --color-text-accent-default:  var(--color-dusk);
+
+  --color-bg-neutral-secondary:   var(--color-night-800);  /* was Surface; Foundation rename 2026-11-20 */
+  --color-text-neutral-secondary: var(--color-night-300);  /* was Muted; Foundation rename 2026-11-20 */
+
+  --color-bg-brand-strong:        var(--color-abyss);
+  --color-border-accent-default:   var(--color-solar);
+  --color-text-brand-strong-inverse:   var(--color-cloud);
+
+  --color-bg-icon-chip: var(--color-sky);
+
+  /* ----------------------------------------------------------
+     FOUNDATION RENAME 2026-11-20 — new semantic tokens
+     Grammar: Property/Role/Level[ Modifier]. Level: Default, Secondary,
+     Tertiary, Strong. Inverse = text/icon/border on the role's contrasting
+     fill. Values below are the Light value; dark mode is parked, so the
+     dark block does not override them yet unless stated.
+     ---------------------------------------------------------- */
+  /* Neutral */
+  --color-bg-neutral-tertiary:    var(--color-night-700);  /* TODO dark mode */
+  --color-bg-neutral-inverse:     #ffffff;
+  --color-text-neutral-tertiary:  var(--color-night-400);  /* TODO dark mode */
+  --color-text-neutral-inverse:   #0d0d0f;
+  --color-border-neutral-default: var(--color-night-700);  /* TODO dark mode */
+  --color-border-neutral-strong:  var(--color-night-500);  /* TODO dark mode */
+
+  /* Brand. Light and Dark values from the Foundation snapshot of 2026-11-20 (dark overrides in [data-theme="dark"]) */
+  --color-bg-brand-default:       var(--color-anchor);
+  --color-bg-brand-hover:         var(--color-deep);
+  --color-text-brand-inverse:     var(--color-cloud);
+
+  /* Accent */
+  --color-bg-accent-default:      var(--color-solar);
+  --color-bg-accent-hover:        var(--color-amber);
+  --color-text-accent-inverse:    var(--color-ink);
+
+  /* Danger and Positive */
+  --color-bg-danger-default:      var(--color-error);
+  --color-bg-danger-hover:        var(--color-error-deep); /* TODO dark mode */
+  --color-text-danger-inverse:    var(--color-cloud);
+  --color-bg-positive-default:    var(--color-success);
+  --color-text-positive-inverse:  var(--color-cloud);
+
+  /* Focus ring (outline, all interactive components) */
+  --focus-ring-width: 2px;
+  --focus-ring-gap:   2px;
+
+  /* ----------------------------------------------------------
+     DEPRECATED ALIASES (2026-11, remove in a later MAJOR).
+     Old names keep working and point at the new names. Do not use them in
+     new code. Defined only in :root: the dark block overrides the new names
+     on the same element, so the aliases follow dark mode.
+     ---------------------------------------------------------- */
+  --color-text-on-neutral:           var(--color-text-neutral-default);       /* deprecated 2026-11, use --color-text-neutral-default */
+  --color-text-brand-primary:        var(--color-text-brand-default);         /* deprecated 2026-11, use --color-text-brand-default */
+  --color-text-brand-primary-hover:  var(--color-text-brand-hover);           /* deprecated 2026-11, use --color-text-brand-hover */
+  --color-text-on-brand-strong:      var(--color-text-brand-strong-inverse);  /* deprecated 2026-11, use --color-text-brand-strong-inverse */
+  --color-bg-accent-soft:            var(--color-bg-accent-tertiary);         /* deprecated 2026-11, use --color-bg-accent-tertiary */
+  --color-text-accent-secondary:     var(--color-text-accent-default);        /* deprecated 2026-11, use --color-text-accent-default */
+  --color-border-accent-strong:      var(--color-border-accent-default);      /* deprecated 2026-11, use --color-border-accent-default */
+  --color-bg-danger-soft:            var(--color-bg-danger-secondary);        /* deprecated 2026-11, use --color-bg-danger-secondary */
+  --color-text-error:                var(--color-text-danger-default);        /* deprecated 2026-11, use --color-text-danger-default */
+  --color-border-error:              var(--color-border-danger-default);      /* deprecated 2026-11, use --color-border-danger-default */
+  --color-bg-positive-soft:          var(--color-bg-positive-secondary);      /* deprecated 2026-11, use --color-bg-positive-secondary */
+  --color-text-success:              var(--color-text-positive-default);      /* deprecated 2026-11, use --color-text-positive-default */
+  --color-border-success:            var(--color-border-positive-default);    /* deprecated 2026-11, use --color-border-positive-default */
+  --color-bg-warning:                var(--color-bg-warning-default);         /* deprecated 2026-11, use --color-bg-warning-default */
+  --color-bg-warning-soft:           var(--color-bg-warning-secondary);       /* deprecated 2026-11, use --color-bg-warning-secondary */
+  --color-text-warning:              var(--color-text-warning-default);       /* deprecated 2026-11, use --color-text-warning-default */
+  --color-text-on-warning:           var(--color-text-warning-inverse);       /* deprecated 2026-11, use --color-text-warning-inverse */
+  --color-border-warning:            var(--color-border-warning-default);     /* deprecated 2026-11, use --color-border-warning-default */
+  --color-bg-info:                   var(--color-bg-info-default);            /* deprecated 2026-11, use --color-bg-info-default */
+  --color-bg-info-soft:              var(--color-bg-info-secondary);          /* deprecated 2026-11, use --color-bg-info-secondary */
+  --color-text-info:                 var(--color-text-info-default);          /* deprecated 2026-11, use --color-text-info-default */
+  --color-text-on-info:              var(--color-text-info-inverse);          /* deprecated 2026-11, use --color-text-info-inverse */
+  --color-border-info:               var(--color-border-info-default);        /* deprecated 2026-11, use --color-border-info-default */
+  --color-bg-disabled:               var(--color-bg-disabled-default);        /* deprecated 2026-11, use --color-bg-disabled-default */
+  --color-text-disabled:             var(--color-text-disabled-default);      /* deprecated 2026-11, use --color-text-disabled-default */
+  --color-text-on-disabled:          var(--color-text-disabled-inverse);      /* deprecated 2026-11, use --color-text-disabled-inverse */
+  --color-border-disabled:           var(--color-border-disabled-default);    /* deprecated 2026-11, use --color-border-disabled-default */
+  --icon-color-on-neutral:           var(--icon-color-neutral);               /* deprecated 2026-11, use --icon-color-neutral */
+
+  /* ----------------------------------------------------------
+     MATERIAL — unified glassmorphism recipe
+     Figma effect styles: Glass/rest = --blur-glass +
+     --color-material-shadow-drop + inset highlight; Glass/hover =
+     --blur-glass + --color-material-shadow-drop-hover + inset highlight.
+     ---------------------------------------------------------- */
+  --blur-glass: blur(24px) saturate(1.5);
+  --color-material-bg:                rgba(255, 255, 255, 0.60);
+  --color-material-border:            rgba(255, 255, 255, 0.70);
+  --color-material-border-hover:      rgba(255, 255, 255, 0.85);
+  --color-material-shadow-drop:       0 4px 16px rgba(13, 13, 15, 0.06);
+  --color-material-shadow-drop-hover: 0 12px 32px rgba(13, 13, 15, 0.10);
+  --color-material-shadow-inset:      rgba(255, 255, 255, 0.90);
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY
+     ---------------------------------------------------------- */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body:    'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Type scale. Fluid (clamp): display, h1, h2 and body-xl only.
+     Everything else is fixed, as in the Figma size/* variables. */
+  --fs-display: clamp(36px, 5vw, 52px);
+  --fs-h1:      clamp(26px, 3.5vw, 32px);
+  --fs-h2:      clamp(18px, 2.5vw, 22px);
+  --fs-h3:      16px;                       /* Figma Heading/H3: fixed, not fluid */
+  --fs-body:    16px;                       /* Figma Body: fixed, not fluid */
+  --fs-body-sm: 13px;                       /* Figma Body sm: fixed, not fluid */
+  --fs-body-xl: clamp(16px, 1.7vw, 19px);   /* Figma Body xl (size/lead, 19px Desktop / 16px Mobile, tracking -1%): case lead text. Figma "Body lg" (19px, no tracking) exists only in Figma, kept on purpose without a CSS token */
+  --fs-body-xs: 11px;                       /* Figma Body xs: fixed, not fluid */
+  --fs-label:   11px;                       /* Figma Label caps: fixed, not fluid */
+
+  /* Weight. Figma variables weight/regular|medium|semibold|bold (bound to the text styles through fontStyle). Not themed. */
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  /* Line height, named by value (D-48). Figma keeps line height as a percentage inside the text styles: a numeric variable
+     bound to it is read as pixels, so there is no Figma variable. 110% is 1.1 here, and so on. Not themed. */
+  --lh-110: 1.1;   /* Display */
+  --lh-120: 1.2;   /* Heading/H1 */
+  --lh-130: 1.3;   /* Heading/H2 */
+  --lh-140: 1.4;   /* Heading/H3, Label/label-caps, Metric */
+  --lh-160: 1.6;   /* Body xs, Body sm, Link */
+  --lh-170: 1.7;   /* Body lg, Body xl */
+  --lh-175: 1.75;  /* Body */
+
+  /* Letter spacing, a semantic ladder (D-48, D-49). Figma keeps it as a percentage inside the text styles (no variable, same
+     reason as line height). -2% is -0.02em here, 12% is 0.12em. Not themed. */
+  --ls-tighter: -0.02em;  /* Display */
+  --ls-tight:   -0.01em;  /* Heading/H1, Heading/H2, Body xl */
+  --ls-normal:  0;        /* every other style */
+  --ls-widest:  0.12em;   /* Label/label-caps */
+
+  /* ----------------------------------------------------------
+     SPACING — 4px base scale
+     ---------------------------------------------------------- */
+  --space-none: 0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Semantic spacing tokens */
+  --gap-tight:     var(--space-2);
+  --gap-element:   var(--space-4);
+  --gap-component: var(--space-6);
+  --gap-section:   var(--space-12);
+  --gap-page:      var(--space-24);
+
+  /* ----------------------------------------------------------
+     CONTENT WIDTH — shared cap for section inner content.
+     Gutter formula (see .container in css/site/container.css): width shrinks
+     to keep exactly --space-20 (80px) on each side up to the
+     width where the cap takes over, so the minimum gutter never
+     drops below 80px on any desktop width.
+     ---------------------------------------------------------- */
+  --content-max-width: 1280px;
+
+  /* ----------------------------------------------------------
+     HEADER HEIGHT — fixed height of the sticky site header.
+     Kept as an explicit token (not left to content auto-sizing)
+     so anything that needs to line up flush against the header's
+     bottom edge, like the Featured Projects sticky section header,
+     can reference the exact same value instead of guessing at it.
+     ---------------------------------------------------------- */
+  --header-height: 64px;
+
+  /* ----------------------------------------------------------
+     BORDERS & RADIUS
+     ---------------------------------------------------------- */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-pill: 999px;
+
+  /* Control heights (Figma Foundation, Primitives: Size/control-md and Size/control-sm, scope width and height).
+     Button, Icon Button, Input and Select are exactly this high: Medium 44px, Small 36px. WCAG 2.5.8 Target Size (Minimum)
+     asks for 24px; Medium also meets 2.5.5 (44px). */
+  --size-control-md: 44px;
+  --size-control-sm: 36px;
+
+  /* Stroke scale (Figma Stroke/*). Intentional name offset: CSS "thin" is
+     Figma Stroke/hairline (0.8px), CSS "normal" and "strong" are Figma
+     Stroke/thin (1px). Strength of --border-strong comes from colour. */
+  --border-thin:   0.8px solid var(--color-border);
+  --border-width-normal: 1px;  /* width alone, for calc(); --border-normal is a shorthand and cannot be used inside calc() */
+  --border-normal: var(--border-width-normal) solid var(--color-border);
+  --border-width-accent: 3px;  /* Figma Stroke/accent: width alone, for the accent borders (footer top border); same pattern as --border-width-normal */
+  --border-width-medium: 1.5px;  /* Figma Stroke/medium: width alone, for the field, checkbox, radio and switch borders (and the Error state of a field); same pattern as --border-width-normal */
+  --border-strong: 1px solid var(--color-border-strong);
+
+  /* ----------------------------------------------------------
+     SHADOWS
+     ---------------------------------------------------------- */
+  --shadow-sm:    0 1px 3px rgba(13, 13, 15, 0.06);
+  --shadow-md:    0 4px 12px rgba(13, 13, 15, 0.08);
+  --shadow-lg:    0 8px 32px rgba(13, 13, 15, 0.10);
+  --shadow-focus: 0 0 0 3px var(--color-border-focus-ring);  /* deprecated 2026-11: focus is now an outline, see --focus-ring-width and --focus-ring-gap */
+
+  /* ----------------------------------------------------------
+     MOTION
+     ---------------------------------------------------------- */
+  --duration-instant:    0ms;
+  --duration-fast:     100ms;
+  --duration-normal:   150ms;
+  --duration-slow:     250ms;
+  --duration-slower:   400ms;
+  --duration-deliberate: 600ms;
+
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ----------------------------------------------------------
+     Z-INDEX
+     ---------------------------------------------------------- */
+  /* Figma Hope · Primitives, group Z-index. Above the sticky layer the layers keep gaps of 100, so a new layer only
+     needs a new number when it must sit between two existing ones. */
+  --z-base:          0;
+  --z-raised:        1;
+  --z-sticky:        10;   /* Figma Z-index/z-sticky: the site header */
+  --z-overlay:       var(--z-sticky);  /* DEPRECATED (2026-11, v2.13.0): old name of the site header layer. Use --z-sticky. The next MAJOR may remove it. Nothing in the repo uses it. */
+  --z-modal-scrim:   100;  /* Figma Z-index/z-modal-scrim */
+  --z-modal:         200;  /* Figma Z-index/z-modal */
+  --z-popover:       300;  /* Figma Z-index/z-popover: Popover, Menu and Select panels */
+  --z-tooltip:       400;  /* Figma Z-index/z-tooltip */
+  --z-notification:  500;  /* Figma Z-index/z-notification: Toast */
+
+  /* ----------------------------------------------------------
+     GLOBAL URLS
+     ---------------------------------------------------------- */
+  --resume-url: "https://drive.google.com/file/d/14kBZ0YikjJjGseS0qQdrOuB4ix4UHtkm/view?usp=drive_link";
+}
+
+/* ----------------------------------------------------------
+   DARK MODE — enabled via data-theme="dark"
+   ---------------------------------------------------------- */
+[data-theme="dark"] {
+  --color-bg-accent-tertiary:   var(--color-night-aurora-soft);   /* 7.7:1 on #B4B4C8 */
+  --color-bg-positive-secondary: var(--color-night-success-soft);  /* 8.3:1 on #B4B4C8 */
+  --color-bg-danger-secondary:   var(--color-night-error-soft);    /* 8.9:1 on #B4B4C8 */
+
+  --color-bg:            var(--color-abyss);
+  --color-bg-alt:        var(--color-night-800);
+  --color-bg-inverse:    var(--color-cloud);
+  --color-border:        var(--color-night-700);
+  --color-border-strong: var(--color-night-500);  /* 3.19:1 on abyss (WCAG 1.4.11) */
+  --color-border-input:  var(--color-night-500);  /* Figma Border/Utilities/Input: 3.19:1 on abyss (WCAG 1.4.11) */
+  --color-text-1:        var(--color-cloud);
+  --color-text-2:        var(--color-night-300);
+  --color-text-3:        var(--color-night-400);  /* WCAG AA: 4.6:1 on dark mode cards */
+  --color-text-inverse:  var(--color-ink);
+  --color-text-brand-default:          var(--color-solar);
+  --color-text-brand-hover:    var(--color-night-accent-hover);
+  --color-border-focus-ring:    var(--color-solar);
+  --color-accent:               var(--color-solar);
+
+  --color-bg-disabled-default:       var(--color-night-700);
+  --color-text-disabled-default:     var(--color-night-500);
+  --color-text-disabled-inverse:  var(--color-night-500);
+  --color-border-disabled-default:   var(--color-night-700);
+
+  --color-bg-scrim: rgba(0, 0, 0, 0.65);
+
+  --color-bg-warning-secondary:  var(--color-night-aurora-soft);
+  --color-text-warning-default:     var(--color-solar);
+  --color-bg-info-secondary:     var(--color-night-info-soft);
+  --color-text-info-default:        var(--color-info-light);
+  --color-text-positive-default:     var(--color-success);
+  --color-text-danger-default:       var(--color-error-light);
+  --color-border-danger-default:     var(--color-error-light);
+
+  --color-bg-neutral-default:     var(--color-cloud);
+  --color-bg-neutral-hover:       var(--color-border-base);
+  --color-text-neutral-default:   var(--color-ink);
+
+  --color-bg-neutral-inverse:     #0d0d0f;
+  --color-text-neutral-inverse:   #ffffff;
+
+  /* Foundation 2026-11-20 Dark values (Semantic collection, Dark mode) */
+  --color-bg-brand-default:       var(--color-tide);
+  --color-bg-brand-hover:         var(--color-anchor);
+  --color-text-brand-inverse:     var(--color-ink);
+  --color-bg-accent-default:      var(--color-daybreak);
+  --color-bg-accent-hover:        var(--color-solar);
+  --color-text-accent-inverse:    var(--color-ink);
+  --color-bg-danger-default:      var(--color-night-error-soft);
+  --color-bg-positive-default:    var(--color-night-success-soft);
+  --color-text-positive-inverse:  var(--color-cloud);
+  --color-text-danger-inverse:    var(--color-cloud);
+
+  --color-bg-brand-secondary:     rgba(28, 95, 168, 0.2);
+  --color-bg-brand-tertiary:      rgba(28, 95, 168, 0.15);   /* Anchor at 15%. Reserved */
+  --color-text-brand-secondary:   var(--color-tide);
+
+  --color-bg-accent-secondary:    rgba(245, 200, 66, 0.15);
+  --color-text-accent-default:  var(--color-solar);
+
+  --color-bg-neutral-secondary:   var(--color-night-800);
+  --color-text-neutral-secondary: var(--color-night-300);
+
+  --color-bg-icon-chip: rgba(245, 200, 66, 0.14);
+
+  --color-material-bg:                rgba(26, 26, 46, 0.52);
+  --color-material-border:            rgba(74, 74, 96, 0.32);
+  --color-material-border-hover:      rgba(245, 200, 66, 0.30);
+  --color-material-shadow-drop:       0 4px 16px rgba(0, 0, 0, 0.22);
+  --color-material-shadow-drop-hover: 0 12px 32px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(245, 200, 66, 0.10);
+  --color-material-shadow-inset:      rgba(255, 255, 255, 0.05);
+}
+
+/* ----------------------------------------------------------
+   REDUCED MOTION — respects system preference
+   ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:       0.01ms !important;
+    animation-iteration-count: 1     !important;
+    transition-duration:      0.01ms !important;
+    scroll-behavior:          auto   !important;
+  }
+}
+
+/* ----------------------------------------------------------
+   REDUCED TRANSPARENCY — frosts glass surfaces to solid,
+   drops blur. Overrides the Material recipe tokens (css/tokens.css
+   §COMPONENT TOKENS) so every glass surface (site header, case
+   cards, result cards, metric cards) degrades consistently from
+   one place. Placed after [data-theme="dark"] so it wins the
+   cascade in both themes.
+   ---------------------------------------------------------- */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --blur-glass:                  none;
+    --color-material-bg:           var(--color-cloud);
+    --color-material-border:       var(--color-border-base);
+    --color-material-border-hover: var(--color-border-strong);
+  }
+  [data-theme="dark"] {
+    --blur-glass:                  none;
+    --color-material-bg:           var(--color-night-800);
+    --color-material-border:       var(--color-night-700);
+    --color-material-border-hover: var(--color-night-600);
+  }
+}

@@ -1,0 +1,69 @@
+{
+"meta": {
+  "version": "0.2",
+  "readAt": "2026-11-21",
+  "language": "en",
+  "sources": {
+    "code": "CSS read by the Code agent on 2026-11-19 (css/components/*.css, css/site/*.css, global a rules). Updated on 2026-11-21 for Badge Danger, Link and Separator. Claude did not read the CSS; items under differences and codeOnly are Code's findings.",
+    "figma": "Same Figma reads as components-content.json.",
+    "classification": "Claude's opinion, using the GOVERNANCE divergence classes: Bloqueia, Atencao, Informativo. Owner decides."
+  },
+  "policy": "Figma is canonical for component values (GOVERNANCE section 7), but identity decisions in the Brandbook outrank it. Each difference below needs an owner decision: CSS follows Figma, Figma follows CSS, or accepted."
+},
+"iconButton": {
+  "figmaSet": "2016:307",
+  "variantCount": 8,
+  "properties": [
+    {"name": "Style", "options": ["Ghost", "Primary"], "default": "Primary"},
+    {"name": "State", "options": ["Default", "Hover", "Focus", "Disabled"], "default": "Default"},
+    {"name": "Icon", "type": "instance swap"}
+  ],
+  "layout": {"size": "44 by 44", "radius": "Radius/radius-pill"},
+  "stateTokens": {
+    "Primary": {"default": {"fill": "Background/Neutral/Default"}, "hover": {"fill": "Background/Neutral/Hover"}, "focus": "Default plus focus ring", "disabled": {"fill": "Background/Disabled/Default", "stroke": "Border/Disabled/Default"}},
+    "Ghost": {"default": {"fill": "none"}, "hover": {"fill": "Background/Default/Secondary"}, "focus": "Default plus focus ring", "disabled": {"fill": "none"}}
+  },
+  "note": "Implemented as .icon-btn in v2.11.0 (css/components/icon-button.css). The icon color roles per state were chosen, not read variant by variant; see the gaps on the Icon Button page."
+},
+"coverage": {
+  "figmaVariants": {"Button": 50, "Tab": 8, "TabGroup": 1, "BarRow": 22, "Chart": 1, "BreadcrumbItem": 7, "PaginationItem": 14, "Pagination": 1, "MenuItem": 10, "Menu": 1, "IconButton": 40, "Tooltip": 4, "Progress": 5, "Spinner": 1, "Skeleton": 4, "Badge": 10, "Link": 8, "Separator": 1, "Table": 2, "TableHeaderCell": 2, "TableCell": 4, "Input": 20, "Textarea": 10, "Select": 20, "Checkbox": 15, "Radio": 10, "Switch": 8, "Alert": 4, "Toast": 4, "EmptyState": 1, "Lightbox": 1, "LightboxClose": 3, "Modal": 1, "BottomSheet": 1, "Popover": 1, "Avatar": 6, "Tag": 4, "AccordionItem": 7, "Logo": 2},
+  "implementedInCss": {"Button": 50, "Tab": 8, "TabGroup": 1, "BarRow": 22, "Chart": 1, "BreadcrumbItem": 7, "PaginationItem": 14, "Pagination": 1, "MenuItem": 10, "Menu": 1, "IconButton": 40, "Tooltip": 4, "Progress": 5, "Spinner": 1, "Skeleton": 4, "Badge": 10, "Link": 8, "Separator": 1, "Table": 2, "TableHeaderCell": 2, "TableCell": 4, "Input": 20, "Textarea": 10, "Select": 20, "Checkbox": 15, "Radio": 10, "Switch": 8, "Alert": 4, "Toast": 4, "EmptyState": 1, "Lightbox": 1, "LightboxClose": 3, "Modal": 1, "BottomSheet": 1, "Popover": 1, "Avatar": 6, "Tag": 4, "AccordionItem": 7, "Logo": 2},
+  "implementedNote": "Button: 5 styles (Primary, Secondary, Ghost, Inverse and Destructive) in Medium and Small, each with Default, Loading, Hover, Focus and Disabled, 4 states each (hover via :hover, focus via shared .btn:focus-visible outline, disabled via .btn.btn:disabled and per-style rules for Secondary and Ghost). Badge: Neutral, Ancora (.badge--anchor), Solar, Success, Danger (.badge--danger). Link: .link with .link--small, hover and focus-visible as pseudo-classes and disabled via aria-disabled (the global a rules are unchanged for anchors without .link). Separator: .separator.",
+  "missingInCss": []
+},
+"differences": [
+  {"id": "link-colour-underline", "component": "Link", "class": "Atencao",
+   "figma": "Text/Default/Default with underline.",
+   "code": "The new .link class matches Figma (Text/Default/Default, underline, bold on hover and focus, disabled rule). Anchors without .link, which is every anchor on the site today, still use the global a rules: Text/Brand/Default, no underline, a:hover colour and a:focus-visible with a 2px outline.",
+   "measured": "Link colour against surrounding text colour, Light: 3.01 against Text/Default/Default, 1.67 against Text/Default/Secondary. Dark: 1.59 and 1.28. Link colour against the page: 6.46 Light, 10.74 Dark.",
+   "inference": "Where a link sits inside running text coloured Text/Default/Secondary, colour alone separates it at under 3:1, which is what WCAG 1.4.1 (Use of Color, Level A) warns about. Needs a check of where links appear in running text and what a:hover does. A Brandbook rule about link style would outrank Figma."},
+  {"id": "btn-medium-size", "component": "Button", "class": "Informativo",
+   "figma": "Medium is 44 high (Size/control-md) with no vertical padding and 20 horizontal (Spacing/space-5), Small is 36 high (Size/control-sm) with 16 horizontal (Spacing/space-4); radius Radius/radius-sm; stroke drawn inside the box.",
+   "code": "height: var(--size-control-md) or var(--size-control-sm) (.btn--sm), no vertical padding, horizontal padding 19px and 15px plus the 1px border (the border is subtracted so the box matches Figma). Renders exactly 44 and 36."},
+  {"id": "btn-full-width-mobile", "component": "Button", "class": "Informativo",
+   "figma": "Not specified.",
+   "code": "Every button is full width under 768px."},
+  {"id": "table-row-height", "component": "Table", "class": "Informativo",
+   "figma": "Caption, header and data rows are 46 high and the last row is 45; the Default table is 640 by 231 with a caption, a header and three data rows.",
+   "code": "Rows render 45.8 high (13px at 160% is 20.8, plus 24 of padding, plus the 1px separator) and the last row 44.8. The same table renders 230.0 high.",
+   "measured": "45.8 for the caption, header and data rows, 44.8 for the last row, 276 to 640 wide as set, in the browser (Light and Dark). Under 1px per row, no decision needed."},
+  {"id": "badge-ancora-naming", "component": "Badge", "class": "Informativo",
+   "figma": "Style named Ancora (Portuguese).",
+   "code": "Class named .badge--anchor. The Figma primitives family is also Anchor."}
+],
+"matches": [
+  "Focus ring: 2px outline with 2px offset (--focus-ring-width, --focus-ring-gap).",
+  "Button Medium padding 12 and 20 (border inside), radius 12, gap 8, icon 16.",
+  "Button label size 13.",
+  "Badge Neutral, Ancora, Solar, Success and Danger colour roles exist as classes. Success and Danger fills use the Figma tokens (12% and 10% in Light, solid in Dark).",
+  "Badge padding 4 and 12 and line height 160%: 28.8 high in every style, Neutral included (the 0.8px stroke is discounted from the padding), 29 in Figma.",
+  "Link: size, weight, colour, underline, focus ring (2px, 2px gap, square) and disabled weight per the Figma table.",
+  "Separator: 1px line in Border/Default/Default, full width.",
+  "Table: wrapper border, radius and background, caption, header and row header weight 500, padding 12 and 16, 1px separators except under the last row, end alignment for numeric columns, focus ring 2px with a 2px gap on the wrapper."
+],
+"codeOnly": [
+  {"selector": ".btn--solar", "note": "Solar fill button. Site-only: Figma Core has no Solar button."},
+  {"selector": ".case-card__action--disabled", "note": "Card-specific disabled action."},
+  {"selector": ".testimonial-card__profile-link", "note": "Underlined link specific to the testimonial card."}
+]
+}

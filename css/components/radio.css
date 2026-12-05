@@ -1,0 +1,152 @@
+/* Hope DS: css/components/radio.css
+   Figma: Core, Radio (Selected Unselected|Selected, State Default|Hover|Focus|Error|Disabled).
+   Edit this file, then run: npm run css:build
+
+   Markup contract (docs/components/radio.html): same shape as the checkbox, with type="radio", inside a
+   <fieldset><legend> for the group:
+     <div class="radio">
+       <input type="radio" class="radio__input" id="ID" name="group" aria-describedby="ID-help">
+       <label class="radio__label" for="ID">Label</label>
+       <p class="radio__help" id="ID-help">Helper text</p>
+     </div>
+   The helper sits outside the label, so the accessible name is the label only and the helper is the description.
+   Real radio with appearance: none. Selected = :checked, Error = aria-invalid="true", Disabled = the disabled
+   attribute. Hover is drawn when the pointer is over the circle, the label or the helper (Figma defines it on the
+   circle only; an inference). */
+
+/* ----------------------------------------------------------
+   RADIO
+   20x20 circle, 1.5px border drawn inside (border-box), 8px dot.
+   ---------------------------------------------------------- */
+.radio {
+  display: grid;
+  grid-template-columns: var(--space-5) 1fr;
+  align-items: start;
+  column-gap: var(--space-2);
+  row-gap: var(--space-1);
+  font-family: var(--font-body);
+}
+
+.radio__input {
+  position: relative;
+  grid-row: 1;
+  width: var(--space-5);
+  height: var(--space-5);
+  margin: 0;
+  background-color: var(--color-bg);
+  border: var(--border-width-medium) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out);
+}
+
+.radio__input::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--space-2);
+  height: var(--space-2);
+  translate: -50% -50%;
+  background-color: var(--color-text-neutral-default);
+  border-radius: var(--radius-pill);
+  opacity: 0;
+}
+
+.radio__input:checked {
+  background-color: var(--color-bg-neutral-default);
+  border-color: var(--color-bg-neutral-default);
+}
+
+.radio__input:checked::after {
+  opacity: 1;
+}
+
+.radio:hover .radio__input:not(:disabled) {
+  background-color: var(--color-bg-alt);
+}
+
+.radio:hover .radio__input:not(:disabled):checked {
+  background-color: var(--color-bg-neutral-hover);
+  border-color: var(--color-bg-neutral-hover);
+}
+
+/* Focus: 28x28 ring around the circle only. */
+.radio__input:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-border-focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+.radio__input[aria-invalid="true"],
+.radio:hover .radio__input[aria-invalid="true"]:not(:disabled) {
+  border-color: var(--color-border-danger-default);
+}
+
+.radio__label {
+  grid-row: 1;
+  grid-column: 2;
+  cursor: pointer;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  color: var(--color-text-1);
+}
+
+.radio__help {
+  grid-row: 2;
+  grid-column: 2;
+  margin: 0;
+  font-size: var(--fs-body-xs);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  color: var(--color-text-3);
+}
+
+.radio__input[aria-invalid="true"] ~ .radio__help {
+  font-weight: var(--fw-medium);
+  color: var(--color-text-danger-default);
+}
+
+/* Disabled: no opacity. The dot uses Text/Disabled/Inverse. */
+.radio__input:disabled {
+  background-color: var(--color-bg-disabled-default);
+  border-color: var(--color-border-disabled-default);
+  cursor: not-allowed;
+}
+
+.radio__input:disabled::after {
+  background-color: var(--color-text-disabled-inverse);
+}
+
+.radio__input:disabled ~ .radio__label {
+  cursor: not-allowed;
+}
+
+.radio__input:disabled ~ .radio__label,
+.radio__input:disabled ~ .radio__help {
+  color: var(--color-text-disabled-default);
+}
+
+@media (forced-colors: active) {
+  .radio__input {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    border-color: CanvasText;
+  }
+  .radio__input:checked {
+    background-color: Canvas;
+    border-color: Highlight;
+  }
+  .radio__input::after {
+    background-color: Highlight;
+  }
+  .radio__input:disabled {
+    border-color: GrayText;
+  }
+  .radio__input:disabled::after {
+    background-color: GrayText;
+  }
+}

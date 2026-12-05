@@ -1,0 +1,89 @@
+/* Hope DS: css/components/progress.css
+   Figma: Core, Progress (Value 0|25|50|75|100 are the documented values; in code the fill is any value).
+   Determinate only: for a wait with no known percentage use the Spinner. Edit this file, then run: npm run css:build
+
+   Markup contract (docs/components/progress.html):
+     <div class="progress">
+       <div class="progress__header">
+         <span class="progress__label" id="ID">Uploading</span>
+         <span class="progress__value" aria-hidden="true">50%</span>
+       </div>
+       <div class="progress__bar progress__bar--50" role="progressbar" aria-labelledby="ID" aria-valuemin="0" aria-valuemax="100"
+            aria-valuenow="50">
+         <span class="progress__fill"></span>
+       </div>
+     </div>
+   Why not a native <progress>: tested in Chromium, Firefox and WebKit. The native element matched the geometry in all
+   three, but Firefox draws ::-moz-progress-bar without honoring transitions, so the fill jumped instead of animating.
+   The div with role="progressbar" animates in every engine.
+   The modifier classes cover the five Figma values; for another percentage set style="--progress-value: 37%" on the bar
+   and keep aria-valuenow in sync (the CSS cannot read the ARIA attribute). The visible value is hidden from assistive
+   technology because the progressbar already reports it. Without a visible label use aria-label instead of
+   aria-labelledby. */
+
+/* ----------------------------------------------------------
+   PROGRESS
+   Track 8px high with a pill radius. The fill animates its width with the base duration and ease-in-out; the global
+   reduced-motion rule in tokens.css removes the transition.
+   ---------------------------------------------------------- */
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+}
+
+.progress__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-160);
+  white-space: nowrap;
+}
+
+.progress__label {
+  color: var(--color-text-1);
+}
+
+.progress__value {
+  color: var(--color-text-2);
+}
+
+.progress__bar {
+  --progress-value: 0%;
+  display: block;
+  width: 100%;
+  height: var(--space-2);
+  overflow: hidden;
+  background-color: var(--color-border-input);
+  border-radius: var(--radius-pill);
+}
+
+/* The five values of the Figma Value property. Any other percentage: set --progress-value on the bar. */
+.progress__bar--0 { --progress-value: 0%; }
+.progress__bar--25 { --progress-value: 25%; }
+.progress__bar--50 { --progress-value: 50%; }
+.progress__bar--75 { --progress-value: 75%; }
+.progress__bar--100 { --progress-value: 100%; }
+
+.progress__fill {
+  display: block;
+  width: var(--progress-value);
+  height: 100%;
+  background-color: var(--color-bg-neutral-default);
+  border-radius: var(--radius-pill);
+  transition: width var(--duration-normal) var(--ease-in-out);
+}
+
+@media (forced-colors: active) {
+  .progress__bar {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    border: 1px solid CanvasText;
+  }
+  .progress__fill {
+    background-color: Highlight;
+  }
+}

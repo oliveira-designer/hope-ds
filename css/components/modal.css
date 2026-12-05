@@ -1,0 +1,189 @@
+/* Hope DS: css/components/modal.css
+   Figma: Core, Modal (component 2413:472, page "Modal"). Edit this file, then run: npm run css:build. The behavior (open and
+   close, focus trap, Escape, inert page, scroll lock) is in js/modal.js.
+
+   Markup contract (docs/components/modal.html):
+     <button type="button" class="btn btn--secondary" data-modal-open="m-confirm">Excluir projeto</button>
+     <div class="modal" role="dialog" aria-modal="true" id="m-confirm" aria-labelledby="m-confirm-title" aria-describedby="m-confirm-body" hidden>
+       <div class="modal__header">
+         <h2 class="modal__title" id="m-confirm-title">Excluir projeto?</h2>
+         <button type="button" class="modal__close" aria-label="Fechar" data-modal-close><svg class="icon" ...>X</svg></button>
+       </div>
+       <p class="modal__body" id="m-confirm-body">Texto de apoio.</p>
+       <div class="modal__footer">                         (optional: Figma "Show footer")
+         <button type="button" class="btn btn--secondary" data-modal-close>Cancelar</button>
+         <button type="button" class="btn btn--primary">Confirmar</button>
+       </div>
+     </div>
+   js/modal.js creates the scrim (.modal-scrim) and moves the dialog to the end of <body>, so the page behind can be made
+   inert without making the dialog inert. A click on the scrim does not close the Modal: it is for decisions. */
+
+/* ----------------------------------------------------------
+   SCRIM
+   Background/Utilities/Scrim (--color-bg-scrim), layer Z-index/z-modal-scrim (100).
+   ---------------------------------------------------------- */
+.modal-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal-scrim);
+  background-color: var(--color-bg-scrim);
+}
+
+.modal-scrim[hidden] {
+  display: none;
+}
+
+/* ----------------------------------------------------------
+   MODAL PANEL
+   Figma strokesIncludedInLayout is true on the panel: 480 is the OUTER width (430 of content + 48 of padding + 2 of
+   border), so box-sizing is border-box and nothing is discounted from the padding. Layer Z-index/z-modal (200), above the
+   scrim and below the Toast (500). Centered with inset and auto margins (no transform). On narrow screens the panel keeps
+   a 16px margin each side (--space-4): the width is min(480, 100% - 32), the panel is as tall as its content up to the viewport
+   minus the same margin, the BODY scrolls and the header and footer stay in view (Figma Info text, approved 2026-11-24).
+   No motion: Figma defines none, so the panel appears and disappears at once (nothing to remove for reduced motion).
+   ---------------------------------------------------------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(480px, calc(100% - 2 * var(--space-4)));  /* Figma: 480, no spacing token */
+  height: fit-content;
+  max-height: calc(100dvh - 2 * var(--space-4));
+  margin: auto;
+  padding: var(--space-6);
+  overflow: hidden;
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  border: var(--border-width-normal) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+/* The dialog gets the focus when it has nothing focusable: no ring on the panel itself. */
+.modal:focus {
+  outline: none;
+}
+
+/* Header: title and close button, gap 12. Fixed while the body scrolls. */
+.modal__header {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/* Title: Heading/H3 (display font, Bold, 16px, line height 1.4), Text/Default/Default. */
+.modal__title {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-140);
+  color: var(--color-text-1);
+}
+
+/* Close: the 20px X icon in the Icon/Color Secondary mode. It follows the Icon Button Ghost behavior (Figma Info text): Hover
+   fills Background/Default/Secondary (--color-bg-alt) and the X goes to Icon/Color Default; Focus is the shared ring (2px, 2px gap)
+   following the pill radius. The hover fill and the hit area are a transparent pseudo-element of 28 by 28 (4px around the X, which
+   also covers the tips of the glyph; WCAG 2.5.8 asks 24 by 24) so the layout does not change. It is not a new component. */
+.modal__close {
+  position: relative;
+  display: flex;
+  flex: none;
+  width: var(--space-5);
+  height: var(--space-5);
+  margin: 0;
+  padding: 0;
+  color: var(--icon-color-secondary);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: color var(--duration-normal) var(--ease-out);
+}
+
+.modal__close .icon {
+  position: relative;  /* above the hover fill */
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.modal__close::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--space-1) * -1);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--duration-normal) var(--ease-out);
+}
+
+.modal__close:hover {
+  color: var(--icon-color-default);
+}
+
+.modal__close:hover::after {
+  background-color: var(--color-bg-alt);
+}
+
+.modal__close:focus-visible {
+  border-radius: var(--radius-pill);  /* reset.css sets radius-xs on button:focus-visible */
+  outline: var(--focus-ring-width) solid var(--color-border-focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+/* Body: Body/Regular/body-sm, Text/Default/Secondary. Free content is allowed. It scrolls when the content passes the height of the
+   screen (js/modal.js gives it tabindex="0" then, so the keyboard can scroll it). */
+.modal__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  /* The scroll box would clip the focus ring (4px) of a link or control inside the body: 4px of padding give it room and the
+     same negative margin keeps the layout where Figma has it. */
+  margin: calc(var(--space-1) * -1);
+  padding: var(--space-1);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  color: var(--color-text-2);
+}
+
+.modal__body:focus-visible {
+  border-radius: var(--radius-xs);
+  outline: var(--focus-ring-width) solid var(--color-border-focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+/* Footer ("Show footer"): fixed while the body scrolls, right aligned, gap 12. Figma shows both buttons at 184 wide, a fixed width on the instances and not
+   a Button rule, so the buttons hug their label here. .btn is full width under 768px; inside the dialog it hugs too. */
+.modal__footer {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.modal__footer .btn {
+  width: auto;
+}
+
+/* Forced colors: the border is the only edge of the panel. */
+@media (forced-colors: active) {
+  .modal {
+    border-color: CanvasText;
+  }
+  .modal__close {
+    forced-color-adjust: none;
+    color: ButtonText;
+  }
+}

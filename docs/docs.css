@@ -1,0 +1,691 @@
+/* ============================================================
+   Hope DS docs: page chrome only.
+   Uses Hope tokens only (no hardcoded colors). Everything else comes
+   from css/hope.css (the generated aggregate of tokens, reset, components
+   and site CSS), which every docs page links. scripts/check-docs.mjs lints this file.
+   ============================================================ */
+
+.docs-main {
+  padding-top: var(--header-height);
+  padding-bottom: 0;
+}
+
+.docs-pagehead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.docs-lead {
+  max-width: 68ch;
+}
+
+.docs-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  scroll-margin-top: var(--space-24);
+}
+
+.docs-section__desc {
+  max-width: 68ch;
+  color: var(--color-text-2);
+}
+
+.docs-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+  list-style: disc;
+  max-width: 68ch;
+  color: var(--color-text-2);
+}
+
+.docs-ds-content a:where(:not(.link, .btn, .alert__action, .toast__action, .breadcrumb__link, .pagination__item, .menu__item)) { /* components in the live demos keep their own colour */
+  color: var(--color-text-brand-default);
+  text-decoration: underline;
+}
+
+/* Plus Jakarta Sans everywhere: no element falls back to the browser's monospace default. */
+.docs-main code,
+.docs-main pre,
+.docs-main kbd,
+.docs-main samp {
+  font-family: var(--font-body);
+}
+
+.docs-main code {
+  font-size: var(--fs-body-sm);
+  overflow-wrap: break-word; /* long composite values wrap; short ones keep their width */
+}
+
+/* ---- Token tables ---- */
+.docs-token__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  color: var(--color-text-3);
+}
+
+.docs-token__note {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--fs-body-xs);
+  font-weight: var(--fw-regular);
+  color: var(--color-text-3);
+}
+
+.docs-value {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--color-text-2);
+}
+
+.docs-value__tag {
+  color: var(--color-text-3);
+}
+
+.docs-value--muted {
+  color: var(--color-text-3);
+}
+
+.docs-muted {
+  color: var(--color-text-3);
+}
+
+/* Swatches: the fill is the resolved color, set inline as data. The
+   checkerboard behind it shows transparency. */
+.docs-swatch {
+  position: relative;
+  display: inline-block;
+  width: var(--space-8);
+  height: var(--space-8);
+  border: var(--border-normal);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(45deg, var(--color-border) 25%, transparent 25%, transparent 75%, var(--color-border) 75%),
+    linear-gradient(45deg, var(--color-border) 25%, transparent 25%, transparent 75%, var(--color-border) 75%);
+  background-size: var(--space-2) var(--space-2);
+  background-position: 0 0, var(--space-1) var(--space-1);
+}
+
+.docs-swatch__fill {
+  position: absolute;
+  inset: 0;
+}
+
+.docs-swatch__label {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--fs-body-xs);
+  color: var(--color-text-3);
+}
+
+.docs-swatchcol {
+  display: flex;
+  flex-direction: column;
+}
+
+.docs-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border: var(--border-normal);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-alt);
+  max-width: 68ch;
+  color: var(--color-text-2);
+}
+
+/* ---- Figma comparison ---- */
+.docs-status--mismatch {
+  background: var(--color-bg-danger-secondary);
+  color: var(--color-text-danger-default);
+  border-color: var(--color-border-danger-default);
+}
+
+.docs-row--mismatch th,
+.docs-row--mismatch td {
+  background: var(--color-bg-danger-secondary);
+}
+
+.docs-fig {
+  display: block;
+}
+
+.docs-fig--diff code {
+  color: var(--color-text-danger-default);
+  font-weight: var(--fw-semibold);
+}
+
+.docs-fig--info {
+  color: var(--color-text-3);
+}
+
+/* Compact inline swatches inside value lists (Figma-only and Icon tables) */
+.docs-fig .docs-swatchcol {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.docs-fig .docs-swatch {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.docs-fig .docs-swatch__label {
+  display: none;
+}
+
+/* Accepted divergences: informational, never red */
+.docs-status--accepted {
+  background: var(--color-bg-info-secondary);
+  color: var(--color-text-info-default);
+  border-color: var(--color-border-info-default);
+}
+
+.docs-fig--accepted code {
+  color: var(--color-text-info-default);
+  font-weight: var(--fw-semibold);
+}
+
+/* ---- Component pages ---- */
+.docs-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.docs-demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: var(--border-normal);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+
+.docs-demo__label {
+  color: var(--color-text-3);
+}
+
+.docs-demo__stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--space-16);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-alt);
+}
+
+.docs-demo__caption {
+  font-size: var(--fs-body-xs);
+  color: var(--color-text-3);
+}
+
+/* ---- Review page (temporary) ---- */
+.docs-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  scroll-margin-top: var(--space-24);
+}
+
+.docs-unit {
+  padding-top: var(--space-6);
+  border-top: var(--border-thin);
+}
+
+.docs-subhead {
+  margin-top: var(--space-2);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-1);
+}
+
+.docs-demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 40rem;
+}
+
+.docs-placeholder {
+  padding: var(--space-4) var(--space-5);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-3);
+  max-width: 40rem;
+}
+
+.docs-placeholder--info {
+  border-style: solid;
+  border-color: var(--color-border);
+  background: var(--color-bg-alt);
+}
+
+.docs-note--banner {
+  border-color: var(--color-border-warning-default);
+  background: var(--color-bg-warning-secondary);
+  color: var(--color-text-1);
+}
+
+.docs-row--total th,
+.docs-row--total td {
+  background: var(--color-bg-alt);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-1);
+}
+
+/* ---- Theme switch (Light, Dark, System) in the docs header ---- */
+.docs-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: var(--border-normal);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-alt);
+}
+
+.docs-theme__btn {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-body-xs);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-140);
+  color: var(--color-text-2);
+  transition:
+    color            var(--duration-normal) var(--ease-out),
+    background-color var(--duration-normal) var(--ease-out);
+}
+
+.docs-theme__btn:hover {
+  color: var(--color-text-1);
+}
+
+.docs-theme__btn[aria-pressed="true"] {
+  background-color: var(--color-bg-neutral-default);
+  color: var(--color-text-neutral-default);
+}
+
+.docs-theme__btn:focus-visible {
+  outline: 2px solid var(--color-border-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Page layout: the visual language of design-system.html.
+   Full width (no container gutters), grouped side menu, card with the live
+   example, code revealed by a native <details>. Used by every docs page.
+   Hope tokens only. The side menu width is the one fixed literal (see .docs-ds-layout).
+   ============================================================ */
+.docs-ds-layout {
+  display: grid;
+  /* Fixed side menu width, hard-coded once (owner decision, no token): 184px is what the content-sized column
+     rendered at 1280px with Plus Jakarta Sans loaded (183.7px). Figma Layout/Sidebar is 240 and has no CSS token. */
+  grid-template-columns: 184px 1fr;
+  min-height: calc(100vh - var(--header-height));
+}
+
+.docs-ds-sidebar {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+  border-right: var(--border-thin);
+  padding: var(--space-8) var(--space-5);
+}
+
+.docs-ds-nav__group { margin-bottom: var(--space-6); }
+
+.docs-ds-nav__label {
+  color: var(--color-text-3);
+  padding: 0 var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.docs-ds-nav__link {
+  display: block;
+  white-space: nowrap;
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition:
+    color var(--duration-normal) var(--ease-out),
+    background-color var(--duration-normal) var(--ease-out);
+}
+
+.docs-ds-nav__link:hover,
+.docs-ds-nav__link[aria-current="page"] {
+  color: var(--color-text-1);
+  background: var(--color-bg-alt);
+}
+
+.docs-ds-nav__link[aria-current="page"] { font-weight: var(--fw-semibold); }
+
+.docs-ds-content {
+  min-width: 0;
+  padding: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.docs-ds-head,
+.docs-ds-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Running text only: the card and the tables use the full width. */
+.docs-ds-desc,
+.docs-ds-note,
+.docs-ds-list {
+  max-width: 68ch;
+}
+
+.docs-ds-desc {
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-2);
+}
+
+.docs-ds-note {
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-2);
+}
+
+.docs-ds-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+  list-style: disc;
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-2);
+}
+
+/* Live example card */
+.docs-ds-card {
+  border: var(--border-normal);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.docs-ds-preview {
+  padding: var(--space-8);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+/* Accordion demo: items fill the container, so the demo keeps the 480 of the Figma specimen. */
+.docs-ds-preview > .accordion {
+  flex: 1 1 100%;
+  max-width: 480px;
+}
+
+/* Popover demo: the panel is placed against its trigger and hangs below it, so the card must not clip it and needs room. */
+.docs-ds-card:has(.popover-anchor) {
+  overflow: visible;
+}
+
+.docs-ds-preview:has(.popover-anchor) {
+  align-items: flex-start;
+  min-height: 16rem;
+}
+
+/* Positioned demos (Menu with data-placement, Tooltip with data-anchor): the panels are placed by js/position.js, so the card must not
+   clip them and the demo needs room around the triggers (a Left or Right tooltip sits beside its trigger). */
+.docs-ds-card:has(.menu[data-placement]),
+.docs-ds-card:has([data-anchor]) {
+  overflow: visible;
+}
+
+.docs-ds-preview:has(.menu[data-placement]) {
+  align-items: flex-start;
+  min-height: 16rem;
+}
+
+.docs-ds-preview:has([data-anchor]) {
+  justify-content: center;
+  gap: var(--space-16) var(--space-20);
+  padding: var(--space-16) var(--space-12);
+}
+
+/* On a narrow screen the four triggers stack in one column, small and centered, so the Left and Right tooltips have room beside them. */
+@media (max-width: 640px) {
+  .docs-ds-preview:has([data-anchor]) {
+    flex-direction: column;
+    align-items: center;
+  }
+  .docs-ds-preview:has([data-anchor]) > .btn {
+    width: auto;
+  }
+}
+
+/* Clip frame (Tooltip page): a box with overflow hidden that holds a trigger and its always visible tooltip, to show that the flip
+   measures against the nearest clipping container and not against the viewport. */
+.docs-clip-frame {
+  position: relative;
+  height: 9rem;
+  max-width: 28rem;
+  overflow: hidden;
+  border: var(--border-normal);
+  border-radius: var(--radius-md);
+}
+
+.docs-clip-frame > .btn {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-8);
+  width: auto;
+}
+
+/* Flip demo: a trigger pinned to the bottom right corner of the viewport, so the panel has no room below or to the right and has to
+   flip. It sits on the tooltip layer (400), later in the page than the always visible Tooltip specimens, so a specimen never covers
+   the trigger. */
+.docs-edge-demo {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: var(--z-tooltip);
+}
+
+/* Code disclosure: native <details>, the code stays in the DOM when collapsed. */
+.docs-ds-code > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  color: var(--color-text-2);
+  cursor: pointer;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-alt);
+  list-style: none;
+  transition:
+    color var(--duration-normal) var(--ease-out),
+    background-color var(--duration-normal) var(--ease-out);
+}
+
+.docs-ds-code > summary::-webkit-details-marker { display: none; }
+.docs-ds-code > summary::before { content: '</> '; font-weight: var(--fw-bold); }
+.docs-ds-code > summary:hover { color: var(--color-text-1); }
+
+.docs-ds-code > summary:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-border-focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+.docs-ds-code[open] > summary {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.docs-ds-code__block {
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  line-height: var(--lh-160);
+  white-space: pre;
+  overflow-x: auto;
+  margin: 0;
+  padding: var(--space-6);
+  background: var(--color-bg-alt);
+  border: var(--border-thin);
+  border-top: none;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) var(--radius-sm);
+  color: var(--color-text-2);
+}
+
+@media (max-width: 860px) {
+  .docs-ds-layout { grid-template-columns: 1fr; }
+  .docs-ds-sidebar { display: none; }
+  .docs-ds-content { padding: var(--space-6); }
+}
+
+
+/* A Table in the example card uses the full card width (flex items otherwise shrink to their content). */
+.docs-ds-preview > .data-table {
+  flex: 1 1 100%;
+}
+
+/* Color cell of the tokens tables: decorative swatch and the text value together. */
+.docs-colorcell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Form examples: fields share the row, groups line up at the top, fieldsets lose the browser frame. */
+.docs-ds-preview > .field {
+  flex: 1 1 16rem;
+  max-width: 20rem;
+}
+
+.docs-ds-preview > :is(.field, .checkbox, .radio, .switch, fieldset) {
+  align-self: flex-start;
+}
+
+.docs-ds-preview fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.docs-ds-preview legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-1);
+}
+
+/* Message examples: Alert, Toast and Empty state use the width they would have in a page. */
+.docs-ds-preview > .alert {
+  flex: 1 1 24rem;
+  max-width: 30rem;
+}
+
+.docs-ds-preview > .toast,
+.docs-ds-preview > .empty-state {
+  flex: 1 1 20rem;
+  max-width: 22.5rem;
+}
+
+/* The Dark logo is white: it needs a dark surface to be seen. The box is part of the docs page, not of .logo. */
+.docs-ds-preview > .logo[src$="logo-dark-mode.svg"] {
+  box-sizing: content-box;
+  padding: var(--space-4);
+  background-color: var(--color-bg-inverse);
+}
+
+.docs-ds-preview > :is(.alert, .toast, .empty-state) {
+  align-self: flex-start;
+}
+
+/* Indicator examples: Progress takes a form-like width, Skeleton pieces share one column width, the Icon Button row stays compact. */
+.docs-ds-preview > .progress {
+  flex: 1 1 16rem;
+  max-width: 20rem;
+}
+
+/* [aria-busy] here is the Skeleton container; the Button and Icon Button Loading specimens use the same attribute and are left alone. */
+.docs-ds-preview > [aria-busy="true"]:not(.btn, .icon-btn),
+.docs-ds-preview > .skeleton:not(.skeleton--avatar) {
+  flex: 0 1 15rem;
+  width: 15rem;
+}
+
+.docs-ds-preview > [aria-busy="true"]:not(.btn, .icon-btn) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Navigation examples: Tabs take a readable width, the Menu panel uses the 238 of the Figma specimen, and the demo
+   trigger puts its open panel under itself in the document flow (positioning against the trigger is not coded). */
+.docs-ds-preview > .tabs {
+  flex: 1 1 100%;
+  max-width: 32rem;
+  align-self: flex-start;
+}
+
+.docs-ds-preview > .menu {
+  flex: none;
+  width: 14.875rem;
+  align-self: flex-start;
+}
+
+.docs-ds-preview > [data-menu] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-self: flex-start;
+}
+
+.docs-ds-preview > [data-menu] > .menu {
+  width: 14.875rem;
+}
+
+.docs-ds-preview > :is(.breadcrumb, .pagination) {
+  flex: 1 1 100%;
+}
+
+/* Collapsed Breadcrumb demo: the Menu panel is placed against the ellipsis button and hangs below it, so the card must not clip it.
+   The static open example (panel not hidden) keeps room under it for the three items of the panel. */
+.docs-ds-card:has(.breadcrumb__collapse) {
+  overflow: visible;
+}
+
+.docs-ds-preview > .breadcrumb:has(.menu:not([hidden])) {
+  margin-bottom: 9rem;
+}
+
+/* Tabs example: the panel text uses the body-sm size of the list. */
+.docs-ds-preview .tabs__panel p {
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-160);
+  color: var(--color-text-1);
+}

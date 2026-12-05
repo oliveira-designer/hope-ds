@@ -1,0 +1,24 @@
+{
+  "name": "@renanmoura/hope-css",
+  "version": "2.24.0",
+  "description": "Hope Design System: tokens, reset and Core component CSS, with the behaviour scripts.",
+  "files": [
+    "css/tokens.css",
+    "css/reset.css",
+    "css/components/",
+    "css/hope.css",
+    "js/"
+  ],
+  "scripts": {
+    "css:build": "node scripts/build-css.mjs",
+    "docs:tokens": "node scripts/build-tokens-doc.mjs",
+    "docs:components": "node scripts/build-components-doc.mjs",
+    "docs:review": "node scripts/build-review-page.mjs",
+    "docs:check": "node scripts/check-docs.mjs",
+    "design:lint": "npm exec --yes --package=@google/design.md@0.4.0 -- designmd lint design-organization/DESIGN.md",
+    "snapshots:open": "node scripts/snapshot-open-states.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.60.0"
+  }
+}
