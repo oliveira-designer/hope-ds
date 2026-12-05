@@ -6,7 +6,8 @@
 //   1. a docs page uses a class that is not defined in css/*.css. Live demos
 //      (markup between <!-- demo:start --> and <!-- demo:end -->, on pages under
 //      docs/components/) may use ONLY css/*.css classes and no inline style.
-//      The rest of every docs page may also use the chrome classes in docs/docs.css.
+//      The rest of every docs page may also use the chrome classes in docs/docs.css and docs/docs-header.css (the header copied
+//      from the portfolio at a5074f4; docs chrome, not Hope).
 //   2. a docs page lacks <meta name="robots" content="noindex">.
 //   3. a docs page does not link css/hope.css (the generated aggregate).
 //   4. the header chrome of docs/*.html differs between pages.
@@ -26,7 +27,7 @@
 //  15. a font-weight, line-height or letter-spacing (or the weight or line height inside a font shorthand) in the css/ sources, docs/*.css, the
 //      style blocks and the style attributes of the pages is a literal equal to a typography token (use the token), a token of another property,
 //      or a literal that equals no token and has no scope "rule" entry (with property) in docs/data/accepted-divergences.json (D-52). Pending entries
-//      pass and are listed. css/preflight-nomono.css (vendored Tailwind preflight) is not scanned, and is printed as such.
+//      pass and are listed. The generated css/hope.css is not scanned, and is printed as such.
 //  16. a font-size in the same files (and the size inside a font shorthand) is a literal equal to a --fs-* token value (use the token), is
 //      not a --fs-* token, a CSS-wide keyword or a var() of another custom property and has no scope "rule" entry with property "font-size" in
 //      docs/data/accepted-divergences.json, is any other keyword, or a --fs-* token is used in a property other than font-size (D-70).
@@ -125,7 +126,11 @@ if (fs.existsSync(SOURCES_FILE)) {
 
 const docsCssPath = path.join(DOCS, 'docs.css');
 const docsCssText = fs.existsSync(docsCssPath) ? fs.readFileSync(docsCssPath, 'utf8') : '';
-const docsClasses = classesIn(docsCssText);
+// docs/docs-header.css: docs chrome copied from the portfolio header, not Hope. Its classes count as chrome, like docs.css;
+// the color lint below stays on docs.css only (the header is a verbatim copy).
+const docsHeaderPath = path.join(DOCS, 'docs-header.css');
+const docsHeaderText = fs.existsSync(docsHeaderPath) ? fs.readFileSync(docsHeaderPath, 'utf8') : '';
+const docsClasses = new Set([...classesIn(docsCssText), ...classesIn(docsHeaderText)]);
 
 /* ---- docs.css lint: no hardcoded colors ---- */
 {
@@ -187,7 +192,7 @@ for (const file of pages) {
         if (!inDemoSources) errors.push(`${name}:${lineOf(text, m.index)}: demo uses class "${c}" which is not defined in ${isReview && cssSources ? 'the stylesheets listed in docs/data/css-sources.json' : 'css/*.css'}`);
         else demoBlocks.add(c.split('__')[0].split('--')[0]);
       } else if (!inSite && !inDocs) {
-        errors.push(`${name}:${lineOf(text, m.index)}: class "${c}" is not defined in css/*.css or docs/docs.css`);
+        errors.push(`${name}:${lineOf(text, m.index)}: class "${c}" is not defined in css/*.css, docs/docs.css or docs/docs-header.css`);
       }
     }
   }
@@ -209,7 +214,7 @@ for (const file of pages) {
 
   // 3. stylesheets. The review page must link exactly the files listed in css-sources.json.
   if (isReview && cssSources) {
-    const linked = [...text.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map((x) => x[1]).filter((h) => !/^https?:/.test(h) && !h.endsWith('docs.css'));
+    const linked = [...text.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map((x) => x[1]).filter((h) => !/^https?:/.test(h) && !h.endsWith('docs.css') && !h.endsWith('docs-header.css'));
     const resolved = linked.map((h) => path.relative(ROOT, path.resolve(path.dirname(file), h)).split(path.sep).join('/'));
     if (JSON.stringify(resolved) !== JSON.stringify(cssSources)) errors.push(`${name}: stylesheets ${JSON.stringify(resolved)} differ from docs/data/css-sources.json ${JSON.stringify(cssSources)}`);
   }
@@ -517,7 +522,7 @@ const without = blocks.filter((b) => !demoBlocks.has(b));
   // css/preflight-nomono.css is the local copy of the Tailwind 4.3.0 preflight: it must stay identical to upstream and is re-synced on
   // every Tailwind upgrade, so its literals (line-height 1.5, font-weight bolder, ...) are not ours to change or to accept.
   const TYPO_VENDORED = []; // css/preflight-nomono.css (Tailwind) stays in the portfolio
-  const TYPO_GENERATED = ['css/hope.css', 'css/output.css'];
+  const TYPO_GENERATED = ['css/hope.css'];
   const PROPS = ['font-weight', 'line-height', 'letter-spacing'];
   const PFX = { 'font-weight': 'fw', 'line-height': 'lh', 'letter-spacing': 'ls' };
 
@@ -752,7 +757,7 @@ const without = blocks.filter((b) => !demoBlocks.has(b));
   }
   const unmatched = acceptedRules.filter((a) => a.values.length && !a.matched.length);
   console.log(`typography literals (D-52): ${uses.length} uses of font-weight, line-height and letter-spacing checked in ${typoCss.length + typoHtml.length} files; token ${tally.a}, neutral ${tally.b}, var() of other properties not followed ${tally.o}, accepted literals ${tally.accepted}, pending literals ${tally.pending}`);
-  console.log(`  not scanned, vendored: ${TYPO_VENDORED.join(', ')} (Tailwind 4.3.0 preflight, re-synced on upgrade); not scanned, generated: ${TYPO_GENERATED.join(', ')}`);
+  console.log(`  not scanned, generated: ${TYPO_GENERATED.join(', ')}`);
   if (pendingList.length) {
     console.log(`  pending, not accepted (${pendingList.length}):`);
     for (const p of pendingList) console.log(`    ${p}`);
@@ -815,13 +820,13 @@ const without = blocks.filter((b) => !demoBlocks.has(b));
       if (m) { misuse += 1; errors.push(`${d.file}:${d.line}: ${d.selector}: ${d.prop}: ${d.value} uses ${m[1]}, a font-size token, in another property (D-70)`); }
     }
     console.log(`font-size (D-70): ${fsUses.length} uses checked; token ${tallyFs.token}, CSS-wide keywords ${tallyFs.wide} (${[...keywordsSeen].join(', ') || 'none'}), var() of other properties not followed ${tallyFs.other}, accepted literals ${tallyFs.accepted}, pending literals ${tallyFs.pending}, --fs-* in another property ${misuse}`);
-    console.log(`  not scanned, vendored: ${TYPO_VENDORED.join(', ')}; not scanned, generated: ${TYPO_GENERATED.join(', ')}`);
+    console.log(`  not scanned, generated: ${TYPO_GENERATED.join(', ')}`);
     for (const p of pendingFs) console.log(`    pending, not accepted: ${p}`);
   }
 }
 
 console.log(`docs pages checked: ${pages.length} (${pages.filter(isComponentPage).length} component pages, ${demoCount} live demos)`);
-console.log(`CSS blocks (css/components + css/site): ${blocks.length}; with a demo: ${withDemo.length}; without: ${without.length}`);
+console.log(`CSS blocks (css/components): ${blocks.length}; with a demo: ${withDemo.length}; without: ${without.length}`);
 if (without.length) {
   const byFile = {};
   for (const b of without) (byFile[blockSource.get(b)] ||= []).push(b);

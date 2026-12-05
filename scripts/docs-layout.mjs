@@ -113,7 +113,7 @@ export function header(activeHref, base = '') {
     </header>`;
 }
 
-// Side menu: the pattern of design-system.html (grouped links): Pages and Components.
+// Side menu: grouped links, Pages and Components.
 function sidebarDs(activeHref, base = '') {
   const link = (n) => `<a class="docs-ds-nav__link" href="${base}${n.href}"${n.href === activeHref ? ' aria-current="page"' : ''}>${n.label}</a>`;
   // Components with a navGroup in components-content.json (for example Navigation) get their own labelled group.
@@ -208,6 +208,7 @@ export function renderPage({ title, activeHref, body, base = '', stylesheets = n
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   ${links}
+  <link rel="stylesheet" href="${base}docs-header.css" />
   <link rel="stylesheet" href="${base}docs.css" />
 </head>
 <body>

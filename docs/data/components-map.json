@@ -2789,15 +2789,6 @@
     {
       "selector": ".btn--solar",
       "component": "Button"
-    },
-    {
-      "selector": ".case-card__action--disabled",
-      "component": "Button",
-      "assignment": "Assigned to Button by the docs generator as the closest component, inference: it is a card action, not a .btn."
-    },
-    {
-      "selector": ".testimonial-card__profile-link",
-      "component": "Link"
     }
   ]
 }

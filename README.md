@@ -1,6 +1,6 @@
 # Hope Design System
 
-**Hope** é a tradução técnica da marca pessoal Renan Moura — product designer com 12 anos de experiência em B2B e B2C. O sistema é flat, editorial e preciso, com influência sutil de animes dos anos 90 como assinatura (nunca como base).
+**Hope** é a tradução técnica da marca pessoal Renan Moura, product designer com 12 anos de experiência em B2B e B2C. O sistema é flat, editorial e preciso, com influência sutil de animes dos anos 90 como assinatura (nunca como base).
 
 *(From `design-organization/DESIGN.md`, Overview.)*
 

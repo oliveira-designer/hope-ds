@@ -3962,7 +3962,7 @@
     {
       "id": "accordion-site",
       "status": "documented",
-      "text": "The site has no accordion or FAQ pattern, so no page was aligned. design-system.html uses <details> for code blocks, which is a different pattern and was not changed."
+      "text": "The site has no accordion or FAQ pattern, so no page was aligned."
     }
   ],
   "unverified": [],

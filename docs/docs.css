@@ -324,7 +324,7 @@
 }
 
 /* ============================================================
-   Page layout: the visual language of design-system.html.
+   Page layout.
    Full width (no container gutters), grouped side menu, card with the live
    example, code revealed by a native <details>. Used by every docs page.
    Hope tokens only. The side menu width is the one fixed literal (see .docs-ds-layout).

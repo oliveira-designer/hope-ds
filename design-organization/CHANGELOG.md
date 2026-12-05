@@ -1,9 +1,58 @@
 # CHANGELOG.md
 # Hope Design System: histórico de mudanças
 
-Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog separado previsto lá, para não inflar o `DESIGN.md`. Fica em `portfolio/design-organization`, junto com os demais `.md` do Hope.
+Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog separado previsto lá, para não inflar o `DESIGN.md`. Fica no repositório `hope-ds`, em `design-organization/`, junto com os demais `.md` do Hope.
 
 ---
+
+## v2.25.0 · 5 de dezembro de 2026 · Hope em repositório próprio: `hope-ds` e o pacote `@renanmoura/hope-css` (MINOR)
+
+**Versão escolhida: MINOR (2.24.0 para 2.25.0), decidida pelo Renan.** Seção 3 do `GOVERNANCE.md` (v1.9). O que muda é a distribuição, e isso é uma adição: o Hope passa a ter repositório e pacote próprios. Nenhum componente Core sai: os componentes que ficaram no portfólio nunca foram do Hope, porque pertencem à biblioteca Hope DS | Portfolio Components (seção 12.7), e o `icon.css` continua no pacote. A cláusula "Remover um componente" (MAJOR quando alguma página usa o componente) não se aplica: ainda não existe consumidor do `@renanmoura/hope-css`, e o portfólio continua na própria cópia congelada da 2.24.0. O agente tinha proposto MAJOR (3.0.0) por essa cláusula; Renan decidiu MINOR pelos motivos acima.
+
+**Decisões do Renan (5/12/2026)**
+- Repositório novo `hope-ds`, ao lado do portfólio, sem o histórico do portfólio; a importação crua veio do commit `a5074f4` do portfólio. O repositório será público no GitHub.
+- Entra no Hope o que está no arquivo Hope DS | Core Components do Figma ou na camada de fundação (tokens e ícone). Por isso o `icon.css` é Core.
+- O cabeçalho dos docs vira chrome só dos docs, copiado do cabeçalho do portfólio.
+- O `PATTERNS.md` fica no portfólio, como documento vivo.
+- O `design-system.html` (v1.4) se aposenta e não foi copiado.
+
+**Adicionado**
+- Pacote `@renanmoura/hope-css` 2.25.0 (`package.json`), que publica `css/tokens.css`, `css/reset.css`, `css/components/` (35 arquivos), `css/hope.css` e `js/` (11 scripts): 51 arquivos no `npm pack --dry-run`, 98,3 kB. Única dependência de desenvolvimento: `playwright` 1.60.0 (`docs:tokens` e `snapshots:open`).
+- `docs/docs-header.css`: cópia sem mudança do `css/site/header.css` do portfólio em `a5074f4`, com um comentário no topo que diz que é chrome dos docs e não faz parte do Hope. Os docs o carregam depois do `css/hope.css` e antes do `docs/docs.css` (`scripts/docs-layout.mjs`). Não entra no `css/hope.css` nem no pacote.
+- `README.md`, `.gitignore` e `.claude/settings.json` (só a lista `deny`).
+
+**Alterado**
+- `css/hope.css`: 37 fontes (tokens, reset e 35 componentes), 179.053 bytes (o do portfólio tem 282.041). A ordem é a do portfólio e cada bloco é idêntico ao da 2.24.0; só saíram os blocos do portfólio.
+- `scripts/build-css.mjs`: sem `css/site/` e sem `SITE_ORDER`.
+- `scripts/check-docs.mjs`: sem `css/auth.css`; ignora pastas que não existem (`case-studies/`); sem arquivo vendorizado e sem o `css/output.css` na lista de gerados; as classes do `docs/docs-header.css` contam como chrome, como as do `docs.css` (o lint de cor continua só no `docs.css`); textos de saída sem `css/site` e sem a nota do Tailwind.
+- `scripts/build-components-doc.mjs`: sem `css/auth.css`.
+- `scripts/docs-layout.mjs`: o link "Portfolio site" aponta para `https://www.renanmoura.dev/` (antes `../index.html`, que não existe no hope-ds); carrega o `docs-header.css`; comentário e frase do `docs/index.html` sem `design-system.html` e sem `css/site/*`.
+- `docs/data/accepted-divergences.json`: saem cinco entradas cujas regras apontam só para arquivos que ficaram no portfólio: "Compact UI text at 140%", "Airy body text at 170%", "Small secondary text at 11px with positive tracking", "Waiting for the auth gate" e "Auth gate input keeps a 16px floor". Ficam "Lightbox backdrop blur", "Documentation chrome at 140%", "Alert and Toast border contrast" e as entradas de token.
+- `docs/data/components-map.json`: saem os seletores `codeOnly` `.case-card__action--disabled` e `.testimonial-card__profile-link`.
+- `docs/data/components-content.json` e `docs/docs.css`: saem as menções ao `design-system.html`.
+- Docs regerados (`docs:components`, `docs:review`, `docs:tokens`): 81 tokens marcados como sem uso (eram 57 no portfólio; 24 só eram usados pelo CSS do portfólio).
+- Versão 2.25.0 em `package.json`, `package-lock.json`, cabeçalho do `css/tokens.css` (e do `css/hope.css`, gerado) e `DESIGN.md` (YAML e rodapé).
+- Este arquivo: a frase da linha 4 passa a dizer que ele fica no repositório `hope-ds`.
+
+**Removido (do hope-ds; continua no portfólio)**
+- Componentes do portfólio: `case-card`, `persona`, `testimonial-card`, `logo-strip`, `cs-figure`, `case-section`.
+- Sem componente no Figma: `text-highlight`, `brand-list`, `case-lead`, `result-card`, `skill-card`.
+- A camada `css/site/` (19 arquivos), `css/auth.css`, os arquivos do Tailwind e os scripts `animations.js`, `auth.js`, `case-toc.js` e `counter.js`.
+- `design-organization/PATTERNS.md`, que volta a ser documento vivo do portfólio.
+
+**Medido (Chromium, `file://`, animações e transições desligadas)**
+- Estilo computado de todos os elementos do `main` nas 36 páginas de docs, Light e Dark, contra os docs do portfólio: nenhuma diferença nos exemplos. O `svg.icon.menu__icon`, que perdia o `fill: currentColor` sem o `icon.css`, voltou a `rgb(13, 13, 15)` no Light e `rgb(255, 255, 255)` no Dark, igual ao portfólio.
+- Cabeçalho dos docs (`index.html`, `components/button.html` e `tokens.html`; 1280 e 390; Light e Dark; em 390 também com o menu aberto; 18 casos): 13 capturas idênticas; nos outros 5, diferenças de 0,016 px na largura de textos, que a comparação do portfólio com ele mesmo também mostra (ruído de medida de texto, não CSS). A única diferença intencional é o `href` do "Portfolio site".
+- `docs:check`: 0 erros, 0 avisos. Link check: 1.852 referências locais nos docs, 0 quebradas. `css/hope.css` em dia (`--check`).
+
+**Não verificado**
+- Firefox, WebKit, leitor de tela e aparelho real. `design:lint` e `snapshots:open` não rodaram.
+
+**Em aberto**
+- `js/lightbox.js` (Core) mira `.case-section img`, um seletor do portfólio; passar a opt-in depois.
+- Os cinco arquivos sem correspondência (`text-highlight`, `brand-list`, `case-lead`, `result-card`, `skill-card`) também não têm componente no Hope DS | Portfolio Components.
+- Prosa do `GOVERNANCE.md` e do `DESIGN.md` que ainda descreve o portfólio, para uma revisão separada.
+- Reconstruir o cabeçalho dos docs com componentes Core, depois.
 
 ## v2.24.0 · 2 de dezembro de 2026 · Bar row empilhado, Chart com Badge e os gráficos do Cloud Cost (MINOR)
 
