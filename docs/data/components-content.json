@@ -723,6 +723,339 @@
   "unverified": []
 },
 {
+  "slug": "multiselect",
+  "name": "Multiselect",
+  "scripts": [
+    "position.js",
+    "popover.js",
+    "multiselect.js"
+  ],
+  "figma": {
+    "pageId": "2735:2",
+    "sets": [
+      {
+        "name": "Multiselect",
+        "id": "2738:195"
+      },
+      {
+        "name": "Multiselect panel",
+        "id": "2738:176"
+      }
+    ]
+  },
+  "summary": "A field that picks several values from a list. The trigger looks like the Select; it opens a panel with a Select all and a Clear action and one Checkbox per option. A choice applies at once, there is no confirm button, and the options are real checkboxes, so a form submits them natively.",
+  "whenToUse": [
+    "Choosing any number of values from a list that is too long to show as a group of Checkbox.",
+    "A filter where the person may want all, none or a few of the options, with Select all and Clear within reach.",
+    "A value the form submits as several fields of the same name."
+  ],
+  "whenNotToUse": [
+    "One value from a list: use Select.",
+    "Two to five options that can stay visible: use a group of Checkbox.",
+    "A list the person must search, group or create items in: this component has no search, no groups and no tags.",
+    "A choice that needs a confirm step: the panel applies each change at once."
+  ],
+  "properties": [
+    {
+      "name": "Size",
+      "type": "variant",
+      "options": [
+        "Medium",
+        "Small"
+      ],
+      "default": "Medium"
+    },
+    {
+      "name": "Value",
+      "type": "variant",
+      "options": [
+        "Empty",
+        "Filled"
+      ],
+      "default": "Empty"
+    },
+    {
+      "name": "State",
+      "type": "variant",
+      "options": [
+        "Default",
+        "Hover",
+        "Focus",
+        "Error",
+        "Disabled",
+        "Open"
+      ],
+      "default": "Default"
+    },
+    {
+      "name": "Show label",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "Label",
+      "type": "text",
+      "default": "Label"
+    },
+    {
+      "name": "Placeholder",
+      "type": "text",
+      "default": "Select options"
+    },
+    {
+      "name": "Value text",
+      "type": "text",
+      "default": "2 selected",
+      "note": "The Figma text says: the name of the option, \"N selected\" or \"All selected\"."
+    },
+    {
+      "name": "Show helper text",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "Helper text",
+      "type": "text",
+      "default": "Helper text"
+    },
+    {
+      "name": "Show icon R",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "Scroll (Multiselect panel)",
+      "type": "variant",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off"
+    }
+  ],
+  "layout": {
+    "trigger": {
+      "height": "44 (Size/control-md), 36 with Size=Small (Size/control-sm)",
+      "radius": "Radius/radius-sm",
+      "padding": "Spacing/space-3 on every side, 1px stroke added to the box",
+      "gap": "Spacing/space-1 between label, trigger and helper text; Spacing/space-2 between the value and the icon",
+      "icon": "CaretDown, 16 by 16"
+    },
+    "panel": {
+      "width": "the trigger width",
+      "radius": "Radius/radius-md",
+      "border": "1px Border/Default/Default",
+      "shadow": "Shadow/md",
+      "padding": "none; the header has Spacing/space-3 on every side",
+      "offset": "Spacing/space-2 below the trigger",
+      "layer": "Z-index/z-popover (300)"
+    },
+    "list": {
+      "height": "natural (Scroll=Off) or 200 with vertical scroll (Scroll=On)",
+      "row": "44 high (Size/control-md), Spacing/space-3 on each side, Radius/radius-sm",
+      "scrollbar": "4 wide, Border/Default/Strong, only when the rows overflow"
+    }
+  },
+  "stateTokens": {},
+  "anatomy": [
+    "Label (optional): Body/SemiBold/body-sm semibold, the shared .field__label.",
+    "Trigger: a button that looks like the Select, with the value text and a 16px CaretDown. Medium is 44 high, Small (.multiselect__trigger--sm) is 36.",
+    "Value text: the placeholder while nothing is chosen, the option name for one, \"N selected\" for several and \"All selected\" for every option.",
+    "Panel: border, radius 12, Shadow/md, the trigger width, layer 300.",
+    "Actions: Select all on the start and Clear on the end, two Link, with a 1px divider under them.",
+    "List: one Checkbox row per option, at least 44 high. The whole row is the click target.",
+    "Helper text (optional): Body/Regular/body-xs, the shared .field__help."
+  ],
+  "states": [
+    [
+      "Default",
+      "The shared control box: 1px Border/Input, white fill.",
+      "--color-border-input, --color-bg"
+    ],
+    [
+      "Hover",
+      "The border becomes Border/Strong.",
+      "--color-border-strong"
+    ],
+    [
+      "Focus",
+      "A 2px focus ring with a 2px gap, from :focus-visible.",
+      "--color-border-focus-ring, --focus-ring-width, --focus-ring-gap"
+    ],
+    [
+      "Error",
+      "A Danger border at 1.5px, drawn inside the box, and the helper text turns Danger. Set with aria-invalid=\"true\" on the trigger.",
+      "--color-border-danger-default, --border-width-medium, --color-text-danger-default"
+    ],
+    [
+      "Disabled",
+      "No opacity: Disabled fill, border and text. The panel cannot open.",
+      "--color-bg-disabled-default, --color-border-disabled-default, --color-text-disabled-default"
+    ],
+    [
+      "Open",
+      "The same ring as Focus, from aria-expanded=\"true\". The panel shows below the trigger.",
+      "--color-border-focus-ring, --z-popover, --shadow-md"
+    ],
+    [
+      "Empty and Filled",
+      "Empty shows the placeholder in Text/Default/Tertiary (data-empty on the trigger). Filled shows the summary in the control color.",
+      "--color-text-3, --color-text-1"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Enter and Space",
+      "On the trigger: open or close the panel. On an option: check or uncheck it."
+    ],
+    [
+      "ArrowDown",
+      "On the trigger: open the panel and move the focus to the first option."
+    ],
+    [
+      "Tab and Shift Tab",
+      "Move through Select all, Clear and the options. When the focus leaves the panel, it closes."
+    ],
+    [
+      "Escape",
+      "Closes the panel and returns the focus to the trigger."
+    ]
+  ],
+  "aria": [
+    "The trigger is a button with aria-haspopup=\"dialog\", aria-expanded and aria-controls. Its name is the label plus the value: aria-labelledby points at the label and at the value text.",
+    "Without a visible label, put aria-label on the trigger and on the panel.",
+    "The panel is role=\"dialog\" without aria-modal, named by the label. It does not trap the focus and does not make the page inert.",
+    "The options are real checkboxes in a fieldset with a visually hidden legend, so a screen reader announces the group and each state.",
+    "Error is not only a color: the helper text carries the message and the trigger has aria-invalid=\"true\"."
+  ],
+  "accessibility": {
+    "contrastText": [],
+    "contrastNonText": [],
+    "targetSize": "The trigger is 44 high (36 with Small). Each option row is at least 44 high and the whole row is the target.",
+    "focus": "The ring is the shared one. The focus moves into the panel only when the person presses ArrowDown or Tab.",
+    "note": "Every field needs a name: a visible label tied with aria-labelledby, or aria-label.",
+    "meaning": "The summary text is the visible state of the field, so the state never relies on color alone."
+  },
+  "example": {
+    "markup": "<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-empty-label\">Topics</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-empty-trigger\" data-popover-trigger data-empty aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-empty-panel\" aria-labelledby=\"ms-empty-label ms-empty-value\" aria-describedby=\"ms-empty-help\">\n      <span class=\"multiselect__value\" id=\"ms-empty-value\">Select options</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-empty-panel\" role=\"dialog\" aria-labelledby=\"ms-empty-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-empty-1\" name=\"ms-empty\" value=\"option-1\">\n            <label class=\"checkbox__label\" for=\"ms-empty-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-empty-2\" name=\"ms-empty\" value=\"option-2\">\n            <label class=\"checkbox__label\" for=\"ms-empty-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-empty-3\" name=\"ms-empty\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-empty-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-empty-help\">Helper text</p>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-filled-label\">Topics</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-filled-trigger\" data-popover-trigger aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-filled-panel\" aria-labelledby=\"ms-filled-label ms-filled-value\" aria-describedby=\"ms-filled-help\">\n      <span class=\"multiselect__value\" id=\"ms-filled-value\">2 selected</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-filled-panel\" role=\"dialog\" aria-labelledby=\"ms-filled-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-filled-1\" name=\"ms-filled\" value=\"option-1\" checked>\n            <label class=\"checkbox__label\" for=\"ms-filled-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-filled-2\" name=\"ms-filled\" value=\"option-2\">\n            <label class=\"checkbox__label\" for=\"ms-filled-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-filled-3\" name=\"ms-filled\" value=\"option-3\" checked>\n            <label class=\"checkbox__label\" for=\"ms-filled-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-filled-help\">Helper text</p>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-error-label\">Topics</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-error-trigger\" data-popover-trigger data-empty aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-error-panel\" aria-labelledby=\"ms-error-label ms-error-value\" aria-invalid=\"true\" aria-describedby=\"ms-error-help\">\n      <span class=\"multiselect__value\" id=\"ms-error-value\">Select options</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-error-panel\" role=\"dialog\" aria-labelledby=\"ms-error-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-error-1\" name=\"ms-error\" value=\"option-1\">\n            <label class=\"checkbox__label\" for=\"ms-error-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-error-2\" name=\"ms-error\" value=\"option-2\">\n            <label class=\"checkbox__label\" for=\"ms-error-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-error-3\" name=\"ms-error\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-error-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-error-help\">Choose at least one topic.</p>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-disabled-label\">Topics</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-disabled-trigger\" data-popover-trigger data-empty aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-disabled-panel\" aria-labelledby=\"ms-disabled-label ms-disabled-value\" aria-describedby=\"ms-disabled-help\" disabled>\n      <span class=\"multiselect__value\" id=\"ms-disabled-value\">Select options</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-disabled-panel\" role=\"dialog\" aria-labelledby=\"ms-disabled-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-disabled-1\" name=\"ms-disabled\" value=\"option-1\">\n            <label class=\"checkbox__label\" for=\"ms-disabled-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-disabled-2\" name=\"ms-disabled\" value=\"option-2\">\n            <label class=\"checkbox__label\" for=\"ms-disabled-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-disabled-3\" name=\"ms-disabled\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-disabled-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-disabled-help\">Helper text</p>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-small-label\">Topics</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger multiselect__trigger--sm\" id=\"ms-small-trigger\" data-popover-trigger aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-small-panel\" aria-labelledby=\"ms-small-label ms-small-value\" aria-describedby=\"ms-small-help\">\n      <span class=\"multiselect__value\" id=\"ms-small-value\">Option 2</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-small-panel\" role=\"dialog\" aria-labelledby=\"ms-small-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-small-1\" name=\"ms-small\" value=\"option-1\">\n            <label class=\"checkbox__label\" for=\"ms-small-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-small-2\" name=\"ms-small\" value=\"option-2\" checked>\n            <label class=\"checkbox__label\" for=\"ms-small-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-small-3\" name=\"ms-small\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-small-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-small-help\">Helper text</p>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-bare-trigger\" data-popover-trigger data-empty aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-bare-panel\" aria-label=\"Topics\">\n      <span class=\"multiselect__value\" id=\"ms-bare-value\">Select options</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-bare-panel\" role=\"dialog\" aria-label=\"Topics\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-bare-1\" name=\"ms-bare\" value=\"option-1\">\n            <label class=\"checkbox__label\" for=\"ms-bare-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-bare-2\" name=\"ms-bare\" value=\"option-2\">\n            <label class=\"checkbox__label\" for=\"ms-bare-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-bare-3\" name=\"ms-bare\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-bare-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-scroll-label\">Topics (12 options)</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-scroll-trigger\" data-popover-trigger aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-scroll-panel\" aria-labelledby=\"ms-scroll-label ms-scroll-value\" aria-describedby=\"ms-scroll-help\">\n      <span class=\"multiselect__value\" id=\"ms-scroll-value\">3 selected</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-scroll-panel\" role=\"dialog\" aria-labelledby=\"ms-scroll-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics (12 options)</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-1\" name=\"ms-scroll\" value=\"option-1\" checked>\n            <label class=\"checkbox__label\" for=\"ms-scroll-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-2\" name=\"ms-scroll\" value=\"option-2\" checked>\n            <label class=\"checkbox__label\" for=\"ms-scroll-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-3\" name=\"ms-scroll\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-3\">Option 3</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-4\" name=\"ms-scroll\" value=\"option-4\" checked>\n            <label class=\"checkbox__label\" for=\"ms-scroll-4\">Option 4</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-5\" name=\"ms-scroll\" value=\"option-5\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-5\">Option 5</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-6\" name=\"ms-scroll\" value=\"option-6\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-6\">Option 6</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-7\" name=\"ms-scroll\" value=\"option-7\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-7\">Option 7</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-8\" name=\"ms-scroll\" value=\"option-8\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-8\">Option 8</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-9\" name=\"ms-scroll\" value=\"option-9\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-9\">Option 9</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-10\" name=\"ms-scroll\" value=\"option-10\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-10\">Option 10</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-11\" name=\"ms-scroll\" value=\"option-11\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-11\">Option 11</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-12\" name=\"ms-scroll\" value=\"option-12\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-12\">Option 12</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-scroll-help\">The list scrolls after 200px.</p>\n</div>"
+  },
+  "essential": [
+    "when",
+    "whenNot",
+    "anatomy",
+    "contract",
+    "variants",
+    "states",
+    "keyboard",
+    "positioning",
+    "api",
+    "accessibility",
+    "figma"
+  ],
+  "contract": [
+    "The root is .field.multiselect with data-multiselect. It holds the label (.field__label), .field__control and the helper (.field__help).",
+    "Inside .field__control: the trigger button (.multiselect__trigger, type=\"button\", data-popover-trigger, aria-haspopup=\"dialog\", aria-expanded, aria-controls), the 16px CaretDown (.field__icon) right after it, then the panel (.multiselect__panel, role=\"dialog\", hidden).",
+    "The trigger holds one span, .multiselect__value, with an id. aria-labelledby on the trigger lists the label id and the value id.",
+    "The panel holds .multiselect__actions (two .link buttons with data-multiselect-action=\"all\" and \"clear\") and a fieldset.multiselect__list with a visually hidden legend.",
+    "Each option is .multiselect__option > .checkbox with a real input (type=\"checkbox\", name, value, a unique id) and its .checkbox__label (for). Options with the same name submit as several values.",
+    "Small: add .multiselect__trigger--sm. Error: aria-invalid=\"true\" on the trigger. Disabled: the disabled attribute on the trigger. Empty: data-empty on the trigger (the script keeps it).",
+    "Load js/position.js, js/popover.js and js/multiselect.js, in that order. Without the scripts the panel can be shown by removing hidden, and the CSS places it below the trigger."
+  ],
+  "positioning": [
+    "The panel is inside .field__control, which is positioned, so its width is the trigger width in CSS alone.",
+    "Placement is js/popover.js with js/position.js: below the trigger, aligned to its start, 8px (--space-2) away; it flips above when it does not fit below the trigger in the viewport.",
+    "The panel is on layer 300 and floats over the page, so opening it never moves the content under it (the Figma Open variant draws it in the flow; see the gap multiselect-open-in-flow).",
+    "The list scrolls inside the panel after 200px; the panel itself does not scroll."
+  ],
+  "api": {
+    "attributes": [
+      [
+        "data-multiselect",
+        "none",
+        "On the root: starts the behavior."
+      ],
+      [
+        "data-placeholder",
+        "Select options",
+        "On the root: the text while nothing is chosen."
+      ],
+      [
+        "data-all-label",
+        "All selected",
+        "On the root: the text when every option is chosen."
+      ],
+      [
+        "data-many-label",
+        "{n} selected",
+        "On the root: the text for two or more chosen options. {n} is the count. One chosen option shows its own label."
+      ],
+      [
+        "data-multiselect-action",
+        "none",
+        "On a button in the panel: \"all\" checks every enabled option, \"clear\" unchecks them."
+      ]
+    ],
+    "events": [
+      [
+        "hope:multiselect-change",
+        "detail.values",
+        "Bubbles from the root after a click on an option, Select all or Clear. detail.values is the array of the value of each checked option, in document order."
+      ]
+    ]
+  },
+  "classRoles": {
+    ".multiselect": "The root: the field (with .field) and the positioning context.",
+    ".multiselect__trigger": "The button that looks like the Select. Its box and states are the shared control rules in field.css.",
+    ".multiselect__value": "The summary text, one line with an ellipsis.",
+    ".multiselect__panel": "The floating panel: border, radius 12, Shadow/md, layer 300, the trigger width.",
+    ".multiselect__actions": "The header: Select all and Clear, with a divider under it.",
+    ".multiselect__list": "The fieldset of options: 200px high at most, scrolls on the vertical axis only.",
+    ".multiselect__option": "One row: 44 high at least, the whole row is the click target."
+  },
+  "knownGaps": [
+    {
+      "id": "multiselect-row-hover",
+      "status": "documented",
+      "text": "The option row highlights on hover with Background/Alt. Code only: Figma draws no hover on the row (the Checkbox keeps its own hover). To be drawn in Figma."
+    },
+    {
+      "id": "multiselect-open-in-flow",
+      "status": "documented",
+      "text": "In Figma the Open variants draw the panel in the flow, under the trigger, pushing the helper text down. In code the panel floats (layer 300) and the helper text stays where it is, as in the Select and the Popover."
+    },
+    {
+      "id": "multiselect-row-height",
+      "status": "measured",
+      "text": "A row is 44 high (Size/control-md). Figma stacks 12 of padding around a 20.8 line, which is 44.8. The code follows the control size token."
+    },
+    {
+      "id": "multiselect-scrollbar",
+      "status": "documented",
+      "text": "Figma draws a 4px bar over the list. Chromium and Safari get a 12px track with a 4px thumb (Border/Default/Strong) that takes layout width; Firefox gets its own thin scrollbar with the same color, since it cannot set the thumb width."
+    },
+    {
+      "id": "multiselect-surface-fills",
+      "status": "documented",
+      "text": "The Figma header and rows are filled with literal white. The code leaves them on the panel fill (Background/Default/Default), so they follow the theme."
+    },
+    {
+      "id": "multiselect-screen-reader",
+      "status": "unverified",
+      "text": "Not tested with a screen reader: whether the value text and the checkbox group are announced as intended in NVDA, JAWS and VoiceOver."
+    },
+    {
+      "id": "multiselect-no-search",
+      "status": "documented",
+      "text": "No search, groups, tags in the trigger or maximum selection. Figma defines none of them."
+    }
+  ],
+  "unverified": [],
+  "mapKeys": [
+    "Multiselect",
+    "MultiselectPanel"
+  ]
+},
+{
   "slug": "checkbox",
   "name": "Checkbox",
   "figma": {

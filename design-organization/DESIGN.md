@@ -1,5 +1,5 @@
 ---
-version: v2.25.0
+version: v2.26.0
 name: Hope
 description: >
   Design system pessoal de Renan Moura. Tradução técnica do Brandbook V2.2
@@ -1152,6 +1152,7 @@ Entram neste arquivo e em `css/components/` quando forem implementados no códig
 ### Formulários no código (Lote 1, 2026-11-23)
 
 - **Input, Textarea e Select:** `css/components/field.css` (o que os três compartilham: `.field`, `.field__label`, `.field__control`, `.field__icon`, `.field__help` e a caixa do controle), mais `input.css`, `textarea.css` e `select.css` (`.input`, `.textarea`, `.select`). Estados: Hover (`:hover`), Focus (`:focus-visible`, anel de 2px com 2px de espaço), Error (`aria-invalid="true"`, borda de 1,5px em Danger, o texto do valor não muda) e Disabled (atributo `disabled`, sem `opacity`). Eixo Value: Empty é o placeholder (ou a opção vazia do Select), Filled é a cor própria do controle. O Select é o `<select>` nativo com `appearance: none` e um CaretDown de 16px; o painel de opções é o do navegador (o Menu não está no código).
+- **Multiselect:** `css/components/multiselect.css` (`.multiselect`, `__trigger`, `__value`, `__panel`, `__actions`, `__list`, `__option`), `js/multiselect.js` sobre `js/popover.js` e `js/position.js`. Campo de seleção múltipla: o gatilho é um `<button>` com a aparência do Select (a caixa e os estados são a regra compartilhada do `field.css`, estendida com `.multiselect__trigger` e `--sm`), o painel tem a largura do gatilho, borda de 1px, `--radius-md`, `--shadow-md` e `--z-popover`, abre 8px abaixo e inverte para cima quando não cabe. Cabeçalho com dois `.link` ("Select all" e "Clear"), divisor de 1px e lista de `.checkbox` reais (`name` e `value`, o formulário envia nativamente) com `max-height: 200px` e rolagem só quando transborda (polegar em `--color-border-strong`). Linhas de pelo menos 44px, a linha inteira é o alvo. O resumo ("Select options", a opção, "N selected", "All selected") e `data-empty` são do script; o evento é `hope:multiselect-change`. Estados: Hover, Focus (`:focus-visible`), Open (`aria-expanded="true"`, o mesmo anel), Error (`aria-invalid="true"`) e Disabled. O hover da linha (`--color-bg-alt`) é só código.
 - **Checkbox, Radio e Switch:** `checkbox.css`, `radio.css` e `switch.css` (`.checkbox`, `.radio`, `.switch`, com `__input`, `__text`, `__label` e `__help`). Controles nativos com `appearance: none`. O Switch não tem Error. O hover vale com o ponteiro sobre o rótulo inteiro (inferência, o Figma define só no controle).
 - **Tokens novos:** `--border-width-medium` (1,5px, Figma Stroke/medium) e `--color-border-input` (Figma Border/Utilities/Input: Night/400 no Light e Night/500 no Dark; o `--color-border` do campo media 1,29:1 e não passava de 3:1).
 - **Regra da borda dentro da caixa:** ver Shapes, "Borda dentro da caixa", neste arquivo.
@@ -1248,4 +1249,4 @@ Convenções que o código segue hoje, verificadas em `css/`, `js/` e nos arquiv
 
 **Logos:** `logo-light-mode.svg`, `logo-dark-mode.svg`, `logo-icon.svg` — todos no diretório `/logos`.
 
-*Hope Design System · v2.25.0 · dezembro de 2026 · Renan Moura*
+*Hope Design System · v2.26.0 · dezembro de 2026 · Renan Moura*

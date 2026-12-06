@@ -97,6 +97,7 @@
               <a class="docs-ds-nav__link" href="../components/input.html">Input</a>
               <a class="docs-ds-nav__link" href="../components/textarea.html">Textarea</a>
               <a class="docs-ds-nav__link" href="../components/select.html">Select</a>
+              <a class="docs-ds-nav__link" href="../components/multiselect.html">Multiselect</a>
               <a class="docs-ds-nav__link" href="../components/checkbox.html">Checkbox</a>
               <a class="docs-ds-nav__link" href="../components/radio.html">Radio</a>
               <a class="docs-ds-nav__link" href="../components/switch.html">Switch</a>
@@ -140,7 +141,7 @@
 
           <aside class="docs-note docs-note--banner" role="note">
             <p><strong>Temporary page.</strong> It exists to review what is built and what is missing while the CSS is being restructured. It will be removed once the components are created. Nothing here is a design decision: coverage comes from <code>docs/data/components-map.json</code>, the inventory from <code>docs/data/figma-components-inventory.json</code>, and the stylesheets from <code>docs/data/css-sources.json</code>.</p>
-            <p>39 components, 314 Figma variants, 314 with a CSS class: 39 Complete, 0 Partial, 0 Not created.</p>
+            <p>41 components, 340 Figma variants, 340 with a CSS class: 41 Complete, 0 Partial, 0 Not created.</p>
           </aside>
 
           <section class="docs-group" id="group-primitives" aria-labelledby="group-primitives-title">
@@ -415,7 +416,7 @@
           </section>
 
           <section class="docs-group" id="group-forms" aria-labelledby="group-forms-title">
-            <h2 class="text-h2" id="group-forms-title">Forms <span class="docs-muted">(6 components)</span></h2>
+            <h2 class="text-h2" id="group-forms-title">Forms <span class="docs-muted">(8 components)</span></h2>
           <section class="docs-section docs-unit" id="unit-input" aria-labelledby="unit-input-title">
             <h3 class="text-h3" id="unit-input-title">Input</h3>
             <p class="docs-badges"><span class="badge badge--anchor">20 Figma variants</span> <span class="badge badge--success">CSS 20 / 20</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2323-317" rel="noopener noreferrer">Figma node 2323:317</a></p>
@@ -432,6 +433,18 @@
             <h3 class="text-h3" id="unit-select-title">Select</h3>
             <p class="docs-badges"><span class="badge badge--anchor">20 Figma variants</span> <span class="badge badge--success">CSS 20 / 20</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2402-315" rel="noopener noreferrer">Figma node 2402:315</a></p>
             <p class="docs-section__desc">The 20 covered variants are rendered on <a href="select.html">the Select page</a>.</p>
+          </section>
+
+          <section class="docs-section docs-unit" id="unit-multiselect" aria-labelledby="unit-multiselect-title">
+            <h3 class="text-h3" id="unit-multiselect-title">Multiselect</h3>
+            <p class="docs-badges"><span class="badge badge--anchor">24 Figma variants</span> <span class="badge badge--success">CSS 24 / 24</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2738-195" rel="noopener noreferrer">Figma node 2738:195</a></p>
+            <p class="docs-section__desc">The 24 covered variants are rendered on <a href="multiselect.html">the Multiselect page</a>.</p>
+          </section>
+
+          <section class="docs-section docs-unit" id="unit-multiselect-panel" aria-labelledby="unit-multiselect-panel-title">
+            <h3 class="text-h3" id="unit-multiselect-panel-title">Multiselect panel</h3>
+            <p class="docs-badges"><span class="badge badge--anchor">2 Figma variants</span> <span class="badge badge--success">CSS 2 / 2</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2738-176" rel="noopener noreferrer">Figma node 2738:176</a></p>
+            <p class="docs-section__desc">The 2 covered variants are rendered on <a href="multiselect.html">the Multiselect panel page</a>.</p>
           </section>
 
           <section class="docs-section docs-unit" id="unit-checkbox" aria-labelledby="unit-checkbox-title">
@@ -786,6 +799,24 @@
         <td class="data-table__cell">Input, Menu</td>
         <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2402-315" rel="noopener noreferrer">2402:315</a></td>
       </tr>
+      <tr data-unit-row="Multiselect">
+        <th scope="row" class="data-table__row-header"><a href="#unit-multiselect">Multiselect</a></th>
+        <td class="data-table__cell">Forms</td>
+        <td class="data-table__cell data-table__cell--end">24</td>
+        <td class="data-table__cell data-table__cell--end">24</td>
+        <td class="data-table__cell"><span class="badge badge--success">Complete</span></td>
+        <td class="data-table__cell">Checkbox, Link, Select</td>
+        <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2738-195" rel="noopener noreferrer">2738:195</a></td>
+      </tr>
+      <tr data-unit-row="Multiselect panel">
+        <th scope="row" class="data-table__row-header"><a href="#unit-multiselect-panel">Multiselect panel</a></th>
+        <td class="data-table__cell">Forms</td>
+        <td class="data-table__cell data-table__cell--end">2</td>
+        <td class="data-table__cell data-table__cell--end">2</td>
+        <td class="data-table__cell"><span class="badge badge--success">Complete</span></td>
+        <td class="data-table__cell">Checkbox, Link</td>
+        <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2738-176" rel="noopener noreferrer">2738:176</a></td>
+      </tr>
       <tr data-unit-row="Checkbox">
         <th scope="row" class="data-table__row-header"><a href="#unit-checkbox">Checkbox</a></th>
         <td class="data-table__cell">Forms</td>
@@ -1058,10 +1089,10 @@
       </tr>
       <tr class="docs-row--total" data-totals-row>
         <th scope="row" class="data-table__row-header">Total</th>
-        <td class="data-table__cell">39 components</td>
-        <td class="data-table__cell data-table__cell--end">314</td>
-        <td class="data-table__cell data-table__cell--end">314</td>
-        <td class="data-table__cell">39 Complete, 0 Partial, 0 Not created</td>
+        <td class="data-table__cell">41 components</td>
+        <td class="data-table__cell data-table__cell--end">340</td>
+        <td class="data-table__cell data-table__cell--end">340</td>
+        <td class="data-table__cell">41 Complete, 0 Partial, 0 Not created</td>
         <td class="data-table__cell"><span class="docs-muted">suggestion, not a Figma fact</span></td>
         <td class="data-table__cell"></td>
       </tr>

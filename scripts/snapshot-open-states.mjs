@@ -1,4 +1,4 @@
-// Open-state snapshots of the docs demos (Modal, destructive Modal, Lightbox, Popover), 3 widths x 2 themes = 24 PNGs.
+// Open-state snapshots of the docs demos (Modal, destructive Modal, Lightbox, Popover, Multiselect and, at 375 and 390 only, the Bottom Sheet), 3 widths x 2 themes.
 // The closed Modal and Lightbox are invisible to a full-page snapshot, so this suite opens each demo the way a person does
 // (a click on the real trigger) and captures it. Nothing that ships changes: the demos, the CSS and the JS are the real ones.
 //
@@ -36,6 +36,8 @@ const CASES = [
   { id: 'modal-destructive', page: 'docs/components/modal.html', full: false, open: async (p) => { await p.click('[data-modal-open="modal-demo-destructive"]'); await p.waitForSelector('#modal-demo-destructive:not([hidden])'); } },
   { id: 'lightbox', page: 'docs/components/lightbox.html', full: false, open: async (p) => { await p.click('img[data-lightbox]'); await p.waitForSelector('.lightbox.is-open', { timeout: 3000 }); await p.waitForTimeout(150); } },
   { id: 'popover', page: 'docs/components/popover.html', full: true, open: async (p) => { await p.click('#popover-demo-trigger'); await p.waitForSelector('#popover-demo-panel:not([hidden])'); } },
+  // Multiselect (2.26.0): the demo with 12 options, so the scrolling list is in the shot. A checkout without the page (a baseline from before 2.26.0) skips it.
+  { id: 'multiselect', page: 'docs/components/multiselect.html', full: true, open: async (p) => { await p.click('#ms-scroll-trigger'); await p.waitForSelector('#ms-scroll-panel:not([hidden])'); } },
   // Bottom Sheet (2.18.0): a narrow-screen component, so 375 and 390 only. A checkout whose page does not exist yet (a baseline from
   // before 2.18.0) skips these cases, so --control still compares the cases both checkouts have.
   { id: 'bottom-sheet', page: 'docs/components/bottom-sheet.html', full: false, widths: [375, 390], open: async (p) => { await p.click('[data-bottom-sheet-open="sheet-demo"]'); await p.waitForSelector('#sheet-demo:not([hidden])'); } },

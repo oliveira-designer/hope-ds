@@ -5,6 +5,36 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.26.0 · 6 de dezembro de 2026 · Multiselect (MINOR)
+
+**Versão escolhida: MINOR (2.25.0 para 2.26.0).** Regra aplicada: seção 3 do `GOVERNANCE.md` (v1.9), MINOR cobre "Novo componente". O Figma Core ganhou a página "Multiselect" (`2735:2`) com dois conjuntos: `Multiselect` (`2738:195`, 24 variantes: Size, Value, State com Open) e `Multiselect panel` (`2738:176`, 2 variantes: Scroll Off e On). O inventário passa de 39 para 41 unidades e as variantes com CSS de 314 para 340, 340 de 340. Os três testes da seção 9 estão registrados lá. Esta versão traz só o Multiselect: Card, Card interactive, Answer choice e Answer group ficam para a 2.27.0.
+
+**Adicionado**
+- `css/components/multiselect.css`: `.multiselect` (a raiz, posicionada como o `.popover-anchor`), `.multiselect__trigger`, `__value`, `__panel`, `__actions`, `__list` e `__option`. O gatilho é um `<button>` com a aparência exata do `.select`: a caixa e os estados vêm da regra compartilhada do `field.css`, que ganhou `.multiselect__trigger` (e `--sm`, 36px) nos mesmos grupos de seletores de `.input`, `.textarea` e `.select` (base, altura, hover, focus-visible, error, disabled, espaço do ícone, forced-colors). Nenhuma declaração foi copiada. Open usa o mesmo anel de Focus, por `aria-expanded="true"`. O texto vazio usa `data-empty` no gatilho.
+- Painel: borda de 1px `--color-border`, `--radius-md`, `--shadow-md`, `--z-popover`, sem padding, largura do gatilho (o painel fica dentro do `.field__control`). Cabeçalho com "Select all" e "Clear" (dois `.link`, `space-between`, `--space-3`), divisor de 1px (borda inferior do cabeçalho), lista com `max-height: 200px` (literal, como no Figma: 4,5 linhas de `--size-control-md` dão 198), `overflow-y: auto`, linhas de pelo menos 44px (`--size-control-md`) com `.checkbox` e a linha inteira como alvo de clique (o `::after` do rótulo cobre a linha). Barra de rolagem: polegar em `--color-border-strong` (o token do Figma), 4px de largura e 4px da borda em Chromium e Safari (trilho de `--space-3`, borda transparente de `--space-1`), `scrollbar-width: thin` e `scrollbar-color` onde não há `::-webkit-scrollbar` (Firefox). Só aparece quando as linhas transbordam.
+- `js/multiselect.js` (IIFE, ES5): sobre o `popover.js` e o `position.js`, sem duplicar a lógica deles (o gatilho tem `data-popover-trigger` e `aria-controls`). Acrescenta o texto do resumo por atributos da raiz (`data-placeholder`, `data-all-label`, `data-many-label` com `{n}`; padrões "Select options", "All selected", "{n} selected"; uma opção mostra o próprio rótulo), `data-empty`, `data-multiselect-action="all|clear"`, ArrowDown no gatilho (abre e foca a primeira opção) e o evento `hope:multiselect-change` (borbulha, `detail.values`). As opções são `<input type="checkbox" name value>` reais, então o formulário envia nativamente. Tab para fora do painel fecha (o `popover.js`).
+- Página `docs/components/multiselect.html` (depois do Select, demos em inglês) e entradas em `components-content.json`, `components-map.json` (`Multiselect` 24 e `MultiselectPanel` 2), `components-code-notes.json`, `figma-components-inventory.json` e no mapa de nomes do `build-review-page.mjs`. O gerador de páginas ganhou duas seções genéricas, `api` (atributos e eventos) e `figma` (conjuntos e ids), que nenhum outro componente usa ainda. No `docs/docs.css`: o cartão do demo não corta o painel, e o reset de `fieldset` dos exemplos de formulário não vale para a lista do Multiselect.
+- Caso `multiselect` na suíte de estados abertos (`snapshots:open`).
+
+**Alterado**
+- `css/components/field.css`: `.multiselect__trigger` entra nos grupos de seletores da caixa do controle. Os componentes que já existiam não mudaram: os blocos de `.input`, `.textarea` e `.select` têm as mesmas declarações.
+- Versão 2.26.0 em `package.json`, no `package-lock.json`, nos cabeçalhos de `css/tokens.css` e `css/hope.css` e no `DESIGN.md`. O pacote passa a ter 53 arquivos no `npm pack --dry-run` (104,1 kB); o `css/hope.css` tem 38 fontes e 188.805 bytes.
+
+**Diferenças entre o código e o Figma** (também em `knownGaps` do Multiselect)
+- Hover da linha em `--color-bg-alt`: só no código, o Figma não desenha. Para desenhar no Figma.
+- O Open do Figma desenha o painel no fluxo, empurrando o texto de ajuda. No código o painel flutua (camada 300), como no Select e no Popover.
+- Linha de 44px (`--size-control-md`) contra 44,8 no Figma (12 + 20,8 + 12). Painel Scroll On: 247,8px, igual aos 248 do Figma; Scroll Off: 179,8px contra 183.
+- Barra de rolagem: 4px sobre a lista no Figma. No código, Chromium e Safari com trilho de 12px (a barra ocupa largura em sistemas com barra clássica), Firefox com a barra fina nativa.
+- Cabeçalho e linhas com branco literal no Figma. No código ficam no fundo do painel (`--color-bg`) e seguem o tema.
+
+**Testes** (Chromium, `docs/components/multiselect.html`, 768 por 1024 e 1024 por 768)
+- 19 verificações por tamanho, 38 de 38: gatilho de 44 e 36px, textos do resumo, painel com a largura do gatilho, 8px abaixo e alinhado ao início, anel de 2px aberto, linhas de 44px, a linha inteira alterna, uma opção mostra o rótulo, "2 selected", Select all, Clear com `data-empty`, evento com `detail.values`, Esc devolve o foco ao gatilho, clique fora fecha, ArrowDown abre e foca a primeira opção, Tab para fora fecha, Enter e Espaço pelo teclado, lista de 12 opções com 200px e rolagem, nenhum erro de script.
+- Inverte para cima junto à borda inferior da janela (8px de distância) em 768 por 1024 e 1024 por 768. Larguras de 200, 360 e 560px, com e sem rótulo e texto de ajuda: painel igual ao gatilho, ações dentro do painel, sem rolagem horizontal. Rótulo longo: resumo com reticências e gatilho de 44px, a linha cresce. Forced colors: bordas, divisor e anel em cores do sistema. Dark: tokens de tema aplicados.
+- `css:build`, `docs:components`, `docs:review`, `docs:tokens` e `docs:check` sem erros.
+- Não testado: leitor de tela (NVDA, JAWS, VoiceOver); registrado como lacuna `multiselect-screen-reader`.
+
+---
+
 ## v2.25.0 · 5 de dezembro de 2026 · Hope em repositório próprio: `hope-ds` e o pacote `@renanmoura/hope-css` (MINOR)
 
 **Versão escolhida: MINOR (2.24.0 para 2.25.0), decidida pelo Renan.** Seção 3 do `GOVERNANCE.md` (v1.9). O que muda é a distribuição, e isso é uma adição: o Hope passa a ter repositório e pacote próprios. Nenhum componente Core sai: os componentes que ficaram no portfólio nunca foram do Hope, porque pertencem à biblioteca Hope DS | Portfolio Components (seção 12.7), e o `icon.css` continua no pacote. A cláusula "Remover um componente" (MAJOR quando alguma página usa o componente) não se aplica: ainda não existe consumidor do `@renanmoura/hope-css`, e o portfólio continua na própria cópia congelada da 2.24.0. O agente tinha proposto MAJOR (3.0.0) por essa cláusula; Renan decidiu MINOR pelos motivos acima.

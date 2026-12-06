@@ -72,6 +72,8 @@ const MAP_KEY = {
   Input: 'Input',
   Textarea: 'Textarea',
   Select: 'Select',
+  Multiselect: 'Multiselect',
+  'Multiselect panel': 'MultiselectPanel',
   Checkbox: 'Checkbox',
   Radio: 'Radio',
   Switch: 'Switch',

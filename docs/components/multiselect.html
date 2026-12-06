@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <script>
+    (function () {
+      var KEY = 'hope-docs-theme';
+      var html = document.documentElement;
+      var mq = null;
+      try { mq = window.matchMedia('(prefers-color-scheme: dark)'); } catch (e) {}
+      var current = null; // in-memory choice, used when localStorage is blocked
+      function stored() {
+        if (current) return current;
+        try {
+          var v = localStorage.getItem(KEY);
+          return v === 'dark' || v === 'system' ? v : 'light';
+        } catch (e) { return 'light'; }
+      }
+      function resolve(choice) { return choice === 'system' ? (mq && mq.matches ? 'dark' : 'light') : choice; }
+      function apply(choice) { html.setAttribute('data-theme', resolve(choice)); }
+      window.hopeDocsTheme = {
+        get: stored,
+        set: function (choice) {
+          current = choice;
+          try { localStorage.setItem(KEY, choice); } catch (e) {}
+          apply(choice);
+        },
+        apply: apply,
+        mq: mq
+      };
+      apply(stored());
+    })();
+  </script>
+  <title>Multiselect | Hope DS docs</title>
+  <link rel="icon" type="image/svg+xml" href="../../logos/logo-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/hope.css" />
+  <link rel="stylesheet" href="../docs-header.css" />
+  <link rel="stylesheet" href="../docs.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top" role="banner">
+      <nav class="nav" role="navigation" aria-label="Docs navigation">
+        <a href="../index.html" class="nav__logo" aria-label="Hope DS docs home">
+          <img src="../../logos/logo-light-mode.svg" alt="Renan Moura" class="nav__logo-light" />
+          <img src="../../logos/logo-dark-mode.svg" alt="Renan Moura" class="nav__logo-dark" />
+        </a>
+        <div class="nav__controls">
+          <div class="nav__links">
+            <a href="../index.html" class="nav__link">Overview</a>
+            <a href="../tokens.html" class="nav__link">Tokens</a>
+            <a href="../components/index.html" class="nav__link nav__link--active" aria-current="page">Components</a>
+            <a href="https://www.renanmoura.dev/" class="nav__link">Portfolio site</a>
+          </div>
+          <div class="docs-theme" role="group" aria-label="Theme">
+            <button type="button" class="docs-theme__btn" data-theme-choice="light" aria-pressed="false">Light</button>
+            <button type="button" class="docs-theme__btn" data-theme-choice="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="docs-theme__btn" data-theme-choice="system" aria-pressed="false">System</button>
+          </div>
+          <button class="nav__hamburger" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+            <svg viewBox="0 0 256 256" fill="currentColor" id="iconBurger" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>
+            <svg viewBox="0 0 256 256" fill="currentColor" id="iconClose" aria-hidden="true" focusable="false" style="display:none"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
+          </button>
+        </div>
+      </nav>
+      <div class="nav__mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+        <a href="../index.html" class="nav__mobile-link">Overview</a>
+        <a href="../tokens.html" class="nav__mobile-link">Tokens</a>
+        <a href="../components/index.html" class="nav__mobile-link nav__link--active">Components</a>
+        <a href="https://www.renanmoura.dev/" class="nav__mobile-link">Portfolio site</a>
+      </div>
+    </header>
+
+  <main id="main" class="docs-main">
+    <div class="docs-ds-layout">
+        <aside class="docs-ds-sidebar">
+          <nav aria-label="Docs pages">
+            <div class="docs-ds-nav__group">
+              <p class="docs-ds-nav__label text-label">Pages</p>
+              <a class="docs-ds-nav__link" href="../index.html">Overview</a>
+              <a class="docs-ds-nav__link" href="../tokens.html">Tokens</a>
+              <a class="docs-ds-nav__link" href="../components/index.html">Components</a>
+            </div>
+            <div class="docs-ds-nav__group">
+              <p class="docs-ds-nav__label text-label">Components</p>
+              <a class="docs-ds-nav__link" href="../components/button.html">Button</a>
+              <a class="docs-ds-nav__link" href="../components/badge.html">Badge</a>
+              <a class="docs-ds-nav__link" href="../components/link.html">Link</a>
+              <a class="docs-ds-nav__link" href="../components/separator.html">Separator</a>
+              <a class="docs-ds-nav__link" href="../components/logo.html">Logo</a>
+              <a class="docs-ds-nav__link" href="../components/input.html">Input</a>
+              <a class="docs-ds-nav__link" href="../components/textarea.html">Textarea</a>
+              <a class="docs-ds-nav__link" href="../components/select.html">Select</a>
+              <a class="docs-ds-nav__link" href="../components/multiselect.html" aria-current="page">Multiselect</a>
+              <a class="docs-ds-nav__link" href="../components/checkbox.html">Checkbox</a>
+              <a class="docs-ds-nav__link" href="../components/radio.html">Radio</a>
+              <a class="docs-ds-nav__link" href="../components/switch.html">Switch</a>
+              <a class="docs-ds-nav__link" href="../components/alert.html">Alert</a>
+              <a class="docs-ds-nav__link" href="../components/toast.html">Toast</a>
+              <a class="docs-ds-nav__link" href="../components/empty-state.html">Empty state</a>
+              <a class="docs-ds-nav__link" href="../components/tooltip.html">Tooltip</a>
+              <a class="docs-ds-nav__link" href="../components/progress.html">Progress</a>
+              <a class="docs-ds-nav__link" href="../components/spinner.html">Spinner</a>
+              <a class="docs-ds-nav__link" href="../components/skeleton.html">Skeleton</a>
+              <a class="docs-ds-nav__link" href="../components/icon-button.html">Icon Button</a>
+              <a class="docs-ds-nav__link" href="../components/review.html">Review (temporary)</a>
+            </div>
+            <div class="docs-ds-nav__group">
+              <p class="docs-ds-nav__label text-label">Navigation</p>
+              <a class="docs-ds-nav__link" href="../components/tabs.html">Tabs</a>
+              <a class="docs-ds-nav__link" href="../components/breadcrumb.html">Breadcrumb</a>
+              <a class="docs-ds-nav__link" href="../components/pagination.html">Pagination</a>
+              <a class="docs-ds-nav__link" href="../components/menu.html">Menu</a>
+            </div>
+            <div class="docs-ds-nav__group">
+              <p class="docs-ds-nav__label text-label">Overlays and data</p>
+              <a class="docs-ds-nav__link" href="../components/table.html">Table</a>
+              <a class="docs-ds-nav__link" href="../components/modal.html">Modal</a>
+              <a class="docs-ds-nav__link" href="../components/bottom-sheet.html">Bottom Sheet</a>
+              <a class="docs-ds-nav__link" href="../components/popover.html">Popover</a>
+              <a class="docs-ds-nav__link" href="../components/lightbox.html">Lightbox</a>
+              <a class="docs-ds-nav__link" href="../components/avatar.html">Avatar</a>
+              <a class="docs-ds-nav__link" href="../components/tag.html">Tag</a>
+              <a class="docs-ds-nav__link" href="../components/accordion.html">Accordion</a>
+              <a class="docs-ds-nav__link" href="../components/chart.html">Chart</a>
+            </div>
+          </nav>
+        </aside>
+        <div class="docs-ds-content">
+          <header class="docs-ds-head">
+            <h1 class="text-h1">Multiselect</h1>
+            <p class="docs-ds-desc">A field that picks several values from a list. The trigger looks like the Select; it opens a panel with a Select all and a Clear action and one Checkbox per option. A choice applies at once, there is no confirm button, and the options are real checkboxes, so a form submits them natively.</p>
+          </header>
+
+          <section class="docs-ds-section" id="example" aria-labelledby="example-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="example-title">Live example</h2>
+            <div class="docs-ds-card">
+              <div class="docs-ds-preview">
+                <!-- demo:start --><div class="field multiselect" data-multiselect>
+                    <span class="field__label" id="ms-empty-label">Topics</span>
+                    <div class="field__control">
+                      <button type="button" class="multiselect__trigger" id="ms-empty-trigger" data-popover-trigger data-empty aria-haspopup="dialog" aria-expanded="false" aria-controls="ms-empty-panel" aria-labelledby="ms-empty-label ms-empty-value" aria-describedby="ms-empty-help">
+                        <span class="multiselect__value" id="ms-empty-value">Select options</span>
+                      </button>
+                      <svg class="field__icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+                      <div class="multiselect__panel" id="ms-empty-panel" role="dialog" aria-labelledby="ms-empty-label" hidden>
+                        <div class="multiselect__actions">
+                          <button type="button" class="link" data-multiselect-action="all">Select all</button>
+                          <button type="button" class="link" data-multiselect-action="clear">Clear</button>
+                        </div>
+                        <fieldset class="multiselect__list">
+                          <legend class="visually-hidden">Topics</legend>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-empty-1" name="ms-empty" value="option-1">
+                              <label class="checkbox__label" for="ms-empty-1">Option 1</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-empty-2" name="ms-empty" value="option-2">
+                              <label class="checkbox__label" for="ms-empty-2">Option 2</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-empty-3" name="ms-empty" value="option-3">
+                              <label class="checkbox__label" for="ms-empty-3">Option 3</label>
+                            </div>
+                          </div>
+                        </fieldset>
+                      </div>
+                    </div>
+                    <p class="field__help" id="ms-empty-help">Helper text</p>
+                  </div>
+                  <div class="field multiselect" data-multiselect>
+                    <span class="field__label" id="ms-filled-label">Topics</span>
+                    <div class="field__control">
+                      <button type="button" class="multiselect__trigger" id="ms-filled-trigger" data-popover-trigger aria-haspopup="dialog" aria-expanded="false" aria-controls="ms-filled-panel" aria-labelledby="ms-filled-label ms-filled-value" aria-describedby="ms-filled-help">
+                        <span class="multiselect__value" id="ms-filled-value">2 selected</span>
+                      </button>
+                      <svg class="field__icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+                      <div class="multiselect__panel" id="ms-filled-panel" role="dialog" aria-labelledby="ms-filled-label" hidden>
+                        <div class="multiselect__actions">
+                          <button type="button" class="link" data-multiselect-action="all">Select all</button>
+                          <button type="button" class="link" data-multiselect-action="clear">Clear</button>
+                        </div>
+                        <fieldset class="multiselect__list">
+                          <legend class="visually-hidden">Topics</legend>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-filled-1" name="ms-filled" value="option-1" checked>
+                              <label class="checkbox__label" for="ms-filled-1">Option 1</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-filled-2" name="ms-filled" value="option-2">
+                              <label class="checkbox__label" for="ms-filled-2">Option 2</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-filled-3" name="ms-filled" value="option-3" checked>
+                              <label class="checkbox__label" for="ms-filled-3">Option 3</label>
+                            </div>
+                          </div>
+                        </fieldset>
+                      </div>
+                    </div>
+                    <p class="field__help" id="ms-filled-help">Helper text</p>
+                  </div>
+                  <div class="field multiselect" data-multiselect>
+                    <span class="field__label" id="ms-error-label">Topics</span>
+                    <div class="field__control">
+                      <button type="button" class="multiselect__trigger" id="ms-error-trigger" data-popover-trigger data-empty aria-haspopup="dialog" aria-expanded="false" aria-controls="ms-error-panel" aria-labelledby="ms-error-label ms-error-value" aria-invalid="true" aria-describedby="ms-error-help">
+                        <span class="multiselect__value" id="ms-error-value">Select options</span>
+                      </button>
+                      <svg class="field__icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+                      <div class="multiselect__panel" id="ms-error-panel" role="dialog" aria-labelledby="ms-error-label" hidden>
+                        <div class="multiselect__actions">
+                          <button type="button" class="link" data-multiselect-action="all">Select all</button>
+                          <button type="button" class="link" data-multiselect-action="clear">Clear</button>
+                        </div>
+                        <fieldset class="multiselect__list">
+                          <legend class="visually-hidden">Topics</legend>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-error-1" name="ms-error" value="option-1">
+                              <label class="checkbox__label" for="ms-error-1">Option 1</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-error-2" name="ms-error" value="option-2">
+                              <label class="checkbox__label" for="ms-error-2">Option 2</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-error-3" name="ms-error" value="option-3">
+                              <label class="checkbox__label" for="ms-error-3">Option 3</label>
+                            </div>
+                          </div>
+                        </fieldset>
+                      </div>
+                    </div>
+                    <p class="field__help" id="ms-error-help">Choose at least one topic.</p>
+                  </div>
+                  <div class="field multiselect" data-multiselect>
+                    <span class="field__label" id="ms-disabled-label">Topics</span>
+                    <div class="field__control">
+                      <button type="button" class="multiselect__trigger" id="ms-disabled-trigger" data-popover-trigger data-empty aria-haspopup="dialog" aria-expanded="false" aria-controls="ms-disabled-panel" aria-labelledby="ms-disabled-label ms-disabled-value" aria-describedby="ms-disabled-help" disabled>
+                        <span class="multiselect__value" id="ms-disabled-value">Select options</span>
+                      </button>
+                      <svg class="field__icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+                      <div class="multiselect__panel" id="ms-disabled-panel" role="dialog" aria-labelledby="ms-disabled-label" hidden>
+                        <div class="multiselect__actions">
+                          <button type="button" class="link" data-multiselect-action="all">Select all</button>
+                          <button type="button" class="link" data-multiselect-action="clear">Clear</button>
+                        </div>
+                        <fieldset class="multiselect__list">
+                          <legend class="visually-hidden">Topics</legend>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-disabled-1" name="ms-disabled" value="option-1">
+                              <label class="checkbox__label" for="ms-disabled-1">Option 1</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-disabled-2" name="ms-disabled" value="option-2">
+                              <label class="checkbox__label" for="ms-disabled-2">Option 2</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-disabled-3" name="ms-disabled" value="option-3">
+                              <label class="checkbox__label" for="ms-disabled-3">Option 3</label>
+                            </div>
+                          </div>
+                        </fieldset>
+                      </div>
+                    </div>
+                    <p class="field__help" id="ms-disabled-help">Helper text</p>
+                  </div>
+                  <div class="field multiselect" data-multiselect>
+                    <span class="field__label" id="ms-small-label">Topics</span>
+                    <div class="field__control">
+                      <button type="button" class="multiselect__trigger multiselect__trigger--sm" id="ms-small-trigger" data-popover-trigger aria-haspopup="dialog" aria-expanded="false" aria-controls="ms-small-panel" aria-labelledby="ms-small-label ms-small-value" aria-describedby="ms-small-help">
+                        <span class="multiselect__value" id="ms-small-value">Option 2</span>
+                      </button>
+                      <svg class="field__icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+                      <div class="multiselect__panel" id="ms-small-panel" role="dialog" aria-labelledby="ms-small-label" hidden>
+                        <div class="multiselect__actions">
+                          <button type="button" class="link" data-multiselect-action="all">Select all</button>
+                          <button type="button" class="link" data-multiselect-action="clear">Clear</button>
+                        </div>
+                        <fieldset class="multiselect__list">
+                          <legend class="visually-hidden">Topics</legend>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-small-1" name="ms-small" value="option-1">
+                              <label class="checkbox__label" for="ms-small-1">Option 1</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-small-2" name="ms-small" value="option-2" checked>
+                              <label class="checkbox__label" for="ms-small-2">Option 2</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-small-3" name="ms-small" value="option-3">
+                              <label class="checkbox__label" for="ms-small-3">Option 3</label>
+                            </div>
+                          </div>
+                        </fieldset>
+                      </div>
+                    </div>
+                    <p class="field__help" id="ms-small-help">Helper text</p>
+                  </div>
+                  <div class="field multiselect" data-multiselect>
+                    <div class="field__control">
+                      <button type="button" class="multiselect__trigger" id="ms-bare-trigger" data-popover-trigger data-empty aria-haspopup="dialog" aria-expanded="false" aria-controls="ms-bare-panel" aria-label="Topics">
+                        <span class="multiselect__value" id="ms-bare-value">Select options</span>
+                      </button>
+                      <svg class="field__icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+                      <div class="multiselect__panel" id="ms-bare-panel" role="dialog" aria-label="Topics" hidden>
+                        <div class="multiselect__actions">
+                          <button type="button" class="link" data-multiselect-action="all">Select all</button>
+                          <button type="button" class="link" data-multiselect-action="clear">Clear</button>
+                        </div>
+                        <fieldset class="multiselect__list">
+                          <legend class="visually-hidden">Topics</legend>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-bare-1" name="ms-bare" value="option-1">
+                              <label class="checkbox__label" for="ms-bare-1">Option 1</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-bare-2" name="ms-bare" value="option-2">
+                              <label class="checkbox__label" for="ms-bare-2">Option 2</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-bare-3" name="ms-bare" value="option-3">
+                              <label class="checkbox__label" for="ms-bare-3">Option 3</label>
+                            </div>
+                          </div>
+                        </fieldset>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="field multiselect" data-multiselect>
+                    <span class="field__label" id="ms-scroll-label">Topics (12 options)</span>
+                    <div class="field__control">
+                      <button type="button" class="multiselect__trigger" id="ms-scroll-trigger" data-popover-trigger aria-haspopup="dialog" aria-expanded="false" aria-controls="ms-scroll-panel" aria-labelledby="ms-scroll-label ms-scroll-value" aria-describedby="ms-scroll-help">
+                        <span class="multiselect__value" id="ms-scroll-value">3 selected</span>
+                      </button>
+                      <svg class="field__icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+                      <div class="multiselect__panel" id="ms-scroll-panel" role="dialog" aria-labelledby="ms-scroll-label" hidden>
+                        <div class="multiselect__actions">
+                          <button type="button" class="link" data-multiselect-action="all">Select all</button>
+                          <button type="button" class="link" data-multiselect-action="clear">Clear</button>
+                        </div>
+                        <fieldset class="multiselect__list">
+                          <legend class="visually-hidden">Topics (12 options)</legend>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-scroll-1" name="ms-scroll" value="option-1" checked>
+                              <label class="checkbox__label" for="ms-scroll-1">Option 1</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-scroll-2" name="ms-scroll" value="option-2" checked>
+                              <label class="checkbox__label" for="ms-scroll-2">Option 2</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-scroll-3" name="ms-scroll" value="option-3">
+                              <label class="checkbox__label" for="ms-scroll-3">Option 3</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-scroll-4" name="ms-scroll" value="option-4" checked>
+                              <label class="checkbox__label" for="ms-scroll-4">Option 4</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-scroll-5" name="ms-scroll" value="option-5">
+                              <label class="checkbox__label" for="ms-scroll-5">Option 5</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-scroll-6" name="ms-scroll" value="option-6">
+                              <label class="checkbox__label" for="ms-scroll-6">Option 6</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-scroll-7" name="ms-scroll" value="option-7">
+                              <label class="checkbox__label" for="ms-scroll-7">Option 7</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-scroll-8" name="ms-scroll" value="option-8">
+                              <label class="checkbox__label" for="ms-scroll-8">Option 8</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-scroll-9" name="ms-scroll" value="option-9">
+                              <label class="checkbox__label" for="ms-scroll-9">Option 9</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-scroll-10" name="ms-scroll" value="option-10">
+                              <label class="checkbox__label" for="ms-scroll-10">Option 10</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-scroll-11" name="ms-scroll" value="option-11">
+                              <label class="checkbox__label" for="ms-scroll-11">Option 11</label>
+                            </div>
+                          </div>
+                          <div class="multiselect__option">
+                            <div class="checkbox">
+                              <input type="checkbox" class="checkbox__input" id="ms-scroll-12" name="ms-scroll" value="option-12">
+                              <label class="checkbox__label" for="ms-scroll-12">Option 12</label>
+                            </div>
+                          </div>
+                        </fieldset>
+                      </div>
+                    </div>
+                    <p class="field__help" id="ms-scroll-help">The list scrolls after 200px.</p>
+                  </div><!-- demo:end -->
+              </div>
+            </div>
+            <details class="docs-ds-code">
+              <summary>HTML</summary>
+<pre class="docs-ds-code__block">&lt;div class=&quot;field multiselect&quot; data-multiselect&gt;
+  &lt;span class=&quot;field__label&quot; id=&quot;ms-empty-label&quot;&gt;Topics&lt;/span&gt;
+  &lt;div class=&quot;field__control&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;multiselect__trigger&quot; id=&quot;ms-empty-trigger&quot; data-popover-trigger data-empty aria-haspopup=&quot;dialog&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;ms-empty-panel&quot; aria-labelledby=&quot;ms-empty-label ms-empty-value&quot; aria-describedby=&quot;ms-empty-help&quot;&gt;
+      &lt;span class=&quot;multiselect__value&quot; id=&quot;ms-empty-value&quot;&gt;Select options&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;svg class=&quot;field__icon&quot; viewBox=&quot;0 0 256 256&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z&quot;/&gt;&lt;/svg&gt;
+    &lt;div class=&quot;multiselect__panel&quot; id=&quot;ms-empty-panel&quot; role=&quot;dialog&quot; aria-labelledby=&quot;ms-empty-label&quot; hidden&gt;
+      &lt;div class=&quot;multiselect__actions&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;link&quot; data-multiselect-action=&quot;all&quot;&gt;Select all&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;link&quot; data-multiselect-action=&quot;clear&quot;&gt;Clear&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;fieldset class=&quot;multiselect__list&quot;&gt;
+        &lt;legend class=&quot;visually-hidden&quot;&gt;Topics&lt;/legend&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-empty-1&quot; name=&quot;ms-empty&quot; value=&quot;option-1&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-empty-1&quot;&gt;Option 1&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-empty-2&quot; name=&quot;ms-empty&quot; value=&quot;option-2&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-empty-2&quot;&gt;Option 2&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-empty-3&quot; name=&quot;ms-empty&quot; value=&quot;option-3&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-empty-3&quot;&gt;Option 3&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/fieldset&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;field__help&quot; id=&quot;ms-empty-help&quot;&gt;Helper text&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;field multiselect&quot; data-multiselect&gt;
+  &lt;span class=&quot;field__label&quot; id=&quot;ms-filled-label&quot;&gt;Topics&lt;/span&gt;
+  &lt;div class=&quot;field__control&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;multiselect__trigger&quot; id=&quot;ms-filled-trigger&quot; data-popover-trigger aria-haspopup=&quot;dialog&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;ms-filled-panel&quot; aria-labelledby=&quot;ms-filled-label ms-filled-value&quot; aria-describedby=&quot;ms-filled-help&quot;&gt;
+      &lt;span class=&quot;multiselect__value&quot; id=&quot;ms-filled-value&quot;&gt;2 selected&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;svg class=&quot;field__icon&quot; viewBox=&quot;0 0 256 256&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z&quot;/&gt;&lt;/svg&gt;
+    &lt;div class=&quot;multiselect__panel&quot; id=&quot;ms-filled-panel&quot; role=&quot;dialog&quot; aria-labelledby=&quot;ms-filled-label&quot; hidden&gt;
+      &lt;div class=&quot;multiselect__actions&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;link&quot; data-multiselect-action=&quot;all&quot;&gt;Select all&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;link&quot; data-multiselect-action=&quot;clear&quot;&gt;Clear&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;fieldset class=&quot;multiselect__list&quot;&gt;
+        &lt;legend class=&quot;visually-hidden&quot;&gt;Topics&lt;/legend&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-filled-1&quot; name=&quot;ms-filled&quot; value=&quot;option-1&quot; checked&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-filled-1&quot;&gt;Option 1&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-filled-2&quot; name=&quot;ms-filled&quot; value=&quot;option-2&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-filled-2&quot;&gt;Option 2&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-filled-3&quot; name=&quot;ms-filled&quot; value=&quot;option-3&quot; checked&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-filled-3&quot;&gt;Option 3&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/fieldset&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;field__help&quot; id=&quot;ms-filled-help&quot;&gt;Helper text&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;field multiselect&quot; data-multiselect&gt;
+  &lt;span class=&quot;field__label&quot; id=&quot;ms-error-label&quot;&gt;Topics&lt;/span&gt;
+  &lt;div class=&quot;field__control&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;multiselect__trigger&quot; id=&quot;ms-error-trigger&quot; data-popover-trigger data-empty aria-haspopup=&quot;dialog&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;ms-error-panel&quot; aria-labelledby=&quot;ms-error-label ms-error-value&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;ms-error-help&quot;&gt;
+      &lt;span class=&quot;multiselect__value&quot; id=&quot;ms-error-value&quot;&gt;Select options&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;svg class=&quot;field__icon&quot; viewBox=&quot;0 0 256 256&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z&quot;/&gt;&lt;/svg&gt;
+    &lt;div class=&quot;multiselect__panel&quot; id=&quot;ms-error-panel&quot; role=&quot;dialog&quot; aria-labelledby=&quot;ms-error-label&quot; hidden&gt;
+      &lt;div class=&quot;multiselect__actions&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;link&quot; data-multiselect-action=&quot;all&quot;&gt;Select all&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;link&quot; data-multiselect-action=&quot;clear&quot;&gt;Clear&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;fieldset class=&quot;multiselect__list&quot;&gt;
+        &lt;legend class=&quot;visually-hidden&quot;&gt;Topics&lt;/legend&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-error-1&quot; name=&quot;ms-error&quot; value=&quot;option-1&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-error-1&quot;&gt;Option 1&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-error-2&quot; name=&quot;ms-error&quot; value=&quot;option-2&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-error-2&quot;&gt;Option 2&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-error-3&quot; name=&quot;ms-error&quot; value=&quot;option-3&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-error-3&quot;&gt;Option 3&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/fieldset&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;field__help&quot; id=&quot;ms-error-help&quot;&gt;Choose at least one topic.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;field multiselect&quot; data-multiselect&gt;
+  &lt;span class=&quot;field__label&quot; id=&quot;ms-disabled-label&quot;&gt;Topics&lt;/span&gt;
+  &lt;div class=&quot;field__control&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;multiselect__trigger&quot; id=&quot;ms-disabled-trigger&quot; data-popover-trigger data-empty aria-haspopup=&quot;dialog&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;ms-disabled-panel&quot; aria-labelledby=&quot;ms-disabled-label ms-disabled-value&quot; aria-describedby=&quot;ms-disabled-help&quot; disabled&gt;
+      &lt;span class=&quot;multiselect__value&quot; id=&quot;ms-disabled-value&quot;&gt;Select options&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;svg class=&quot;field__icon&quot; viewBox=&quot;0 0 256 256&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z&quot;/&gt;&lt;/svg&gt;
+    &lt;div class=&quot;multiselect__panel&quot; id=&quot;ms-disabled-panel&quot; role=&quot;dialog&quot; aria-labelledby=&quot;ms-disabled-label&quot; hidden&gt;
+      &lt;div class=&quot;multiselect__actions&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;link&quot; data-multiselect-action=&quot;all&quot;&gt;Select all&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;link&quot; data-multiselect-action=&quot;clear&quot;&gt;Clear&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;fieldset class=&quot;multiselect__list&quot;&gt;
+        &lt;legend class=&quot;visually-hidden&quot;&gt;Topics&lt;/legend&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-disabled-1&quot; name=&quot;ms-disabled&quot; value=&quot;option-1&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-disabled-1&quot;&gt;Option 1&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-disabled-2&quot; name=&quot;ms-disabled&quot; value=&quot;option-2&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-disabled-2&quot;&gt;Option 2&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-disabled-3&quot; name=&quot;ms-disabled&quot; value=&quot;option-3&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-disabled-3&quot;&gt;Option 3&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/fieldset&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;field__help&quot; id=&quot;ms-disabled-help&quot;&gt;Helper text&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;field multiselect&quot; data-multiselect&gt;
+  &lt;span class=&quot;field__label&quot; id=&quot;ms-small-label&quot;&gt;Topics&lt;/span&gt;
+  &lt;div class=&quot;field__control&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;multiselect__trigger multiselect__trigger--sm&quot; id=&quot;ms-small-trigger&quot; data-popover-trigger aria-haspopup=&quot;dialog&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;ms-small-panel&quot; aria-labelledby=&quot;ms-small-label ms-small-value&quot; aria-describedby=&quot;ms-small-help&quot;&gt;
+      &lt;span class=&quot;multiselect__value&quot; id=&quot;ms-small-value&quot;&gt;Option 2&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;svg class=&quot;field__icon&quot; viewBox=&quot;0 0 256 256&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z&quot;/&gt;&lt;/svg&gt;
+    &lt;div class=&quot;multiselect__panel&quot; id=&quot;ms-small-panel&quot; role=&quot;dialog&quot; aria-labelledby=&quot;ms-small-label&quot; hidden&gt;
+      &lt;div class=&quot;multiselect__actions&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;link&quot; data-multiselect-action=&quot;all&quot;&gt;Select all&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;link&quot; data-multiselect-action=&quot;clear&quot;&gt;Clear&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;fieldset class=&quot;multiselect__list&quot;&gt;
+        &lt;legend class=&quot;visually-hidden&quot;&gt;Topics&lt;/legend&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-small-1&quot; name=&quot;ms-small&quot; value=&quot;option-1&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-small-1&quot;&gt;Option 1&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-small-2&quot; name=&quot;ms-small&quot; value=&quot;option-2&quot; checked&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-small-2&quot;&gt;Option 2&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-small-3&quot; name=&quot;ms-small&quot; value=&quot;option-3&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-small-3&quot;&gt;Option 3&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/fieldset&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;field__help&quot; id=&quot;ms-small-help&quot;&gt;Helper text&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;field multiselect&quot; data-multiselect&gt;
+  &lt;div class=&quot;field__control&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;multiselect__trigger&quot; id=&quot;ms-bare-trigger&quot; data-popover-trigger data-empty aria-haspopup=&quot;dialog&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;ms-bare-panel&quot; aria-label=&quot;Topics&quot;&gt;
+      &lt;span class=&quot;multiselect__value&quot; id=&quot;ms-bare-value&quot;&gt;Select options&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;svg class=&quot;field__icon&quot; viewBox=&quot;0 0 256 256&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z&quot;/&gt;&lt;/svg&gt;
+    &lt;div class=&quot;multiselect__panel&quot; id=&quot;ms-bare-panel&quot; role=&quot;dialog&quot; aria-label=&quot;Topics&quot; hidden&gt;
+      &lt;div class=&quot;multiselect__actions&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;link&quot; data-multiselect-action=&quot;all&quot;&gt;Select all&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;link&quot; data-multiselect-action=&quot;clear&quot;&gt;Clear&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;fieldset class=&quot;multiselect__list&quot;&gt;
+        &lt;legend class=&quot;visually-hidden&quot;&gt;Topics&lt;/legend&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-bare-1&quot; name=&quot;ms-bare&quot; value=&quot;option-1&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-bare-1&quot;&gt;Option 1&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-bare-2&quot; name=&quot;ms-bare&quot; value=&quot;option-2&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-bare-2&quot;&gt;Option 2&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-bare-3&quot; name=&quot;ms-bare&quot; value=&quot;option-3&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-bare-3&quot;&gt;Option 3&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/fieldset&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;field multiselect&quot; data-multiselect&gt;
+  &lt;span class=&quot;field__label&quot; id=&quot;ms-scroll-label&quot;&gt;Topics (12 options)&lt;/span&gt;
+  &lt;div class=&quot;field__control&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;multiselect__trigger&quot; id=&quot;ms-scroll-trigger&quot; data-popover-trigger aria-haspopup=&quot;dialog&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;ms-scroll-panel&quot; aria-labelledby=&quot;ms-scroll-label ms-scroll-value&quot; aria-describedby=&quot;ms-scroll-help&quot;&gt;
+      &lt;span class=&quot;multiselect__value&quot; id=&quot;ms-scroll-value&quot;&gt;3 selected&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;svg class=&quot;field__icon&quot; viewBox=&quot;0 0 256 256&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z&quot;/&gt;&lt;/svg&gt;
+    &lt;div class=&quot;multiselect__panel&quot; id=&quot;ms-scroll-panel&quot; role=&quot;dialog&quot; aria-labelledby=&quot;ms-scroll-label&quot; hidden&gt;
+      &lt;div class=&quot;multiselect__actions&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;link&quot; data-multiselect-action=&quot;all&quot;&gt;Select all&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;link&quot; data-multiselect-action=&quot;clear&quot;&gt;Clear&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;fieldset class=&quot;multiselect__list&quot;&gt;
+        &lt;legend class=&quot;visually-hidden&quot;&gt;Topics (12 options)&lt;/legend&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-scroll-1&quot; name=&quot;ms-scroll&quot; value=&quot;option-1&quot; checked&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-scroll-1&quot;&gt;Option 1&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-scroll-2&quot; name=&quot;ms-scroll&quot; value=&quot;option-2&quot; checked&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-scroll-2&quot;&gt;Option 2&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-scroll-3&quot; name=&quot;ms-scroll&quot; value=&quot;option-3&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-scroll-3&quot;&gt;Option 3&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-scroll-4&quot; name=&quot;ms-scroll&quot; value=&quot;option-4&quot; checked&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-scroll-4&quot;&gt;Option 4&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-scroll-5&quot; name=&quot;ms-scroll&quot; value=&quot;option-5&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-scroll-5&quot;&gt;Option 5&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-scroll-6&quot; name=&quot;ms-scroll&quot; value=&quot;option-6&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-scroll-6&quot;&gt;Option 6&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-scroll-7&quot; name=&quot;ms-scroll&quot; value=&quot;option-7&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-scroll-7&quot;&gt;Option 7&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-scroll-8&quot; name=&quot;ms-scroll&quot; value=&quot;option-8&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-scroll-8&quot;&gt;Option 8&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-scroll-9&quot; name=&quot;ms-scroll&quot; value=&quot;option-9&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-scroll-9&quot;&gt;Option 9&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-scroll-10&quot; name=&quot;ms-scroll&quot; value=&quot;option-10&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-scroll-10&quot;&gt;Option 10&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-scroll-11&quot; name=&quot;ms-scroll&quot; value=&quot;option-11&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-scroll-11&quot;&gt;Option 11&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;
+          &lt;div class=&quot;checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-scroll-12&quot; name=&quot;ms-scroll&quot; value=&quot;option-12&quot;&gt;
+            &lt;label class=&quot;checkbox__label&quot; for=&quot;ms-scroll-12&quot;&gt;Option 12&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/fieldset&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;field__help&quot; id=&quot;ms-scroll-help&quot;&gt;The list scrolls after 200px.&lt;/p&gt;
+&lt;/div&gt;</pre>
+            </details>
+          </section>
+
+          <section class="docs-ds-section" id="when" aria-labelledby="when-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="when-title">When to use</h2>
+            <ul class="docs-ds-list"><li>Choosing any number of values from a list that is too long to show as a group of Checkbox.</li><li>A filter where the person may want all, none or a few of the options, with Select all and Clear within reach.</li><li>A value the form submits as several fields of the same name.</li></ul>
+          </section>
+
+          <section class="docs-ds-section" id="when-not" aria-labelledby="when-not-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="when-not-title">When not to use</h2>
+            <ul class="docs-ds-list"><li>One value from a list: use Select.</li><li>Two to five options that can stay visible: use a group of Checkbox.</li><li>A list the person must search, group or create items in: this component has no search, no groups and no tags.</li><li>A choice that needs a confirm step: the panel applies each change at once.</li></ul>
+          </section>
+
+          <section class="docs-ds-section" id="anatomy" aria-labelledby="anatomy-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="anatomy-title">Anatomy</h2>
+            <ul class="docs-ds-list"><li>Label (optional): Body/SemiBold/body-sm semibold, the shared .field__label.</li><li>Trigger: a button that looks like the Select, with the value text and a 16px CaretDown. Medium is 44 high, Small (.multiselect__trigger--sm) is 36.</li><li>Value text: the placeholder while nothing is chosen, the option name for one, &quot;N selected&quot; for several and &quot;All selected&quot; for every option.</li><li>Panel: border, radius 12, Shadow/md, the trigger width, layer 300.</li><li>Actions: Select all on the start and Clear on the end, two Link, with a 1px divider under them.</li><li>List: one Checkbox row per option, at least 44 high. The whole row is the click target.</li><li>Helper text (optional): Body/Regular/body-xs, the shared .field__help.</li></ul>
+          </section>
+
+          <section class="docs-ds-section" id="contract" aria-labelledby="contract-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="contract-title">Markup contract</h2>
+            <ul class="docs-ds-list"><li>The root is .field.multiselect with data-multiselect. It holds the label (.field__label), .field__control and the helper (.field__help).</li><li>Inside .field__control: the trigger button (.multiselect__trigger, type=&quot;button&quot;, data-popover-trigger, aria-haspopup=&quot;dialog&quot;, aria-expanded, aria-controls), the 16px CaretDown (.field__icon) right after it, then the panel (.multiselect__panel, role=&quot;dialog&quot;, hidden).</li><li>The trigger holds one span, .multiselect__value, with an id. aria-labelledby on the trigger lists the label id and the value id.</li><li>The panel holds .multiselect__actions (two .link buttons with data-multiselect-action=&quot;all&quot; and &quot;clear&quot;) and a fieldset.multiselect__list with a visually hidden legend.</li><li>Each option is .multiselect__option &gt; .checkbox with a real input (type=&quot;checkbox&quot;, name, value, a unique id) and its .checkbox__label (for). Options with the same name submit as several values.</li><li>Small: add .multiselect__trigger--sm. Error: aria-invalid=&quot;true&quot; on the trigger. Disabled: the disabled attribute on the trigger. Empty: data-empty on the trigger (the script keeps it).</li><li>Load js/position.js, js/popover.js and js/multiselect.js, in that order. Without the scripts the panel can be shown by removing hidden, and the CSS places it below the trigger.</li></ul>
+          </section>
+
+          <section class="docs-ds-section" id="variants" aria-labelledby="variants-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="variants-title">Classes and tokens</h2>
+            <div class="data-table" role="region" aria-labelledby="multiselect-variants-caption" tabindex="0">
+  <table class="data-table__grid">
+    <caption class="data-table__caption" id="multiselect-variants-caption">Multiselect classes, what each is for and the tokens its rule uses</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="data-table__head-cell">Class</th>
+        <th scope="col" class="data-table__head-cell">Used for</th>
+        <th scope="col" class="data-table__head-cell">Tokens</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.multiselect</code></th>
+        <td class="data-table__cell">The root: the field (with .field) and the positioning context.</td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.multiselect__trigger</code></th>
+        <td class="data-table__cell">The button that looks like the Select. Its box and states are the shared control rules in field.css.</td>
+        <td class="data-table__cell"><code>--border-width-normal</code> <code>--color-border-input</code> <code>--space-3</code> <code>--field-border-width</code> <code>--font-body</code> <code>--fs-body-sm</code> <code>--fw-regular</code> <code>--lh-160</code> <code>--color-text-1</code> <code>--color-bg</code> <code>--field-border-color</code> <code>--radius-sm</code> <code>--duration-normal</code> <code>--ease-out</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.multiselect__value</code></th>
+        <td class="data-table__cell">The summary text, one line with an ellipsis.</td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.multiselect__panel</code></th>
+        <td class="data-table__cell">The floating panel: border, radius 12, Shadow/md, layer 300, the trigger width.</td>
+        <td class="data-table__cell"><code>--space-2</code> <code>--z-popover</code> <code>--font-body</code> <code>--color-bg</code> <code>--border-width-normal</code> <code>--color-border</code> <code>--radius-md</code> <code>--shadow-md</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.multiselect__actions</code></th>
+        <td class="data-table__cell">The header: Select all and Clear, with a divider under it.</td>
+        <td class="data-table__cell"><code>--space-2</code> <code>--space-3</code> <code>--border-width-normal</code> <code>--color-border</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.multiselect__list</code></th>
+        <td class="data-table__cell">The fieldset of options: 200px high at most, scrolls on the vertical axis only.</td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.multiselect__option</code></th>
+        <td class="data-table__cell">One row: 44 high at least, the whole row is the click target.</td>
+        <td class="data-table__cell"><code>--size-control-md</code> <code>--space-2</code> <code>--space-3</code> <code>--radius-sm</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+          </section>
+
+          <section class="docs-ds-section" id="states" aria-labelledby="states-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="states-title">States</h2>
+            <div class="data-table" role="region" aria-labelledby="multiselect-states-caption" tabindex="0">
+  <table class="data-table__grid">
+    <caption class="data-table__caption" id="multiselect-states-caption">Multiselect states, what changes in each and the tokens involved</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="data-table__head-cell">State</th>
+        <th scope="col" class="data-table__head-cell">What changes</th>
+        <th scope="col" class="data-table__head-cell">Tokens</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" class="data-table__row-header">Default</th>
+        <td class="data-table__cell">The shared control box: 1px Border/Input, white fill.</td>
+        <td class="data-table__cell"><code>--color-border-input</code> <code>--color-bg</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Hover</th>
+        <td class="data-table__cell">The border becomes Border/Strong.</td>
+        <td class="data-table__cell"><code>--color-border-strong</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Focus</th>
+        <td class="data-table__cell">A 2px focus ring with a 2px gap, from :focus-visible.</td>
+        <td class="data-table__cell"><code>--color-border-focus-ring</code> <code>--focus-ring-width</code> <code>--focus-ring-gap</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Error</th>
+        <td class="data-table__cell">A Danger border at 1.5px, drawn inside the box, and the helper text turns Danger. Set with aria-invalid=&quot;true&quot; on the trigger.</td>
+        <td class="data-table__cell"><code>--color-border-danger-default</code> <code>--border-width-medium</code> <code>--color-text-danger-default</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Disabled</th>
+        <td class="data-table__cell">No opacity: Disabled fill, border and text. The panel cannot open.</td>
+        <td class="data-table__cell"><code>--color-bg-disabled-default</code> <code>--color-border-disabled-default</code> <code>--color-text-disabled-default</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Open</th>
+        <td class="data-table__cell">The same ring as Focus, from aria-expanded=&quot;true&quot;. The panel shows below the trigger.</td>
+        <td class="data-table__cell"><code>--color-border-focus-ring</code> <code>--z-popover</code> <code>--shadow-md</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Empty and Filled</th>
+        <td class="data-table__cell">Empty shows the placeholder in Text/Default/Tertiary (data-empty on the trigger). Filled shows the summary in the control color.</td>
+        <td class="data-table__cell"><code>--color-text-3</code> <code>--color-text-1</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+          </section>
+
+          <section class="docs-ds-section" id="keyboard" aria-labelledby="keyboard-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="keyboard-title">Keyboard and ARIA</h2>
+            <div class="data-table" role="region" aria-labelledby="multiselect-keyboard-caption" tabindex="0">
+  <table class="data-table__grid">
+    <caption class="data-table__caption" id="multiselect-keyboard-caption">Multiselect keyboard interaction</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="data-table__head-cell">Key</th>
+        <th scope="col" class="data-table__head-cell">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" class="data-table__row-header">Enter and Space</th>
+        <td class="data-table__cell">On the trigger: open or close the panel. On an option: check or uncheck it.</td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">ArrowDown</th>
+        <td class="data-table__cell">On the trigger: open the panel and move the focus to the first option.</td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Tab and Shift Tab</th>
+        <td class="data-table__cell">Move through Select all, Clear and the options. When the focus leaves the panel, it closes.</td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Escape</th>
+        <td class="data-table__cell">Closes the panel and returns the focus to the trigger.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+            <ul class="docs-ds-list"><li>The trigger is a button with aria-haspopup=&quot;dialog&quot;, aria-expanded and aria-controls. Its name is the label plus the value: aria-labelledby points at the label and at the value text.</li><li>Without a visible label, put aria-label on the trigger and on the panel.</li><li>The panel is role=&quot;dialog&quot; without aria-modal, named by the label. It does not trap the focus and does not make the page inert.</li><li>The options are real checkboxes in a fieldset with a visually hidden legend, so a screen reader announces the group and each state.</li><li>Error is not only a color: the helper text carries the message and the trigger has aria-invalid=&quot;true&quot;.</li></ul>
+          </section>
+
+          <section class="docs-ds-section" id="positioning" aria-labelledby="positioning-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="positioning-title">Positioning</h2>
+            <ul class="docs-ds-list"><li>The panel is inside .field__control, which is positioned, so its width is the trigger width in CSS alone.</li><li>Placement is js/popover.js with js/position.js: below the trigger, aligned to its start, 8px (--space-2) away; it flips above when it does not fit below the trigger in the viewport.</li><li>The panel is on layer 300 and floats over the page, so opening it never moves the content under it (the Figma Open variant draws it in the flow; see the gap multiselect-open-in-flow).</li><li>The list scrolls inside the panel after 200px; the panel itself does not scroll.</li></ul>
+          </section>
+
+          <section class="docs-ds-section" id="api" aria-labelledby="api-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="api-title">JavaScript API</h2>
+            <div class="data-table" role="region" aria-labelledby="multiselect-api-attributes-caption" tabindex="0">
+  <table class="data-table__grid">
+    <caption class="data-table__caption" id="multiselect-api-attributes-caption">Multiselect attributes, their defaults and what each does</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="data-table__head-cell">Attribute</th>
+        <th scope="col" class="data-table__head-cell">Default</th>
+        <th scope="col" class="data-table__head-cell">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>data-multiselect</code></th>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+        <td class="data-table__cell">On the root: starts the behavior.</td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>data-placeholder</code></th>
+        <td class="data-table__cell">Select options</td>
+        <td class="data-table__cell">On the root: the text while nothing is chosen.</td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>data-all-label</code></th>
+        <td class="data-table__cell">All selected</td>
+        <td class="data-table__cell">On the root: the text when every option is chosen.</td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>data-many-label</code></th>
+        <td class="data-table__cell">{n} selected</td>
+        <td class="data-table__cell">On the root: the text for two or more chosen options. {n} is the count. One chosen option shows its own label.</td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>data-multiselect-action</code></th>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+        <td class="data-table__cell">On a button in the panel: &quot;all&quot; checks every enabled option, &quot;clear&quot; unchecks them.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+            <div class="data-table" role="region" aria-labelledby="multiselect-api-events-caption" tabindex="0">
+  <table class="data-table__grid">
+    <caption class="data-table__caption" id="multiselect-api-events-caption">Multiselect events, what each carries and when it fires</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="data-table__head-cell">Event</th>
+        <th scope="col" class="data-table__head-cell">Detail</th>
+        <th scope="col" class="data-table__head-cell">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>hope:multiselect-change</code></th>
+        <td class="data-table__cell"><code>detail.values</code></td>
+        <td class="data-table__cell">Bubbles from the root after a click on an option, Select all or Clear. detail.values is the array of the value of each checked option, in document order.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+          </section>
+
+          <section class="docs-ds-section" id="accessibility" aria-labelledby="accessibility-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="accessibility-title">Accessibility</h2>
+            <p class="docs-ds-note">Every field needs a name: a visible label tied with aria-labelledby, or aria-label. The summary text is the visible state of the field, so the state never relies on color alone.</p>
+          </section>
+
+          <section class="docs-ds-section" id="figma" aria-labelledby="figma-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="figma-title">Figma</h2>
+            <div class="data-table" role="region" aria-labelledby="multiselect-figma-caption" tabindex="0">
+  <table class="data-table__grid">
+    <caption class="data-table__caption" id="multiselect-figma-caption">Multiselect Figma component sets and their node ids</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="data-table__head-cell">Component set</th>
+        <th scope="col" class="data-table__head-cell">Node id</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" class="data-table__row-header">Page</th>
+        <td class="data-table__cell"><code>2735:2</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Multiselect</th>
+        <td class="data-table__cell"><code>2738:195</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Multiselect panel</th>
+        <td class="data-table__cell"><code>2738:176</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+          </section>
+        </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const iconBurger = document.getElementById('iconBurger');
+      const iconClose = document.getElementById('iconClose');
+
+      const theme = window.hopeDocsTheme;
+      const choices = document.querySelectorAll('[data-theme-choice]');
+      function syncSwitch() {
+        const current = theme ? theme.get() : 'light';
+        choices.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-choice') === current));
+        });
+      }
+      function setMenu(open) {
+        mobileMenu.classList.toggle('is-open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        iconBurger.style.display = open ? 'none' : 'block';
+        iconClose.style.display = open ? 'block' : 'none';
+      }
+
+      choices.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (theme) theme.set(btn.getAttribute('data-theme-choice'));
+          syncSwitch();
+        });
+      });
+      if (theme && theme.mq) {
+        const onChange = function () { if (theme.get() === 'system') theme.apply('system'); };
+        try { theme.mq.addEventListener('change', onChange); } catch (e) { try { theme.mq.addListener(onChange); } catch (e2) {} }
+      }
+      syncSwitch();
+
+      menuToggle.addEventListener('click', function () {
+        setMenu(!mobileMenu.classList.contains('is-open'));
+      });
+      mobileMenu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenu(false); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+          setMenu(false);
+          menuToggle.focus();
+        }
+      });
+    })();
+  </script>
+  <script src="../../js/position.js"></script>
+  <script src="../../js/popover.js"></script>
+  <script src="../../js/multiselect.js"></script>
+</body>
+</html>

@@ -250,6 +250,25 @@ const SECTIONS = {
   positioning: (comp) => modelSection('positioning', 'Positioning', list(comp.positioning || []) + (comp.specimens ? `${NL}            <p class="docs-ds-note">${esc(comp.specimens.note)}</p>${NL}            <div class="docs-ds-card">${NL}              <div class="docs-ds-preview">${NL}${indentBlock(comp.specimens.markup, '                ')}${NL}              </div>${NL}            </div>` : '') + (comp.clipFrame ? `${NL}            <p class="docs-ds-note">${esc(comp.clipFrame.note)}</p>${NL}            <div class="docs-clip-frame">${NL}${indentBlock(comp.clipFrame.markup, '              ')}${NL}            </div>` : '') + (comp.edgeDemo ? `${NL}            <p class="docs-ds-note">${esc(comp.edgeDemo.note)}</p>${NL}            <div class="docs-edge-demo">${NL}${indentBlock(comp.edgeDemo.markup, '              ')}${NL}            </div>` : '')),
   variants: variantsSection,
   contract: (comp) => modelSection('contract', 'Markup contract', list(comp.contract || [])),
+  // Scripted components: root attributes and events, from comp.api = { attributes: [[name, default, description]], events: [[name, detail, description]] }.
+  api: (comp) => modelSection('api', 'JavaScript API', hopeTable({
+    id: `${comp.slug}-api-attributes-caption`,
+    caption: `${comp.name} attributes, their defaults and what each does`,
+    cols: [{ label: 'Attribute' }, { label: 'Default' }, { label: 'Description' }],
+    rows: comp.api.attributes.map((r) => [code(r[0]), r[1] === 'none' ? '<span class="docs-muted">none</span>' : esc(r[1]), esc(r[2])]),
+  }) + NL + '            ' + hopeTable({
+    id: `${comp.slug}-api-events-caption`,
+    caption: `${comp.name} events, what each carries and when it fires`,
+    cols: [{ label: 'Event' }, { label: 'Detail' }, { label: 'Description' }],
+    rows: comp.api.events.map((r) => [code(r[0]), code(r[1]), esc(r[2])]),
+  })),
+  // The Figma component sets the page was built from, from comp.figma = { pageId, sets: [{ name, id }] }.
+  figma: (comp) => modelSection('figma', 'Figma', hopeTable({
+    id: `${comp.slug}-figma-caption`,
+    caption: `${comp.name} Figma component sets and their node ids`,
+    cols: [{ label: 'Component set' }, { label: 'Node id' }],
+    rows: [['Page', code(comp.figma.pageId)], ...comp.figma.sets.map((x) => [esc(x.name), code(x.id)])],
+  })),
   accessibility: (comp) => modelSection('accessibility', 'Accessibility', `<p class="docs-ds-note">${esc(accessibilityText(comp))}</p>`),
 };
 

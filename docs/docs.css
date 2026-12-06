@@ -449,6 +449,16 @@
   min-height: 16rem;
 }
 
+/* Multiselect demo: the panel hangs below its trigger (position: absolute, placed by js/popover.js), so the card must not clip it. */
+.docs-ds-card:has(.multiselect) {
+  overflow: visible;
+}
+
+.docs-ds-preview:has(.multiselect) {
+  align-items: flex-start;
+  row-gap: var(--space-6);
+}
+
 /* Positioned demos (Menu with data-placement, Tooltip with data-anchor): the panels are placed by js/position.js, so the card must not
    clip them and the demo needs room around the triggers (a Left or Right tooltip sits beside its trigger). */
 .docs-ds-card:has(.menu[data-placement]),
@@ -583,7 +593,7 @@
   align-self: flex-start;
 }
 
-.docs-ds-preview fieldset {
+.docs-ds-preview fieldset:not(.multiselect__list) {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);

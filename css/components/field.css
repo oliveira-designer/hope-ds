@@ -1,5 +1,5 @@
 /* Hope DS: css/components/field.css
-   Figma: Core, Input, Textarea and Select (State Default|Hover|Focus|Error|Disabled, Value Empty|Filled).
+   Figma: Core, Input, Textarea, Select and Multiselect trigger (State Default|Hover|Focus|Error|Disabled, Value Empty|Filled).
    What the three share: the wrapper, the label, the helper text and the control box. input.css, textarea.css
    and select.css only add what is specific to each.
    Edit this file, then run: npm run css:build
@@ -54,8 +54,8 @@
 }
 
 /* Disabled: label and helper follow the control. */
-.field:has(.input:disabled, .textarea:disabled, .select:disabled) .field__label,
-.field:has(.input:disabled, .textarea:disabled, .select:disabled) .field__help {
+.field:has(.input:disabled, .textarea:disabled, .select:disabled, .multiselect__trigger:disabled) .field__label,
+.field:has(.input:disabled, .textarea:disabled, .select:disabled, .multiselect__trigger:disabled) .field__help {
   color: var(--color-text-disabled-default);
 }
 
@@ -77,7 +77,7 @@
 }
 
 /* ----------------------------------------------------------
-   CONTROL BOX (shared by .input, .textarea and .select)
+   CONTROL BOX (shared by .input, .textarea, .select and .multiselect__trigger)
    Figma strokesIncludedInLayout is true on these nodes (DESIGN.md, Shapes, "Borda dentro da caixa"): the outer
    size is fixed (Input and Select: Size/control-md, 44px, or Size/control-sm, 36px with .input--sm and .select--sm;
    Textarea 96) and the content starts at padding + stroke, so the text sits 13px from the edge (12 + 1). The inline
@@ -87,7 +87,8 @@
    ---------------------------------------------------------- */
 .input,
 .textarea,
-.select {
+.select,
+.multiselect__trigger {
   --field-border-width: var(--border-width-normal);
   --field-border-color: var(--color-border-input);
   display: block;
@@ -109,13 +110,15 @@
 /* Browsers draw a 1.5px border as 1px on a 1x screen, which would shrink the Error box by 1px: the outer height is
    fixed (height, not min-height), so the Error state never changes it. */
 .input,
-.select {
+.select,
+.multiselect__trigger {
   height: var(--size-control-md);
   padding-block: 0;
 }
 
 .input--sm,
-.select--sm {
+.select--sm,
+.multiselect__trigger--sm {
   height: var(--size-control-sm);
 }
 
@@ -127,14 +130,17 @@
 
 .input:hover,
 .textarea:hover,
-.select:hover {
+.select:hover,
+.multiselect__trigger:hover {
   --field-border-color: var(--color-border-strong);
 }
 
 /* Focus: the border stays as in Default; the ring is an outline, 2px with a 2px gap, following the radius. */
 .input:focus-visible,
 .textarea:focus-visible,
-.select:focus-visible {
+.select:focus-visible,
+.multiselect__trigger:focus-visible,
+.multiselect__trigger[aria-expanded="true"] {
   outline: var(--focus-ring-width) solid var(--color-border-focus-ring);
   outline-offset: var(--focus-ring-gap);
 }
@@ -142,7 +148,8 @@
 /* Error: Danger border at 1.5px. The value text does not change. */
 .input[aria-invalid="true"],
 .textarea[aria-invalid="true"],
-.select[aria-invalid="true"] {
+.select[aria-invalid="true"],
+.multiselect__trigger[aria-invalid="true"] {
   --field-border-color: var(--color-border-danger-default);
   --field-border-width: var(--border-width-medium);
 }
@@ -150,7 +157,8 @@
 /* Disabled: no opacity. Filled text Text/Disabled/Default, empty text (placeholder) Text/Disabled/Inverse. */
 .input:disabled,
 .textarea:disabled,
-.select:disabled {
+.select:disabled,
+.multiselect__trigger:disabled {
   --field-border-color: var(--color-border-disabled-default);
   --field-border-width: var(--border-width-normal);
   color: var(--color-text-disabled-default);
@@ -165,19 +173,22 @@
 
 /* Room for the 16px icon: padding 12 + icon 16 + gap 8 (the 1px stroke comes on top, as in Figma). */
 .field__control:has(.field__icon) > .input,
-.field__control:has(.field__icon) > .select {
+.field__control:has(.field__icon) > .select,
+.field__control:has(.field__icon) > .multiselect__trigger {
   padding-inline-end: calc(var(--space-3) + var(--space-4) + var(--space-2));
 }
 
 @media (forced-colors: active) {
   .input,
   .textarea,
-  .select {
+  .select,
+  .multiselect__trigger {
     border-color: CanvasText;
   }
   .input:disabled,
   .textarea:disabled,
-  .select:disabled {
+  .select:disabled,
+  .multiselect__trigger:disabled {
     border-color: GrayText;
   }
 }

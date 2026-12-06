@@ -1,0 +1,244 @@
+/* Hope DS: css/components/multiselect.css
+   Figma: Core, Multiselect (set 2738:195: Size Medium|Small, Value Empty|Filled, State Default|Hover|Focus|Error|Disabled|Open)
+   and Multiselect panel (set 2738:176: Scroll Off|On), page "Multiselect". Edit this file, then run: npm run css:build.
+   The behavior (summary text, Select all, Clear, ArrowDown, the change event) is in js/multiselect.js, which sits on top of
+   js/popover.js (open and close, aria-expanded, Escape, click outside, focus out) and js/position.js (below, flips above).
+
+   What this file adds: only the panel and the trigger text. The trigger box (border, height, states, ring, caret room) is the
+   shared control-box rule of field.css, extended with .multiselect__trigger; the label, helper and caret are .field__label,
+   .field__help and .field__icon; the rows are .checkbox; the actions are .link.
+
+   Markup contract (docs/components/multiselect.html):
+     <div class="field multiselect" data-multiselect data-placeholder="Select options">
+       <span class="field__label" id="ms-label">Label</span>
+       <div class="field__control">
+         <button type="button" class="multiselect__trigger" id="ms-trigger" data-popover-trigger data-empty
+                 aria-haspopup="dialog" aria-expanded="false" aria-controls="ms-panel" aria-labelledby="ms-label ms-value">
+           <span class="multiselect__value" id="ms-value">Select options</span>
+         </button>
+         <svg class="field__icon" aria-hidden="true">CaretDown 16px</svg>
+         <div class="multiselect__panel" id="ms-panel" role="dialog" aria-labelledby="ms-label" hidden>
+           <div class="multiselect__actions">
+             <button type="button" class="link" data-multiselect-action="all">Select all</button>
+             <button type="button" class="link" data-multiselect-action="clear">Clear</button>
+           </div>
+           <fieldset class="multiselect__list">
+             <legend class="visually-hidden">Label</legend>
+             <div class="multiselect__option">
+               <div class="checkbox">
+                 <input type="checkbox" class="checkbox__input" id="ms-1" name="topics" value="1">
+                 <label class="checkbox__label" for="ms-1">Option 1</label>
+               </div>
+             </div>
+           </fieldset>
+         </div>
+       </div>
+       <p class="field__help" id="ms-help">Helper text</p>
+     </div>
+   The panel is inside .field__control (which is position: relative), so its width is the control width without any script.
+   Small: add .multiselect__trigger--sm. Error: aria-invalid="true" on the trigger. Disabled: the disabled attribute on the
+   trigger. Open: aria-expanded="true" (set by popover.js). */
+
+/* ----------------------------------------------------------
+   WRAPPER
+   Positioned like .popover-anchor: the panel is placed against it. It is also a .field (flex column, 4px gap).
+   ---------------------------------------------------------- */
+.multiselect {
+  position: relative;
+  min-width: 0;
+}
+
+/* ----------------------------------------------------------
+   TRIGGER
+   A button that looks exactly like .select: the box and every state come from field.css. Here only what a button needs that
+   a select does not: a flex row for the value, left aligned text, the pointer cursor.
+   ---------------------------------------------------------- */
+.multiselect__trigger {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The summary text: ellipsis when it does not fit, never wraps (the box has a fixed height). */
+.multiselect__value {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Value Empty: the placeholder color, as Select and Input. Disabled and empty: the placeholder color of the disabled state. */
+.multiselect__trigger[data-empty] .multiselect__value {
+  color: var(--color-text-3);
+}
+
+.multiselect__trigger[data-empty]:disabled .multiselect__value {
+  color: var(--color-text-disabled-inverse);
+}
+
+/* ----------------------------------------------------------
+   PANEL
+   Figma Multiselect panel: border 1px Border/Default, radius 12, Shadow/md, no padding, overflow clipped. The border is added to
+   the box (strokesIncludedInLayout is true), so border-box and the panel is exactly the control width. Placement is the
+   Popover default (below, start, 8px); js/position.js replaces it with inline left and top and flips it above near the
+   bottom of the viewport.
+   ---------------------------------------------------------- */
+.multiselect__panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  z-index: var(--z-popover);  /* Figma Z-index/z-popover (300) */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  border: var(--border-width-normal) solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.multiselect__panel[hidden] {
+  display: none;
+}
+
+/* Header: Select all on the start, Clear on the end, 12px on each side and 12px above and below (Figma: the .link text, 20.8 high). */
+.multiselect__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  /* The divider under the header is a border, 1px Border/Default, the same line Figma draws as its own node. */
+  border-bottom: var(--border-width-normal) solid var(--color-border);
+}
+
+.multiselect__actions .link {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* ----------------------------------------------------------
+   LIST
+   Figma Scroll=On: the list is 200px high and scrolls on the vertical axis only; Scroll=Off is the natural height (rows of 44).
+   200 has no token (4.5 rows of Size/control-md is 198), so it is a literal, as in Figma. The scrollbar only exists when the
+   rows overflow (overflow-y: auto).
+   Scrollbar thumb: Border/Strong, the only token Figma uses for it. Chromium and Safari: a 12px track with a 4px thumb inset by
+   4px on each side (the Figma bar is 4 wide, 4 from the edge). Firefox has no thumb width: scrollbar-width thin.
+   ---------------------------------------------------------- */
+.multiselect__list {
+  min-width: 0;
+  max-height: 200px;  /* Figma Scroll=On: 200, no token */
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 0;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  .multiselect__list::-webkit-scrollbar {
+    width: var(--space-3);
+  }
+
+  .multiselect__list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .multiselect__list::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-strong);
+    background-clip: padding-box;
+    border: var(--space-1) solid transparent;
+    border-radius: var(--radius-pill);
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .multiselect__list {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+}
+
+/* ----------------------------------------------------------
+   OPTION
+   One row per option: at least 44px (Size/control-md), 12px on each side, radius 8 (Figma). The row holds a .checkbox; the label's
+   ::after covers the whole row, so the row is the click target (a click on it toggles the checkbox through the label).
+   Row hover Background/Alt is code only: Figma draws no hover on the row, and the Checkbox's own hover is kept.
+   ---------------------------------------------------------- */
+.multiselect__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-control-md);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+.multiselect__option:hover {
+  background-color: var(--color-bg-alt);
+}
+
+.multiselect__option .checkbox {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.multiselect__option .checkbox__label {
+  overflow-wrap: anywhere;
+}
+
+.multiselect__option .checkbox__label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* A disabled option: the label stays out of the pointer and the row does not highlight. */
+.multiselect__option:has(.checkbox__input:disabled) {
+  background-color: transparent;
+}
+
+.multiselect__option:has(.checkbox__input:disabled) .checkbox__label {
+  color: var(--color-text-disabled-default);
+  cursor: not-allowed;
+}
+
+/* ----------------------------------------------------------
+   FORCED COLORS
+   Borders and the ring use system colors; the thumb and the divider must not disappear.
+   ---------------------------------------------------------- */
+@media (forced-colors: active) {
+  .multiselect__panel {
+    border-color: CanvasText;
+  }
+
+  .multiselect__actions {
+    border-bottom-color: CanvasText;
+  }
+
+  .multiselect__option:hover {
+    background-color: Highlight;
+  }
+
+  .multiselect__option:hover .checkbox__label {
+    color: HighlightText;
+  }
+
+  .multiselect__trigger[aria-expanded="true"] {
+    outline-color: Highlight;
+  }
+
+  .multiselect__list::-webkit-scrollbar-thumb {
+    background-color: CanvasText;
+  }
+}

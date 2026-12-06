@@ -1459,6 +1459,238 @@
       ],
       "renderOnPage": "select"
     },
+    "Multiselect": {
+      "figmaVariants": 24,
+      "implemented": 24,
+      "base": ".multiselect",
+      "stateMechanisms": {
+        "hover": "pseudo-class :hover, border Border/Default/Strong",
+        "focus": "pseudo-class :focus-visible, outline 2px with 2px offset",
+        "disabled": "the native disabled attribute on the trigger button"
+      },
+      "variants": [
+        {
+          "value": "Empty",
+          "size": "Medium",
+          "state": "Default",
+          "selector": ".multiselect__trigger",
+          "rule": ".multiselect__trigger",
+          "mechanism": "data-empty on the trigger, the placeholder color (.multiselect__trigger[data-empty] .multiselect__value)"
+        },
+        {
+          "value": "Empty",
+          "size": "Medium",
+          "state": "Hover",
+          "selector": ".multiselect__trigger",
+          "rule": ".multiselect__trigger:hover",
+          "mechanism": "pseudo-class :hover, border Border/Default/Strong"
+        },
+        {
+          "value": "Empty",
+          "size": "Medium",
+          "state": "Focus",
+          "selector": ".multiselect__trigger",
+          "rule": ".multiselect__trigger:focus-visible",
+          "mechanism": "pseudo-class :focus-visible, 2px outline with 2px offset"
+        },
+        {
+          "value": "Empty",
+          "size": "Medium",
+          "state": "Error",
+          "selector": ".multiselect__trigger",
+          "rule": ".multiselect__trigger[aria-invalid=\"true\"]",
+          "mechanism": "aria-invalid=\"true\", Danger border at 1.5px; the helper text turns Danger"
+        },
+        {
+          "value": "Empty",
+          "size": "Medium",
+          "state": "Disabled",
+          "selector": ".multiselect__trigger",
+          "rule": ".multiselect__trigger:disabled",
+          "mechanism": "disabled attribute, no opacity"
+        },
+        {
+          "value": "Empty",
+          "size": "Medium",
+          "state": "Open",
+          "selector": ".multiselect__trigger",
+          "rule": ".multiselect__trigger[aria-expanded=\"true\"]",
+          "mechanism": "aria-expanded=\"true\" set by js/popover.js, the Focus ring"
+        },
+        {
+          "value": "Filled",
+          "size": "Medium",
+          "state": "Default",
+          "selector": ".multiselect__trigger",
+          "rule": ".multiselect__trigger",
+          "mechanism": "the shared control box (field.css), base rule"
+        },
+        {
+          "value": "Filled",
+          "size": "Medium",
+          "state": "Hover",
+          "selector": ".multiselect__trigger",
+          "rule": ".multiselect__trigger:hover",
+          "mechanism": "pseudo-class :hover, border Border/Default/Strong"
+        },
+        {
+          "value": "Filled",
+          "size": "Medium",
+          "state": "Focus",
+          "selector": ".multiselect__trigger",
+          "rule": ".multiselect__trigger:focus-visible",
+          "mechanism": "pseudo-class :focus-visible, 2px outline with 2px offset"
+        },
+        {
+          "value": "Filled",
+          "size": "Medium",
+          "state": "Error",
+          "selector": ".multiselect__trigger",
+          "rule": ".multiselect__trigger[aria-invalid=\"true\"]",
+          "mechanism": "aria-invalid=\"true\", Danger border at 1.5px; the helper text turns Danger"
+        },
+        {
+          "value": "Filled",
+          "size": "Medium",
+          "state": "Disabled",
+          "selector": ".multiselect__trigger",
+          "rule": ".multiselect__trigger:disabled",
+          "mechanism": "disabled attribute, no opacity"
+        },
+        {
+          "value": "Filled",
+          "size": "Medium",
+          "state": "Open",
+          "selector": ".multiselect__trigger",
+          "rule": ".multiselect__trigger[aria-expanded=\"true\"]",
+          "mechanism": "aria-expanded=\"true\" set by js/popover.js, the Focus ring"
+        },
+        {
+          "value": "Empty",
+          "size": "Small",
+          "state": "Default",
+          "selector": ".multiselect__trigger.multiselect__trigger--sm",
+          "rule": ".multiselect__trigger",
+          "mechanism": "data-empty on the trigger, the placeholder color (.multiselect__trigger[data-empty] .multiselect__value)"
+        },
+        {
+          "value": "Empty",
+          "size": "Small",
+          "state": "Hover",
+          "selector": ".multiselect__trigger.multiselect__trigger--sm",
+          "rule": ".multiselect__trigger:hover",
+          "mechanism": "pseudo-class :hover, border Border/Default/Strong"
+        },
+        {
+          "value": "Empty",
+          "size": "Small",
+          "state": "Focus",
+          "selector": ".multiselect__trigger.multiselect__trigger--sm",
+          "rule": ".multiselect__trigger:focus-visible",
+          "mechanism": "pseudo-class :focus-visible, 2px outline with 2px offset"
+        },
+        {
+          "value": "Empty",
+          "size": "Small",
+          "state": "Error",
+          "selector": ".multiselect__trigger.multiselect__trigger--sm",
+          "rule": ".multiselect__trigger[aria-invalid=\"true\"]",
+          "mechanism": "aria-invalid=\"true\", Danger border at 1.5px; the helper text turns Danger"
+        },
+        {
+          "value": "Empty",
+          "size": "Small",
+          "state": "Disabled",
+          "selector": ".multiselect__trigger.multiselect__trigger--sm",
+          "rule": ".multiselect__trigger:disabled",
+          "mechanism": "disabled attribute, no opacity"
+        },
+        {
+          "value": "Empty",
+          "size": "Small",
+          "state": "Open",
+          "selector": ".multiselect__trigger.multiselect__trigger--sm",
+          "rule": ".multiselect__trigger[aria-expanded=\"true\"]",
+          "mechanism": "aria-expanded=\"true\" set by js/popover.js, the Focus ring"
+        },
+        {
+          "value": "Filled",
+          "size": "Small",
+          "state": "Default",
+          "selector": ".multiselect__trigger.multiselect__trigger--sm",
+          "rule": ".multiselect__trigger",
+          "mechanism": "the shared control box (field.css), base rule"
+        },
+        {
+          "value": "Filled",
+          "size": "Small",
+          "state": "Hover",
+          "selector": ".multiselect__trigger.multiselect__trigger--sm",
+          "rule": ".multiselect__trigger:hover",
+          "mechanism": "pseudo-class :hover, border Border/Default/Strong"
+        },
+        {
+          "value": "Filled",
+          "size": "Small",
+          "state": "Focus",
+          "selector": ".multiselect__trigger.multiselect__trigger--sm",
+          "rule": ".multiselect__trigger:focus-visible",
+          "mechanism": "pseudo-class :focus-visible, 2px outline with 2px offset"
+        },
+        {
+          "value": "Filled",
+          "size": "Small",
+          "state": "Error",
+          "selector": ".multiselect__trigger.multiselect__trigger--sm",
+          "rule": ".multiselect__trigger[aria-invalid=\"true\"]",
+          "mechanism": "aria-invalid=\"true\", Danger border at 1.5px; the helper text turns Danger"
+        },
+        {
+          "value": "Filled",
+          "size": "Small",
+          "state": "Disabled",
+          "selector": ".multiselect__trigger.multiselect__trigger--sm",
+          "rule": ".multiselect__trigger:disabled",
+          "mechanism": "disabled attribute, no opacity"
+        },
+        {
+          "value": "Filled",
+          "size": "Small",
+          "state": "Open",
+          "selector": ".multiselect__trigger.multiselect__trigger--sm",
+          "rule": ".multiselect__trigger[aria-expanded=\"true\"]",
+          "mechanism": "aria-expanded=\"true\" set by js/popover.js, the Focus ring"
+        }
+      ],
+      "renderOnPage": "multiselect",
+      "note": "The trigger is a button driven by js/multiselect.js on top of js/popover.js, so the review page does not render it."
+    },
+    "MultiselectPanel": {
+      "figmaVariants": 2,
+      "implemented": 2,
+      "base": ".multiselect__panel",
+      "stateMechanisms": {
+        "hover": "the option row takes Background/Alt (code only)",
+        "focus": "the Checkbox ring",
+        "disabled": "a disabled option dims its label"
+      },
+      "variants": [
+        {
+          "scroll": "Off",
+          "selector": ".multiselect__panel",
+          "rule": ".multiselect__panel",
+          "mechanism": "panel: border, radius, shadow and layer 300; the list has its natural height"
+        },
+        {
+          "scroll": "On",
+          "selector": ".multiselect__panel",
+          "rule": ".multiselect__list",
+          "mechanism": "the list is 200px high at most and scrolls on the vertical axis"
+        }
+      ],
+      "renderOnPage": "multiselect",
+      "note": "An absolutely placed panel opened by js/popover.js, so the review page does not render it."
+    },
     "Checkbox": {
       "figmaVariants": 15,
       "implemented": 15,

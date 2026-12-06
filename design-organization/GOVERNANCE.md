@@ -418,6 +418,8 @@ Vale o preço? Aplique os três testes. Se passou, vale.
 
 **Bottom Sheet (v2.18.0, D-55).** Teste 1: o Modal cobre o conteúdo, mas não a forma (ancorada na borda inferior, sem X, gesto de deslizar); estender o Modal com uma variante mudaria anatomia e comportamento, então o Modal não cobre 80% do uso em tela estreita e de toque. Teste 2: a diferença não é só visual (anatomia sem X, rodapé em coluna, gesto de fechar, foco inicial próprio). Teste 3: reuso real em tela estreita e de toque, em qualquer confirmação que hoje usaria o Modal; o Figma Core já tem o componente (`2602:134`). Passou nos três. Escopo mínimo: o mesmo conteúdo do Modal; modo sem dispensa, alturas intermediárias e lista de ações ficam como lacunas documentadas.
 
+**Multiselect (v2.26.0, D-85).** Teste 1: o Select cobre a escolha de um valor, mas não a de vários; estender o `.select` com uma variante mudaria o elemento (um `<select>` nativo não tem painel de caixas), a anatomia e o comportamento, então o Select não cobre 80% do uso. Teste 2: a diferença não é só visual (painel com ações, linhas com Checkbox, resumo, evento, teclado). Teste 3: reuso real, em qualquer filtro com várias opções; o primeiro consumidor será o filtro do app Checkbox, e o Figma Core já tem o componente (`2738:195` e o painel `2738:176`). Passou nos três. Reuso na construção: a caixa do gatilho é a regra compartilhada do `field.css` (estendida, não copiada), o rótulo, o texto de ajuda e o ícone são `.field__*`, as linhas são `.checkbox`, as ações são `.link`, o painel usa os tokens do Menu e do Popover e o comportamento de abrir, fechar e posicionar é o `popover.js` com o `position.js`.
+
 ---
 
 ## 10. Princípios de governança em uma frase

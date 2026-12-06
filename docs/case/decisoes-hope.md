@@ -912,6 +912,13 @@ Versão 0.57 · 2026-12-03 · Rascunho vivo, uso interno (Renan e agentes)
 - **Checks:** `docs:check` 0 erros e 0 avisos; link check com 1.852 referências locais, 0 quebradas; `npm pack --dry-run` com o `icon.css` e sem o `docs-header.css`. [Registrado]
 - **Em aberto:** (1) `js/lightbox.js` (Core) mira `.case-section img`, um seletor do portfólio; passar a opt-in depois. (2) Os cinco arquivos sem correspondência (`text-highlight`, `brand-list`, `case-lead`, `result-card`, `skill-card`) também não têm componente no Hope DS | Portfolio Components. (3) Prosa do `GOVERNANCE.md` e do `DESIGN.md` que ainda descreve o portfólio, para uma revisão separada. (4) Reconstruir o cabeçalho dos docs com componentes Core, depois. (5) Não testado no Firefox, no WebKit nem com leitor de tela. [Registrado]
 
+### D-85 Multiselect no Hope (2.26.0)
+- **Contexto:** o app Checkbox precisa de um filtro "Prova" com várias opções e o Hope não tinha seleção múltipla. Renan desenhou o Multiselect no Figma Core (página `2735:2`, conjuntos `2738:195` e `2738:176`) e pediu a construção no Hope, para que qualquer produto o reuse.
+- **Decisão:** componente novo, MINOR 2.26.0, só com o Multiselect (Card, Card interactive, Answer choice e Answer group saem na 2.27.0). Sem tag e sem publicação no npm nesta etapa: Renan roda o git.
+- **Composição:** nada foi duplicado. A caixa do gatilho entra no grupo de seletores de `.input`, `.textarea` e `.select` do `field.css`; as linhas são `.checkbox`, as ações `.link`; o abrir, fechar e posicionar é o `popover.js` com o `position.js`. O `multiselect.js` só acrescenta o resumo, as ações, o ArrowDown e o evento.
+- **Código sem Figma:** hover da linha em `--color-bg-alt`, para desenhar no Figma. Lacunas e diferenças no CHANGELOG da 2.26.0 e no `knownGaps` da página.
+- **Testes:** ver o CHANGELOG da 2.26.0. [Registrado]
+
 ## Pendências para o case
 
 - Confirmar com Renan o motivo das decisões marcadas como Inferência.
