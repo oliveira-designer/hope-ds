@@ -79,15 +79,17 @@
   color: var(--color-text-neutral-default);
 }
 
-/* Secondary */
+/* Secondary (Figma Core, Style=Secondary): Background/Default/Alt fill and no visible border. The 1px border from .btn stays,
+   transparent, so the content inset is the same 20px (Medium) and 16px (Small) as every other style. Hover is the Neutral/Hover
+   fill with the Neutral label. Disabled and Loading are below. */
 .btn--secondary {
-  background-color: transparent;
+  background-color: var(--color-bg-alt);
   color: var(--color-text-1);
-  border-color: var(--color-border-strong);
+  border-color: transparent;
 }
 .btn--secondary:hover {
-  background-color: var(--color-bg-neutral-default);
-  border-color: var(--color-bg-neutral-default);   /* no visible border: equals the fill */
+  background-color: var(--color-bg-neutral-hover);
+  border-color: var(--color-bg-neutral-hover);   /* no visible border: equals the fill */
   color: var(--color-text-neutral-default);
 }
 
@@ -166,7 +168,7 @@
 }
 .btn--secondary.btn:disabled,
 .btn--secondary.btn[aria-disabled="true"] {
-  background-color: transparent;
+  background-color: var(--color-bg-disabled-default);
   color: var(--color-text-disabled-default);
   border-color: var(--color-border-disabled-default);
 }
