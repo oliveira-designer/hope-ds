@@ -1,0 +1,161 @@
+{
+  "name": "@renanmoura/hope-css",
+  "version": "2.27.0",
+  "files": [
+    {
+      "path": "hope.css",
+      "bytes": 189344,
+      "sha256": "143b4e4732e47bec064a1c5ddb9b8fd116ab6dfd7772ea5c7ec07eb22d83cf2b"
+    },
+    {
+      "path": "hope.js",
+      "bytes": 50939,
+      "sha256": "87e534cda78e3307df4f4ce75fb43f4290b2397628958a6123159ddbaced8a5b"
+    },
+    {
+      "path": "hope.min.css",
+      "bytes": 77836,
+      "sha256": "6b424caf3a464938f93b380d874afdfa3cf845430d7c2b572b1051129d33a583"
+    },
+    {
+      "path": "hope.min.js",
+      "bytes": 19223,
+      "sha256": "e36dd5bedb2cc73d05145fa03e2e2100ebc4e162166a3bc9d68358fb0fe49d26"
+    },
+    {
+      "path": "js/accordion.js",
+      "bytes": 1682,
+      "sha256": "8c9874eb3c2efa3ad665a805d37642ba1f409c84c309cccdab77b4f8e8ce670b"
+    },
+    {
+      "path": "js/accordion.min.js",
+      "bytes": 729,
+      "sha256": "dfff6dabeac6e70e1942cbbdb10c69349f42f98011f9f690783e66d4c467f65d"
+    },
+    {
+      "path": "js/bottom-sheet.js",
+      "bytes": 6277,
+      "sha256": "e4fa442b0e344bc84ab2e0ae5f9375fe247d7fe48f9b0b6c82b0a1d55e01fb50"
+    },
+    {
+      "path": "js/bottom-sheet.min.js",
+      "bytes": 2561,
+      "sha256": "af9de7d19cd168da19a40248a10ca678c73ef96c87aef1d4e2120d3a41b09e9f"
+    },
+    {
+      "path": "js/lightbox.js",
+      "bytes": 4868,
+      "sha256": "a310c4b5a524e61bd4e9215879086507e7d0501146794f38dfb9f8e12a55c045"
+    },
+    {
+      "path": "js/lightbox.min.js",
+      "bytes": 2367,
+      "sha256": "689e4db1bf90e5b1f884d719c1346c4b969b4d12e38a500d067858aa676226be"
+    },
+    {
+      "path": "js/menu.js",
+      "bytes": 4052,
+      "sha256": "23c3802b88496247a2380287e7b6880a9b28cc642a8345a465a0a10afc1423fd"
+    },
+    {
+      "path": "js/menu.min.js",
+      "bytes": 2107,
+      "sha256": "d2d0346e1d7fd8357eef1f2a5753d263278da81b1d0f1b47630e9156b26e3f65"
+    },
+    {
+      "path": "js/modal.js",
+      "bytes": 3093,
+      "sha256": "46f310eaacf2e84cf772c82b0d8181130ebc7b82aa51e6e157a72335bd29ec7e"
+    },
+    {
+      "path": "js/modal.min.js",
+      "bytes": 1355,
+      "sha256": "cd6e70e82fdb3d8407bc3eed29909b63e226eae3b81ca6333e7f541aeb6a7ff0"
+    },
+    {
+      "path": "js/multiselect.js",
+      "bytes": 5202,
+      "sha256": "7665f40d679165db36abd5d8039f0725ea7f0a7da087fbf71e301cb5db3efaca"
+    },
+    {
+      "path": "js/multiselect.min.js",
+      "bytes": 1800,
+      "sha256": "ef18085fa61998d550c5e1616fe47faaa4a9d839fa411b3b434c3f8272ef2d4d"
+    },
+    {
+      "path": "js/overlay.js",
+      "bytes": 5050,
+      "sha256": "bb87d29cd75b208a37a930651c535d4c46def5d02c3309514520f41cfcdddae0"
+    },
+    {
+      "path": "js/overlay.min.js",
+      "bytes": 1770,
+      "sha256": "7feab4bb0bad4ad9ff9920a91ca5dd8eee7a6ce2625b7b4e761cbe9c3acd5146"
+    },
+    {
+      "path": "js/popover.js",
+      "bytes": 2561,
+      "sha256": "2d45308ab10296d57317748a973e0a68fbad3d18eb6f2453ef3719cd17a8f0d3"
+    },
+    {
+      "path": "js/popover.min.js",
+      "bytes": 1080,
+      "sha256": "de4d123ec897050f1673b910a5511ea38d129e7154db9ba751d0ebef49ecd126"
+    },
+    {
+      "path": "js/position.js",
+      "bytes": 12692,
+      "sha256": "155af7525a0b7eb773a041455f2adc27148aeb40e1a67d1c799a4f51c7328fdb"
+    },
+    {
+      "path": "js/position.min.js",
+      "bytes": 4484,
+      "sha256": "7de156541ec07b80209af634d3d7c094605128a15c252ca6f3c95bcec06457ac"
+    },
+    {
+      "path": "js/tabs.js",
+      "bytes": 2743,
+      "sha256": "22ee71bc9df9253411dc6a2812cd5ec45b563a16c0f7c6988261d112d9594eb1"
+    },
+    {
+      "path": "js/tabs.min.js",
+      "bytes": 1457,
+      "sha256": "9120f9e81c9524cdd08e00f9bb03b04b0229e82bed733fd929731e71395e0d50"
+    },
+    {
+      "path": "js/tag.js",
+      "bytes": 1635,
+      "sha256": "c2b313645d1b206252b75e38b6e89d56951d676f155e0540f3af94a7be9dd32b"
+    },
+    {
+      "path": "js/tag.min.js",
+      "bytes": 796,
+      "sha256": "1fbe668c0afd034d21cab973866aff998c33331986d2310ffa15da72f66df2e6"
+    },
+    {
+      "path": "js/tooltip.js",
+      "bytes": 6336,
+      "sha256": "d44ef0c121073fad9dbae6e52f10e8ce4de0cff1ff6885a65b3c669ad63bfb7f"
+    },
+    {
+      "path": "js/tooltip.min.js",
+      "bytes": 1880,
+      "sha256": "399869cbe85bfa4534329b57519a39e95f158b0218b6dd85805a257824281759"
+    },
+    {
+      "path": "logos/logo-dark-mode.svg",
+      "bytes": 12242,
+      "sha256": "2565fbacbf46f1ce2314b9e0224081c792978b7f97f4e539d7075cac0878fbe4"
+    },
+    {
+      "path": "logos/logo-icon.svg",
+      "bytes": 4026,
+      "sha256": "38330bbcb4df245f24e04f01b117bf8dee08285af521e7c7ca0bec27e71a475c"
+    },
+    {
+      "path": "logos/logo-light-mode.svg",
+      "bytes": 12247,
+      "sha256": "cd5ba165469bfe503a5a5872dee621f216e1be00aa5b75d82e992cd70bb517c7"
+    }
+  ]
+}

@@ -5,6 +5,42 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.27.0 · 7 de dezembro de 2026 · Distribuição por CDN: `dist/` e tags fixas (MINOR)
+
+**Versão escolhida: MINOR (2.26.1 para 2.27.0), aprovada pelo Renan.** Regra aplicada: seção 3 do `GOVERNANCE.md` (v1.10), MINOR cobre adição, e a 2.25.0 (repositório próprio) já tratou distribuição como MINOR. Não é componente novo nem mudança de valor: entra um canal de distribuição, e nenhuma classe, token ou markup mudou. Card, Card interactive, Answer choice e Answer group, antes previstos para a 2.27.0, passam para a 2.28.0.
+
+**Decisões do Renan (7/12/2026)**
+- Os projetos que usam o Hope (o portfólio em `renanmoura.dev` primeiro) carregam o `dist/` por uma URL do jsDelivr presa a uma tag exata do Git, sem guardar cópia. O portfólio é estático na Vercel, sem etapa de build, então o CSS tem que funcionar como está.
+- O `GOVERNANCE.md` passa à 1.10 (MINOR, cláusula da v1.7): a regra "copiados, não referenciados" da seção 11 sai e entra a subseção 11.1, Distribuição. Consumidor sempre prende uma tag exata (nunca branch, `@latest` ou faixa); uma tag publicada nunca é movida nem apagada; passos da publicação: versão, build, `dist/` commitado, tag `vX.Y.Z`, push da tag, os três últimos só pelo Renan.
+
+**Adicionado**
+- `dist/` (32 arquivos, gerado, nunca editado à mão): `hope.css` e `hope.min.css` (tokens, reset e os 35 componentes, sem a camada de site), `hope.js` e `hope.min.js` (os scripts de comportamento em um arquivo, em ordem de dependência), `js/<nome>.js` e `js/<nome>.min.js` (um por script), `logos/*.svg` (as imagens que o markup do Logo usa) e `manifest.json` (nome, versão, tamanho e SHA-256 de cada um dos outros 31 arquivos). Cada arquivo começa com um comentário com a versão. A saída é determinística (sem datas) e em LF.
+- `scripts/build-dist.mjs`, com `npm run dist:build` e `npm run dist:check`. O build falha se o CSS tiver um `url()` relativo (os únicos `url()` são dois `data:` do Checkbox, então o CSS funciona de qualquer endereço), se entrar no `hope.css` uma fonte fora de tokens, reset e componentes, ou se um arquivo novo de `js/` não estiver na lista de ordem. O `dist:check` falha quando o `dist/` está faltando, desatualizado, com arquivo a mais ou com versão diferente da do `package.json`.
+- `npm run check`: `css:build --check`, `docs:check`, `dist:check` e `design:lint`, nessa ordem. Não há CI no repositório; é o que se roda antes de publicar.
+- `.gitattributes` com `dist/** -text`: os bytes no repositório são os que a CDN serve, mesmo com `autocrlf`.
+- `package.json`: `main` e `style` apontam para `dist/hope.css`, `jsdelivr` e `unpkg` para `dist/hope.min.css`, `repository`, e `dist/` entra em `files` (85 arquivos no `npm pack --dry-run`, 196,8 kB). Os scripts são de navegador, não módulos. `npm install github:oliveira-designer/hope-ds#vX.Y.Z` funciona porque o `dist/` é commitado.
+- `esbuild` 0.28.2, versão exata, como dependência de desenvolvimento, para minificar. Outra versão pode mudar os `.min` e o `dist:check` falha.
+- `README.md`: seção "Using Hope in a project (CDN, pinned to a tag)" com o snippet, o padrão da URL `https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@<tag>/dist/<arquivo>`, as regras do consumidor, o conteúdo do `dist/` e os passos de publicação. `scripts/README.md`: os três comandos novos.
+
+**Alterado**
+- `design-organization/GOVERNANCE.md` 1.10: changelog da versão, a cláusula da seção 3 que lista os exemplos de MINOR, e a seção 11 (o parágrafo da cópia sai, entra a 11.1).
+- Versão 2.27.0 em `package.json`, no `package-lock.json`, no cabeçalho de `css/tokens.css` (e, por ele, no de `css/hope.css`) e no `DESIGN.md` (front matter e rodapé).
+- Na entrada da 2.26.0, Card, Card interactive, Answer choice e Answer group passam de 2.27.0 para 2.28.0.
+
+**Decisão do agente, para o Renan reverter se quiser**
+- O Lightbox fica fora do `hope.js`: ele monta e anexa o próprio diálogo ao `<body>` assim que carrega, em toda página, e mira as `img` dentro de `.case-section` (um gancho do portfólio). Uma página que o queira carrega `dist/js/lightbox.min.js` depois do `hope.min.js`.
+
+**Diferenças e limites**
+- Não há `fonts/` nem `icons/` no `dist/`: o CSS não tem `@font-face` (a Plus Jakarta Sans vem do Google Fonts, carregada pela página do consumidor) e os ícones são SVG inline.
+- Os `.min` de CSS reescrevem o texto das variáveis `--*` (por exemplo `0.8px` vira `.8px`), sem efeito no estilo computado.
+
+**Testes** (Chromium, 36 páginas dos docs servidas por HTTP com a fonte, com `hope.min.css` e os `.min.js` por arquivo, e com `hope.css` e o bundle)
+- Estilo computado de todos os elementos igual ao da fonte (sem as propriedades `--*`), exceto Skeleton e Spinner, que são animações e também diferem da fonte contra ela mesma. Multiselect, Modal, Popover, Accordion, Bottom Sheet, Lightbox, Tabs, Tooltip e Menu se comportam igual, sem erros de script e sem respostas 404. Uma página externa que carrega o `dist/` por um servidor com caminho `/gh/<dono>/<repo>@<tag>/dist/` renderiza o botão, o logo e os globais `HopeModal`, `HopeOverlay` e semelhantes.
+- `dist:check` testado adulterando um arquivo, apagando outro, criando um extra e mudando a versão: falhou nos quatro casos. `css:build`, `docs:check` e `design:lint` (0 erros, 78 avisos) sem diferença.
+- Não testado: o jsDelivr real, porque a URL só existe depois da tag no GitHub.
+
+---
+
 ## v2.26.1 · 7 de dezembro de 2026 · Button Secondary e Icon Button Secondary alinhados ao Figma, padding do Button conferido (PATCH)
 
 **Versão escolhida: PATCH (2.26.0 para 2.26.1), aprovada pelo Renan.** Regra aplicada: seção 3 do `GOVERNANCE.md` (v1.9), PATCH cobre refinamento. É alinhamento de valores de dois componentes existentes ao Figma, fonte da verdade (seção 7), sem mudança de API: nenhuma classe criada ou removida, o markup é o mesmo, e os outros estilos do Button e do Icon Button não mudaram (conferido por medição). A aparência do Secondary muda (de contorno para fundo preenchido), decisão do Renan de manter o visual do Figma, mas não cria nem tira variante, tamanho ou estado, então não chega a MINOR. Esta entrada junta Button Secondary, Icon Button Secondary e o padding numa versão só.
@@ -32,7 +68,7 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ## v2.26.0 · 6 de dezembro de 2026 · Multiselect (MINOR)
 
-**Versão escolhida: MINOR (2.25.0 para 2.26.0).** Regra aplicada: seção 3 do `GOVERNANCE.md` (v1.9), MINOR cobre "Novo componente". O Figma Core ganhou a página "Multiselect" (`2735:2`) com dois conjuntos: `Multiselect` (`2738:195`, 24 variantes: Size, Value, State com Open) e `Multiselect panel` (`2738:176`, 2 variantes: Scroll Off e On). O inventário passa de 39 para 41 unidades e as variantes com CSS de 314 para 340, 340 de 340. Os três testes da seção 9 estão registrados lá. Esta versão traz só o Multiselect: Card, Card interactive, Answer choice e Answer group ficam para a 2.27.0.
+**Versão escolhida: MINOR (2.25.0 para 2.26.0).** Regra aplicada: seção 3 do `GOVERNANCE.md` (v1.9), MINOR cobre "Novo componente". O Figma Core ganhou a página "Multiselect" (`2735:2`) com dois conjuntos: `Multiselect` (`2738:195`, 24 variantes: Size, Value, State com Open) e `Multiselect panel` (`2738:176`, 2 variantes: Scroll Off e On). O inventário passa de 39 para 41 unidades e as variantes com CSS de 314 para 340, 340 de 340. Os três testes da seção 9 estão registrados lá. Esta versão traz só o Multiselect: Card, Card interactive, Answer choice e Answer group ficam para a 2.28.0.
 
 **Adicionado**
 - `css/components/multiselect.css`: `.multiselect` (a raiz, posicionada como o `.popover-anchor`), `.multiselect__trigger`, `__value`, `__panel`, `__actions`, `__list` e `__option`. O gatilho é um `<button>` com a aparência exata do `.select`: a caixa e os estados vêm da regra compartilhada do `field.css`, que ganhou `.multiselect__trigger` (e `--sm`, 36px) nos mesmos grupos de seletores de `.input`, `.textarea` e `.select` (base, altura, hover, focus-visible, error, disabled, espaço do ícone, forced-colors). Nenhuma declaração foi copiada. Open usa o mesmo anel de Focus, por `aria-expanded="true"`. O texto vazio usa `data-empty` no gatilho.
