@@ -1,5 +1,5 @@
 ---
-version: v2.26.1
+version: v2.27.0
 name: Hope
 description: >
   Design system pessoal de Renan Moura. Tradução técnica do Brandbook V2.2
@@ -1250,4 +1250,4 @@ Convenções que o código segue hoje, verificadas em `css/`, `js/` e nos arquiv
 
 **Logos:** `logo-light-mode.svg`, `logo-dark-mode.svg`, `logo-icon.svg` — todos no diretório `/logos`.
 
-*Hope Design System · v2.26.1 · dezembro de 2026 · Renan Moura*
+*Hope Design System · v2.27.0 · dezembro de 2026 · Renan Moura*

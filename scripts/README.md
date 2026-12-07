@@ -5,6 +5,9 @@ Build and check scripts of the Hope design system. Run them from the repository 
 | Command | What it does |
 |---|---|
 | `npm run css:build` | Builds `css/hope.css` (generated, never edited by hand) from the CSS sources. |
+| `npm run dist:build` | Builds `dist/` (the folder consumers load from a CDN pinned to a tag): `hope.css` and `hope.min.css`, `hope.js` and `hope.min.js`, one file per script, the logos and `manifest.json`. Uses esbuild (exact version in `package.json`) to minify. Fails if the CSS has a relative `url()` or a source outside tokens, reset and components. |
+| `npm run dist:check` | Fails when `dist/` is missing, has a stale or extra file, or has a version different from `package.json`. |
+| `npm run check` | `css/hope.css` check, `docs:check`, `dist:check` and `design:lint`, in this order. There is no CI in the repository yet; this is what to run before a release. |
 | `npm run docs:tokens` | Generates `docs/tokens.html`, `docs/index.html` and `docs/data/tokens.json`. |
 | `npm run docs:components` | Generates the component pages in `docs/components/` from `docs/data/*.json`. |
 | `npm run docs:review` | Generates `docs/components/review.html` (the variant inventory). |

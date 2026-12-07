@@ -1,8 +1,17 @@
 {
   "name": "@renanmoura/hope-css",
-  "version": "2.26.1",
+  "version": "2.27.0",
   "description": "Hope Design System: tokens, reset and Core component CSS, with the behaviour scripts.",
+  "main": "dist/hope.css",
+  "style": "dist/hope.css",
+  "jsdelivr": "dist/hope.min.css",
+  "unpkg": "dist/hope.min.css",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oliveira-designer/hope-ds.git"
+  },
   "files": [
+    "dist/",
     "css/tokens.css",
     "css/reset.css",
     "css/components/",
@@ -11,14 +20,18 @@
   ],
   "scripts": {
     "css:build": "node scripts/build-css.mjs",
+    "dist:build": "node scripts/build-dist.mjs",
+    "dist:check": "node scripts/build-dist.mjs --check",
     "docs:tokens": "node scripts/build-tokens-doc.mjs",
     "docs:components": "node scripts/build-components-doc.mjs",
     "docs:review": "node scripts/build-review-page.mjs",
     "docs:check": "node scripts/check-docs.mjs",
     "design:lint": "npm exec --yes --package=@google/design.md@0.4.0 -- designmd lint design-organization/DESIGN.md",
-    "snapshots:open": "node scripts/snapshot-open-states.mjs"
+    "snapshots:open": "node scripts/snapshot-open-states.mjs",
+    "check": "node scripts/build-css.mjs --check && npm run docs:check && npm run dist:check && npm run design:lint"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "playwright": "1.60.0"
   }
 }

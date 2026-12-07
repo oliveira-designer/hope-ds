@@ -1,6 +1,8 @@
 # GOVERNANCE.md
 # Hope Design System — Regras de Evolução
-# Versão 1.9 · dezembro de 2026
+# Versão 1.10 · dezembro de 2026
+
+**Changelog v1.10 (MINOR, 07/12/2026)**: a seção 11 deixa de mandar copiar o Hope para cada projeto e ganha a subseção 11.1, Distribuição: o consumidor carrega o `dist/` por uma URL de CDN presa a uma tag exata do Git, e a publicação segue passos fixos (versão, build, `dist/` commitado, tag, push da tag). A regra "copiados, não referenciados" é removida e entra a de tag exata e imutável, por isso MINOR, pela cláusula da v1.7. Proposta do agente, a aprovar pelo Renan.
 
 **Changelog v1.9 (MINOR, 01/12/2026)**: a seção 3 ganha uma cláusula para remover um componente: remover um que nenhuma página publicada usa é MINOR; remover um que alguma página usa quebra compatibilidade reversa e é MAJOR, com plano de migração. Entra uma regra, por isso MINOR, pela cláusula da v1.7. O precedente é o Banner, removido do Figma e do CSS em dezembro de 2026 (2.22.0), sem instâncias e sem uso no site. Três citações do Banner ficaram velhas e foram alinhadas, sem mudar regra: a linha de `Text` na tabela da seção 12.1, o exemplo de eixo com um único valor na seção 12.2 e a lista de quem mora no Core na seção 12.7. Decisão de Renan.
 
@@ -137,7 +139,7 @@ Em qualquer dos casos, a remoção vai para o changelog como BREAKING ou como re
 ### Mudanças no próprio GOVERNANCE.md
 
 A mesma escala vale para este documento:
-- **MINOR:** uma regra é adicionada ou removida (a v1.6 removeu o "teste do projeto real"; esta cláusula entrou na v1.7; a v1.8 removeu uma regra de contexto do agente e um nível da precedência; a v1.9 adicionou a regra de remoção de componente).
+- **MINOR:** uma regra é adicionada ou removida (a v1.6 removeu o "teste do projeto real"; esta cláusula entrou na v1.7; a v1.8 removeu uma regra de contexto do agente e um nível da precedência; a v1.9 adicionou a regra de remoção de componente; a v1.10 trocou a cópia por distribuição em tag).
 - **PATCH:** o texto é alinhado a uma regra já decidida, sem mudar a regra (a v1.6.1 reescreveu três trechos que ainda diziam o contrário da v1.6).
 
 ### Changelog
@@ -452,9 +454,19 @@ Vale o preço? Aplique os três testes. Se passou, vale.
     └── PlusJakartaSans-*.ttf
 ```
 
-Quando esses arquivos forem usados em projetos diferentes (portfólio, plugin, SaaS), eles são **copiados, não referenciados**. Cada projeto carrega sua versão do Hope. Mudanças no Hope central não propagam automaticamente — propagam quando o projeto decide atualizar.
+Os logos, as fontes e o brandbook acima são a fundação. O que um projeto (portfólio, plugin, SaaS) carrega do Hope é o `dist/`, descrito na subseção 11.1.
 
-Isso é proposital. Compatibilidade reversa por design.
+### 11.1 Distribuição
+
+O Hope é publicado como a pasta `dist/` deste repositório (`dist/hope.css`, `dist/hope.min.css`, `dist/hope.js`, `dist/hope.min.js`, `dist/js/`, `dist/logos/` e `dist/manifest.json`). Ela só tem tokens, reset e componentes Core. A camada do site (por exemplo o `css/site/*` do portfólio) fica no projeto que a usa. Um projeto não guarda cópia do Hope: carrega o `dist/` por uma URL de CDN.
+
+- **Padrão da URL:** `https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@vX.Y.Z/dist/hope.min.css` (e `hope.min.js`). O `@vX.Y.Z` é obrigatório.
+- **O consumidor sempre prende uma tag exata.** Nunca um branch (`@main`), nunca `@latest`, nunca uma faixa (`@2`, `@2.26`). Mudanças no Hope não propagam sozinhas: propagam quando o projeto troca a tag, depois de olhar o CHANGELOG. É a mesma compatibilidade reversa por design de antes, agora com a versão escrita na URL.
+- **Uma tag publicada nunca é movida nem apagada.** A CDN guarda o arquivo daquela tag e um consumidor pode já depender dele. Se uma versão saiu errada, corrige-se com uma versão nova (PATCH).
+- **O `dist/` é gerado, nunca editado à mão.** O `npm run dist:check` falha quando ele não bate com as fontes ou com a versão do `package.json`.
+- **Passos de uma publicação:** (1) subir a versão em `package.json`, no lockfile, nos cabeçalhos e no `DESIGN.md`, com a entrada do CHANGELOG; (2) `npm run css:build` e `npm run dist:build`; (3) `npm run check`; (4) commitar o `dist/` junto com a mudança; (5) criar a tag `vX.Y.Z` nesse commit; (6) enviar a tag (`git push origin vX.Y.Z`). Só o Renan faz os passos 4 a 6.
+- **Fonte tipográfica:** o CSS não traz `@font-face`. A página do consumidor carrega a Plus Jakarta Sans (400, 500, 600 e 700) do Google Fonts.
+- **Versão da distribuição:** adicionar ou mudar o canal de distribuição é MINOR (precedente: a 2.25.0, repositório próprio). Mudar só o conteúdo de uma tag nova segue a escala da seção 3.
 
 ### CSS gerado pelo Tailwind: passo obrigatório em upgrade
 
