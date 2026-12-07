@@ -55,12 +55,12 @@
   background-color: var(--color-bg-neutral-hover);
 }
 
-/* Secondary: the paints of Button Secondary. No fill, 1px Border/Default/Strong; Hover Neutral/Default fill with the
-   Neutral icon. */
+/* Secondary: the paints of Button Secondary. Background/Default/Alt fill and no visible border (the 1px border stays, transparent,
+   so the Disabled border changes nothing in the box); Hover Neutral/Hover fill with the Neutral icon. */
 .icon-btn--secondary {
   color: var(--icon-color-default);
-  background-color: transparent;
-  border: var(--border-width-normal) solid var(--color-border-strong);
+  background-color: var(--color-bg-alt);
+  border: var(--border-width-normal) solid transparent;
   transition:
     background-color var(--duration-normal) var(--ease-out),
     border-color var(--duration-normal) var(--ease-out),
@@ -69,8 +69,8 @@
 
 .icon-btn--secondary:hover {
   color: var(--icon-color-neutral);
-  background-color: var(--color-bg-neutral-default);
-  border-color: var(--color-bg-neutral-default);
+  background-color: var(--color-bg-neutral-hover);
+  border-color: var(--color-bg-neutral-hover);
 }
 
 /* Ghost: the paints of Button Ghost. No fill and no border; Hover is the Neutral/Hover fill with the Neutral icon. */
@@ -105,8 +105,8 @@
   color: var(--icon-color-secondary);
 }
 
-/* Disabled: the disabled tokens, no opacity. Primary and Destructive have a 1px Disabled border and fill; Secondary has the
-   border and no fill; Ghost has neither. */
+/* Disabled: the disabled tokens, no opacity. Primary, Secondary and Destructive have a 1px Disabled border and fill; Ghost has
+   neither. */
 .icon-btn:disabled,
 .icon-btn[aria-disabled="true"] {
   color: var(--icon-color-disabled);
@@ -123,7 +123,7 @@
 
 .icon-btn--secondary:disabled,
 .icon-btn--secondary[aria-disabled="true"] {
-  background-color: transparent;
+  background-color: var(--color-bg-disabled-default);
   border-color: var(--color-border-disabled-default);
 }
 

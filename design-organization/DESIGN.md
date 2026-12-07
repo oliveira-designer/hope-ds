@@ -304,12 +304,13 @@ motion:
 
 components:
   # --- Botões (como no CSS: preto é a ação primária; Solar é acento de marca, ver regra de uso do Solar em Colors) ---
+  # Padding e altura reais de todo estilo (Figma Core, CSS em css/components/button.css): Medium com altura 44px e padding 0 20px; Small (.btn--sm) com altura 36px e padding 0 16px. A distância do contorno externo ao conteúdo é essa, com ou sem borda: o CSS mantém uma borda de 1px em todo estilo (transparente quando não há) e desconta 1px do padding.
   button-primary:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.cloud}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.sm}"
-    padding: 12px 24px
+    padding: 0 20px
   button-primary-hover:
     backgroundColor: "{colors.shadow}"
     textColor: "{colors.cloud}"
@@ -322,24 +323,24 @@ components:
     textColor: "{colors.text-primary}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.sm}"
-    padding: 12px 24px
+    padding: 0 20px
   button-secondary-hover:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.text-primary}"
+    backgroundColor: "{colors.shadow}"
+    textColor: "{colors.cloud}"
 
   button-ghost:
     backgroundColor: "transparent"
     textColor: "{colors.text-primary}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.sm}"
-    padding: 12px 24px
+    padding: 0 20px
 
   button-solar:
     backgroundColor: "{colors.solar}"
     textColor: "{colors.ink}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.sm}"
-    padding: 12px 24px
+    padding: 0 20px
   button-solar-hover:
     backgroundColor: "{colors.daybreak}"
     textColor: "{colors.ink}"
@@ -349,7 +350,7 @@ components:
     textColor: "{colors.text-disabled-inverse}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.sm}"
-    padding: 12px 24px
+    padding: 0 20px
 
   # --- Badges semânticas ---
   badge-anchor:
@@ -627,8 +628,8 @@ Não tente "consertar" esses warnings adicionando componentes-fantasma. A arquit
 
 O `design:lint` (`@google/design.md` 0.4.0) emite seis avisos `contrast-ratio`: `button-secondary`, `button-ghost`, `button-disabled`, `card-description`, `card-meta` e `input-placeholder`. Eles são esperados, e este bloco registra por quê. Não há correção pendente neles.
 
-- **Cinco vêm de `backgroundColor: "transparent"`.** O linter resolve `transparent` para `#00000000` e usa a luminância desse valor sem o alfa, ou seja, compara o texto com preto. Ele também lê só os tokens do Light que o componente nomeia. O fundo desses componentes depende de onde eles são usados, e por isso o front matter não fixa um token de fundo neles. Os pares reais, medidos no navegador (Chromium, por HTTP) com o fundo efetivo, passam de 4,5:1: `button-secondary` 19,42 no Light e 17,06 no Dark; `button-ghost` 19,42 e 17,06; `input-placeholder` 6,27 e 5,48; `card-description` (`text-primary`, o `.case-card__lead` do cartão) 19,42 e 17,06 na página, e 18,15 e 15,17 sobre as superfícies `#F7F7F9` e `#242438` (esses dois últimos calculados com os hex dos tokens, não medidos num elemento); `card-meta` (`text-secondary`, o `.case-card__meta`) 10,76 e 8,37 na página, e 10,06 e 7,44 sobre as mesmas superfícies. O que o linter imprime hoje para esses dois é 1,08 e 1,95, porque compara com preto.
-- **`button-disabled` fica abaixo de 4,5:1 de propósito:** 2,41 no Light e 2,48 no Dark. Componentes de interface inativos estão isentos do SC 1.4.3 (Contraste mínimo) do WCAG 2.2, que não exige contraste do texto que faz parte de um componente de interface inativo (https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). A mesma isenção vale para o Secondary e o Ghost desabilitados (3,12 e 3,19), já registrada em `docs/data/components-content.json`.
+- **Cinco vêm de `backgroundColor: "transparent"`.** O linter resolve `transparent` para `#00000000` e usa a luminância desse valor sem o alfa, ou seja, compara o texto com preto. Ele também lê só os tokens do Light que o componente nomeia. O fundo desses componentes depende de onde eles são usados, e por isso o front matter não fixa um token de fundo neles. Os pares reais, medidos no navegador (Chromium, por HTTP) com o fundo efetivo, passam de 4,5:1: `button-secondary` 18,15 no Light e 15,17 no Dark (o texto sobre o fundo `--color-bg-alt` do Default, que o front matter não nomeia); `button-ghost` 19,42 e 17,06; `input-placeholder` 6,27 e 5,48; `card-description` (`text-primary`, o `.case-card__lead` do cartão) 19,42 e 17,06 na página, e 18,15 e 15,17 sobre as superfícies `#F7F7F9` e `#242438` (esses dois últimos calculados com os hex dos tokens, não medidos num elemento); `card-meta` (`text-secondary`, o `.case-card__meta`) 10,76 e 8,37 na página, e 10,06 e 7,44 sobre as mesmas superfícies. O que o linter imprime hoje para esses dois é 1,08 e 1,95, porque compara com preto.
+- **`button-disabled` fica abaixo de 4,5:1 de propósito:** 2,41 no Light e 2,48 no Dark. Componentes de interface inativos estão isentos do SC 1.4.3 (Contraste mínimo) do WCAG 2.2, que não exige contraste do texto que faz parte de um componente de interface inativo (https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). A mesma isenção vale para o Secondary desabilitado (o rótulo sobre o fundo `--color-bg-disabled-default`, 2,41 e 2,48) e para o Ghost desabilitado (3,12 e 3,19), já registrada em `docs/data/components-content.json`.
 
 Esses avisos continuam aparecendo no `design:lint`. A verificação que vale para contraste é a de execução: o axe e a comparação de estilo computado no navegador.
 
@@ -1066,7 +1067,7 @@ Quatro variantes hierárquicas:
 
 - **Primary (Âncora):** CTA principal — "View Case Study", "Enviar mensagem"
 - **Solar:** momentos de destaque, celebrações, marcos
-- **Secondary:** outline em Âncora, ações alternativas
+- **Secondary:** fundo `--color-bg-alt` e sem borda visível (o CSS mantém a borda de 1px transparente, para o padding ser o mesmo dos outros estilos); no Hover, fundo `--color-bg-neutral-hover` e rótulo `--color-text-neutral-default`; no Disabled, fundo `--color-bg-disabled-default` e borda `--color-border-disabled-default`; no Loading, o mesmo fundo do Default. Ações alternativas
 - **Tertiary:** neutro, ações de menor peso
 
 Estados obrigatórios em todos os botões: `default`, `hover`, `focus-visible` (com ring de focus), `active` (scale 0.98), `disabled` (tokens `bg-disabled`, `text-on-disabled` e `border-disabled`, sem `opacity`; cursor not-allowed). Desde a v2.3 o CSS do site já usa esses tokens.
@@ -1170,7 +1171,7 @@ Entram neste arquivo e em `css/components/` quando forem implementados no códig
 - **Progress:** `progress.css` (`.progress`, `__header`, `__label`, `__value`, `__bar`, `__fill`, com `.progress__bar--0|25|50|75|100`). É um `div` com `role="progressbar"`, não um `<progress>`: o Firefox não anima o preenchimento do elemento nativo. Outro percentual: custom property `--progress-value`.
 - **Spinner:** `spinner.css` (`.spinner`, `__ring`). Anel de 24px com arco de cerca de 99 graus, uma volta por segundo; em `prefers-reduced-motion` vira um pulso de opacidade. `role="status"` com texto visualmente oculto escrito por quem usa.
 - **Skeleton:** `skeleton.css` (`.skeleton--text|title|avatar|block`). Pulso de opacidade (duração inferida, o Figma não informa), container com `aria-busy`.
-- **Icon Button:** `icon-button.css` (`.icon-btn--primary|ghost`), 44 por 44, `aria-label` obrigatório. Não é modificador de `.btn`: o `.btn` traz padding, gap e largura total abaixo de 768px.
+- **Icon Button:** `icon-button.css` (`.icon-btn--primary|secondary|ghost|destructive`, mais `.icon-btn--sm`), circular, 44 por 44 (Medium) e 36 por 36 (Small), ícone de 24px, estados Default, Hover, Focus, Disabled e Loading (`aria-busy="true"`), `aria-label` obrigatório. O Secondary segue o Button Secondary: fundo `--color-bg-alt`, sem borda visível (borda de 1px transparente, que no Disabled usa `--color-border-disabled-default`), Hover `--color-bg-neutral-hover`. Não é modificador de `.btn`: o `.btn` traz padding, gap e largura total abaixo de 768px.
 - **Escala de z-index:** ver `css/tokens.css` (grupo Z-index) e `docs/tokens.html`.
 
 ### Navegação no código (Lote 3, 2026-11-24)

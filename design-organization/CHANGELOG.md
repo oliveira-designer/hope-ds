@@ -5,6 +5,30 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.26.1 · 7 de dezembro de 2026 · Button Secondary e Icon Button Secondary alinhados ao Figma, padding do Button conferido (PATCH, proposto)
+
+**Versão proposta: PATCH (2.26.0 para 2.26.1).** Regra aplicada: seção 3 do `GOVERNANCE.md` (v1.9), PATCH cobre refinamento. É alinhamento de valores de dois componentes existentes ao Figma, fonte da verdade (seção 7), sem mudança de API: nenhuma classe criada ou removida, o markup é o mesmo, e os outros estilos do Button e do Icon Button não mudaram (conferido por medição). A aparência do Secondary muda (de contorno para fundo preenchido), decisão do Renan de manter o visual do Figma, mas não cria nem tira variante, tamanho ou estado, então não chega a MINOR. Esta entrada junta tudo numa versão só porque o trabalho do Button Secondary ainda não foi commitado. Os números de versão de `package.json`, `package-lock.json`, `css/tokens.css`, `css/hope.css` e `DESIGN.md` ainda não foram mudados, esperam a aprovação do Renan.
+
+**Alterado: Button Secondary** (Medium e Small, lido no Figma Core em 7/12/2026: Default `11:37` e `2634:1463`, Hover `11:40` e `2634:1473`, Focus `11:43` e `2634:1483`, Disabled `11:46` e `2634:1494`, Loading `2683:391` e `2683:401`)
+- `css/components/button.css`, `.btn--secondary`: o Default passa de contorno (sem fundo, borda `--color-border-strong`) para fundo `--color-bg-alt` sem borda visível. Focus e Loading herdam o Default. O Hover passa do fundo `--color-bg-neutral-default` para `--color-bg-neutral-hover` (label `--color-text-neutral-default`). O Disabled ganha o fundo `--color-bg-disabled-default`, com borda `--color-border-disabled-default` e label `--color-text-disabled-default`.
+- Sem borda visível não quer dizer sem borda no CSS: o `.btn` mantém a borda de 1px em todo estilo, transparente no Secondary Default, para a distância do contorno ao conteúdo continuar 20px (Medium) e 16px (Small). Nenhuma regra de Loading própria do Secondary é necessária.
+- Anel de Focus: o Figma passou de `inset -5px` para `inset -4px` com traço de 2px, ou seja, 2px de distância do botão ao traço, o que o token compartilhado já faz (`--focus-ring-width` e `--focus-ring-gap`). Sem mudança de CSS.
+
+**Alterado: Icon Button Secondary** (Medium e Small, lido em 7/12/2026: Default `2635:340` e `2635:374`, Hover `2635:344` e `2635:378`, Focus `2635:348` e `2635:382`, Disabled `2635:353` e `2635:387`, Loading `2672:463` e `2672:456`)
+- `css/components/icon-button.css`, `.icon-btn--secondary`: o Default passa de contorno (sem fundo, borda `--color-border-strong`) para fundo `--color-bg-alt` e borda de 1px transparente. O Hover passa do fundo `--color-bg-neutral-default` para `--color-bg-neutral-hover`. O Disabled ganha o fundo `--color-bg-disabled-default`, mantendo a borda `--color-border-disabled-default`. Focus e Loading herdam o Default. O círculo continua 44 e 36, porque o tamanho é fixo em `border-box`. As cores do ícone já batiam com o Figma (Default `--icon-color-default`, Hover `--icon-color-neutral`, Disabled `--icon-color-disabled`, as mesmas do Button Secondary).
+
+**Padding do Button (todos os estilos)**
+- Auditoria de 100 casos (5 estilos, 2 tamanhos, 5 estados, Light e Dark): o espaço do contorno externo ao ícone já era 20px no Medium e 16px no Small em todos, e a altura 44 e 36, porque cada estilo tem a borda de 1px (preenchida, ou transparente) e o padding desconta 1px (`calc(var(--space-5) - var(--border-width-normal))`, Small `--space-4`). Nenhuma declaração de padding mudou.
+
+**Documentação**
+- `docs/data/components-content.json`: tokens de estado e contraste do Secondary do Button e do Icon Button; o `knownGap` `button-secondary-fill-contrast` virou `button-secondary-no-border` e o Icon Button ganhou `icon-button-secondary-no-border`. Os dois descrevem uma decisão aceita pelo Renan, com a troca de afordância: o fundo sozinho mede 1,07:1 (Light) e 1,12:1 (Dark) contra a página, e o rótulo (Button, 18,15:1 e 15,17:1) ou o ícone (Icon Button, os mesmos números) identifica o controle. O anel de foco mede 6,46:1 e 10,74:1 contra a página e 6,04:1 e 9,55:1 contra o fundo.
+- `DESIGN.md`: `button-secondary-hover` do front matter (fundo `shadow`, texto `cloud`); padding `12px 24px` de todos os botões do front matter passa a `0 20px` (o Small, `0 16px`, está num comentário); a linha do Secondary na seção de botões; a linha do Icon Button no mapa de arquivos (agora os quatro estilos, os dois tamanhos e os cinco estados); e o bloco dos avisos do `design:lint`, com o contraste atual do `button-secondary` (18,15 e 15,17) e do Secondary desabilitado (2,41 e 2,48).
+
+**Fora do escopo, só registrado**
+- Icon Button Primary, Ghost e Destructive: não mudaram. Conferi no Figma (Medium; Default, Hover e Disabled) as cores de fundo, borda e ícone contra o CSS e não achei divergência. O Destructive Default usa `Background/Danger/Default` no Figma e `--color-error` no CSS, o mesmo valor no Light, divergência de Dark já registrada.
+
+---
+
 ## v2.26.0 · 6 de dezembro de 2026 · Multiselect (MINOR)
 
 **Versão escolhida: MINOR (2.25.0 para 2.26.0).** Regra aplicada: seção 3 do `GOVERNANCE.md` (v1.9), MINOR cobre "Novo componente". O Figma Core ganhou a página "Multiselect" (`2735:2`) com dois conjuntos: `Multiselect` (`2738:195`, 24 variantes: Size, Value, State com Open) e `Multiselect panel` (`2738:176`, 2 variantes: Scroll Off e On). O inventário passa de 39 para 41 unidades e as variantes com CSS de 314 para 340, 340 de 340. Os três testes da seção 9 estão registrados lá. Esta versão traz só o Multiselect: Card, Card interactive, Answer choice e Answer group ficam para a 2.27.0.
