@@ -16,6 +16,8 @@ Imported from the portfolio repository at commit `a5074f4d3062d106b99d825a78d28b
 
 A project does not keep a copy of Hope. It loads `dist/` from jsDelivr, which serves this GitHub repository, pinned to a git tag. Nothing to build: it works as static files, for example on Vercel.
 
+`npm run snippet` prints this block with the integrity (SRI) values filled in; use that output, not the sketch below, which has no `integrity`.
+
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,6 +34,29 @@ URL pattern: `https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@<tag>/dist/<
 - A published tag is never moved or deleted. A wrong release is fixed with a new version.
 - The site layer of a project (for example the portfolio's `css/site/*`) stays in that project and loads after Hope.
 
+**Tools for projects that consume Hope** (they run from this repository, against a project folder; Node built-ins only)
+
+| Command | What it does |
+|---|---|
+| `npm run snippet` | Prints, with no network, the HTML a new project pastes: fonts, preconnect, the Hope CSS and JS, pinned to `v<package.json version>` with SRI computed from the local `dist/`. |
+| `npm run pin -- vX.Y.Z --project <path>` | Rewrites the tag and the SRI hash in every page of the project that already loads Hope from the CDN. Writes nothing if the CDN does not answer HTTP 200 for the three files. Idempotent. |
+| `npm run pin:check -- --project <path>` | No writes. Fails if the pages use more than one tag or an integrity value is not the hash of the file the CDN serves. |
+| `npm run audit -- --from vA.B.C --to vX.Y.Z --project <path>` | Lists the classes the project uses that were removed or renamed (exit code 1), whose rules changed, or that exist only in the new tag. It compares class presence and rule content, **not rendered appearance**, and it cannot see class names built at run time: preview the pages. |
+
+**First-time adoption of a project**
+1. In this repository, on the tag you want to adopt, run `npm run snippet`.
+2. Paste the head block into the `<head>` of every page (Hope's CSS before the project's own CSS) and the script block before `</body>` on the pages that use an interactive component. Uncomment the Lightbox line only where it is wanted.
+3. Add the project's own CSS after Hope's.
+4. Preview over HTTP and check the browser console for blocked resources or SRI errors.
+
+**Updating a project to a new Hope tag**
+1. Hope publishes the tag (a published tag is never moved).
+2. `npm run pin -- vX.Y.Z --project <path>`; it lists the files it changed. It only edits pages that already load Hope from the CDN and never touches a `docs/` folder.
+3. Review the diff in the project: only the tag and the `integrity` values change.
+4. `npm run pin:check -- --project <path>` must pass.
+5. When the jump is MINOR or MAJOR, run `npm run audit -- --from <old tag> --to <new tag> --project <path>` and read the CHANGELOG. Exit code 1 means a class the project uses was removed or renamed.
+6. Preview the pages over HTTP (the audit does not check appearance), then merge.
+
 **What is in `dist/`**
 
 | File | What it is |
@@ -40,7 +65,7 @@ URL pattern: `https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@<tag>/dist/<
 | `hope.js`, `hope.min.js` | The behaviour scripts in one file, in dependency order (Accordion, Bottom Sheet, Menu, Modal, Multiselect, Popover, Tabs, Tag, Tooltip, with `HopePosition` and `HopeOverlay`). Not the Lightbox. |
 | `js/<name>.js`, `js/<name>.min.js` | The same scripts one by one. The Lightbox is only here: it builds its dialog on load and targets `.case-section img`, so a page loads `js/lightbox.min.js` after `hope.min.js` when it wants it. |
 | `logos/*.svg` | The images the Logo component markup points to. The CSS does not reference them. |
-| `manifest.json` | Name, version and the size and SHA-256 of every file. |
+| `manifest.json` | Name, version and, for every file, its size, SHA-256 (hex) and `integrity` (sha384 in base64, the value for the SRI attribute). |
 
 The CSS has no relative `url()`: its only `url()` values are two `data:` URIs, so it works from any address. There are no font or icon files: icons are inline SVG in the markup, and the font comes from Google Fonts as above.
 

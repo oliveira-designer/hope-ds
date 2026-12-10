@@ -8,7 +8,7 @@
 //   dist/hope.js, dist/hope.min.js     the behaviour scripts in one file, in dependency order (all but Lightbox, see BUNDLE_SKIP)
 //   dist/js/<name>.js, <name>.min.js   the same scripts one by one, for a page that needs a single component
 //   dist/logos/*.svg                   the images the Logo component markup points to (the CSS does not reference them)
-//   dist/manifest.json                 name, version and, for every file, its size and SHA-256
+//   dist/manifest.json                 name, version and, for every file, its size, SHA-256 (hex) and integrity (sha384, base64, ready for SRI)
 // The CSS has no relative url(): its only url() values are two data: URIs (the Checkbox mark), so the stylesheet works from any
 // address. The build fails if a relative url() ever appears. There is no @font-face: Plus Jakarta Sans is loaded by the consumer page
 // (Google Fonts), see README.
@@ -38,6 +38,8 @@ const JS_ORDER = ['position', 'overlay', 'accordion', 'bottom-sheet', 'lightbox'
 const lf = (text) => text.replace(/\r\n/g, '\n');
 const banner = (name) => `/*! Hope Design System v${PKG.version} (${PKG.name}) · ${name} */\n`;
 const sha256 = (data) => crypto.createHash('sha256').update(data).digest('hex');
+// SRI value, the one a page writes in integrity="...": sha384, base64, with the algorithm prefix
+const sri384 = (data) => 'sha384-' + crypto.createHash('sha384').update(data).digest('base64');
 
 function minify(code, loader) {
   // legalComments none: the banner is added by hand, so it is the same in every file
@@ -92,7 +94,7 @@ export function buildDist() {
 
   const list = [...files.keys()].sort().map((p) => {
     const buf = Buffer.from(files.get(p), 'utf8');
-    return { path: p, bytes: buf.length, sha256: sha256(buf) };
+    return { path: p, bytes: buf.length, sha256: sha256(buf), integrity: sri384(buf) };
   });
   const manifest = { name: PKG.name, version: PKG.version, files: list };
   files.set('manifest.json', JSON.stringify(manifest, null, 2) + '\n');
@@ -118,6 +120,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     for (const p of present) if (!built.has(p)) problems.push(`not produced by the build (stale or hand-added): dist/${p}`);
     const man = fs.existsSync(path.join(DIST, 'manifest.json')) ? JSON.parse(fs.readFileSync(path.join(DIST, 'manifest.json'), 'utf8')) : null;
     if (man && man.version !== PKG.version) problems.push(`dist/manifest.json is version ${man.version}, package.json is ${PKG.version}`);
+    // the integrity of every entry must be there and must be the sha384 of the file on disk (the bytes the CDN serves)
+    if (man) {
+      for (const f of man.files || []) {
+        if (!f.integrity) { problems.push(`dist/manifest.json: ${f.path} has no integrity (sha384) value`); continue; }
+        const file = path.join(DIST, f.path);
+        if (fs.existsSync(file) && f.integrity !== sri384(fs.readFileSync(file))) problems.push(`dist/manifest.json: integrity of ${f.path} is stale, it is not the sha384 of dist/${f.path}`);
+      }
+    }
     if (problems.length) {
       console.error(problems.join('\n'));
       console.error('dist/ is out of sync with the sources. Run: npm run dist:build');

@@ -8,12 +8,28 @@ Build and check scripts of the Hope design system. Run them from the repository 
 | `npm run dist:build` | Builds `dist/` (the folder consumers load from a CDN pinned to a tag): `hope.css` and `hope.min.css`, `hope.js` and `hope.min.js`, one file per script, the logos and `manifest.json`. Uses esbuild (exact version in `package.json`) to minify. Fails if the CSS has a relative `url()` or a source outside tokens, reset and components. |
 | `npm run dist:check` | Fails when `dist/` is missing, has a stale or extra file, or has a version different from `package.json`. |
 | `npm run check` | `css/hope.css` check, `docs:check`, `dist:check` and `design:lint`, in this order. There is no CI in the repository yet; this is what to run before a release. |
+| `npm run pin -- vX.Y.Z --project <path>` | Pins the Hope tag and the SRI hash in the pages of a consumer project (below). |
+| `npm run pin:check -- --project <path>` | Checks a consumer project's pin against the files the CDN serves. Writes nothing. |
+| `npm run snippet` | Prints the HTML a new project pastes to load Hope from the CDN, with SRI. No network. |
+| `npm run audit -- --from vA.B.C --to vX.Y.Z --project <path>` | Reports which classes a project uses were removed, renamed or changed between two Hope tags (below). |
 | `npm run docs:tokens` | Generates `docs/tokens.html`, `docs/index.html` and `docs/data/tokens.json`. |
 | `npm run docs:components` | Generates the component pages in `docs/components/` from `docs/data/*.json`. |
 | `npm run docs:review` | Generates `docs/components/review.html` (the variant inventory). |
 | `npm run docs:check` | Checks the docs against the real CSS, including the all caps rule (D-46) and the typography literals (D-52). Fails on errors. |
 | `npm run design:lint` | Lints `design-organization/DESIGN.md` with `@google/design.md` 0.4.0 (alpha format), run through `npm exec` so nothing is added to the dependencies (needs network the first time). Exit code 1 only when it finds errors; warnings do not fail it. It uses the `designmd` alias: on Windows, `npx` with the dotted `design.md` bin prints nothing. |
 | `npm run snapshots:open` | Open-state snapshots of the Modal, Lightbox and Popover demos (below). Not part of `docs:check`. |
+
+## Tools for consumer projects (`pin-hope.mjs`, `snippet.mjs`, `audit-hope.mjs`)
+
+They run from this repository against a project folder (`--project <path>`) and use only Node built-ins. `cdn-lib.mjs` holds what they share. Owner and repository come from `package.json` `repository`, so the URL they look for is `https://cdn.jsdelivr.net/gh/<owner>/<repo>@vX.Y.Z/dist/`. They skip `node_modules`, `.git` and any folder named `docs`, at any depth, and a `--project` that is itself such a folder is refused.
+
+**`pin-hope.mjs`**: `npm run pin -- vX.Y.Z --project <path>` fetches `dist/hope.min.css`, `dist/hope.min.js` and `dist/js/lightbox.min.js` for the tag; if any answer is not HTTP 200 it stops and writes nothing. Otherwise it computes sha384 in base64 and rewrites the tag and `integrity` of every `<link>` and `<script>` that matches the URL pattern (a commented-out Lightbox tag from the snippet included), listing the files it changed. Running it again for the same tag changes nothing. It fails with a clear message when `--project` is missing or does not exist, or when no page uses the pattern; it never edits a page that does not load Hope yet (use the snippet for that). `npm run pin:check -- --project <path>` writes nothing and exits 1 on a mix of tags, a wrong or missing `integrity`, or a missing `crossorigin="anonymous"`.
+
+**`snippet.mjs`**: `npm run snippet` prints the head block (Google Fonts for Plus Jakarta Sans, preconnect to the CDN, the Hope CSS with SRI, a note that the project's CSS goes after) and the end-of-body block (`hope.min.js`, and the Lightbox as a commented option). The tag is `v<package.json version>` and the integrity values come from the local `dist/` files, so run it from a checkout of a released tag. `dist/manifest.json` carries the same sha384 values and `npm run dist:check` fails when one is missing or does not match its file.
+
+**`audit-hope.mjs`**: `npm run audit -- --from vA.B.C --to vX.Y.Z --project <path> [--exclude dir,dir]`. It fetches the Hope stylesheet of both tags (`dist/hope.css`; for a tag older than `v2.27.0`, which has no `dist/`, it says so and uses `css/hope.css`, the same aggregate) and prints nothing else if either cannot be fetched. It reports, for the classes the project uses: (a) removed or renamed, (b) present in both with changed rules (compared selector by selector, states and modifiers included, with the declarations normalized), (c) present only in the new tag. Then a short list of new Hope classes the project does not use. Exit code 0: nothing used was removed; 1: something was; 2: the audit could not run. `--cdn-base` points it at a mirror or a local server (used by the tests).
+- It checks class presence and rule content. It does **not** check rendered appearance (cascade order, a new rule overriding the project's CSS, token values, scripts): preview the pages.
+- Classes built at run time (`"btn--" + kind`) are not seen. Usage is read from HTML `class` attributes and, best effort, from JS (`classList`, `className`, `class="..."` in strings, selectors in `querySelector`, `closest` and `matches`, BEM-like string literals). Markup inside HTML comments is ignored; so is the project's own CSS.
 
 ## Open-state snapshots (`snapshot-open-states.mjs`)
 
