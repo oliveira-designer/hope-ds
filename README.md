@@ -22,15 +22,15 @@ A project does not keep a copy of Hope. It loads `dist/` from jsDelivr, which se
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.27.0/dist/hope.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.28.0/dist/hope.min.css">
 <!-- at the end of <body>, only if the page uses an interactive component -->
-<script src="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.27.0/dist/hope.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.28.0/dist/hope.min.js"></script>
 ```
 
 URL pattern: `https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@<tag>/dist/<file>`.
 
 **Rules for consumers**
-- Always pin an exact tag (`@v2.27.0`). Never a branch (`@main`), never `@latest`, never a range (`@2`). A project moves to a new Hope version by changing the tag, after reading `design-organization/CHANGELOG.md`.
+- Always pin an exact tag (`@v2.28.0`). Never a branch (`@main`), never `@latest`, never a range (`@2`). A project moves to a new Hope version by changing the tag, after reading `design-organization/CHANGELOG.md`.
 - A published tag is never moved or deleted. A wrong release is fixed with a new version.
 - The site layer of a project (for example the portfolio's `css/site/*`) stays in that project and loads after Hope.
 
@@ -69,13 +69,16 @@ URL pattern: `https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@<tag>/dist/<
 
 The CSS has no relative `url()`: its only `url()` values are two `data:` URIs, so it works from any address. There are no font or icon files: icons are inline SVG in the markup, and the font comes from Google Fonts as above.
 
-**Releasing a version** (only the owner does steps 4 to 6)
-1. Bump the version (`package.json`, `package-lock.json`, the header of `css/tokens.css`, `DESIGN.md`) and add the CHANGELOG entry.
-2. `npm run css:build` then `npm run dist:build`.
-3. `npm run check` (css check, `docs:check`, `dist:check`, `design:lint`).
-4. Commit `dist/` together with the change.
-5. Tag that commit `vX.Y.Z`.
-6. Push the tag: `git push origin vX.Y.Z`.
+**Releasing a version** (only the owner commits, tags and pushes)
+1. Write the CHANGELOG entry by hand, with the heading `## vX.Y.Z` (the script refuses to run without it).
+2. `npm run release -- X.Y.Z --dry-run` shows what would change and writes nothing. Then `npm run release -- X.Y.Z`: it bumps the version in `package.json`, `package-lock.json`, the header of `css/tokens.css`, `DESIGN.md` and the examples in this README, runs `css:build`, `dist:build` and `npm run check`, lists the files that really changed and prints the git commands. It runs no git command. X.Y.Z must be greater than the current version and its tag must not exist.
+3. Commit (with `dist/`) and merge to `main`.
+4. On `main`, before tagging: `npm run release:check -- vX.Y.Z`. It must pass (tag name equals `v` plus the `package.json` version, `dist/manifest.json` has the same version, `dist:check` passes, the CHANGELOG has the entry, every version place agrees).
+5. Tag that commit `vX.Y.Z` and push the tag: `git push origin vX.Y.Z`.
+
+A published tag is never moved or deleted: it becomes a permanent CDN URL. If a tag turns out wrong, the fix is a new version. (`v2.27.1` was tagged on files that still said 2.27.0, so it serves banners and a manifest that say 2.27.0: that is why `release:check` exists.)
+
+**CI** (GitHub Actions, read-only, no secrets): `ci.yml` runs on every pull request and every push to `main`: `css:build --check`, `docs:check`, `dist:check`, the CHANGELOG heading check and `design:lint`. `release-check.yml` runs `npm run release:check` on a pushed tag `v*`; it never publishes anything. See `scripts/README.md`.
 
 `npm install github:oliveira-designer/hope-ds#vX.Y.Z` also works, because `dist/` is committed.
 

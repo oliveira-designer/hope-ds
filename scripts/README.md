@@ -7,7 +7,10 @@ Build and check scripts of the Hope design system. Run them from the repository 
 | `npm run css:build` | Builds `css/hope.css` (generated, never edited by hand) from the CSS sources. |
 | `npm run dist:build` | Builds `dist/` (the folder consumers load from a CDN pinned to a tag): `hope.css` and `hope.min.css`, `hope.js` and `hope.min.js`, one file per script, the logos and `manifest.json`. Uses esbuild (exact version in `package.json`) to minify. Fails if the CSS has a relative `url()` or a source outside tokens, reset and components. |
 | `npm run dist:check` | Fails when `dist/` is missing, has a stale or extra file, or has a version different from `package.json`. |
-| `npm run check` | `css/hope.css` check, `docs:check`, `dist:check` and `design:lint`, in this order. There is no CI in the repository yet; this is what to run before a release. |
+| `npm run check` | `css/hope.css` check, `docs:check`, `dist:check`, the CHANGELOG heading check and `design:lint`, in this order. There is no CI in the repository yet; this is what to run before a release. |
+| `npm run release -- X.Y.Z [--dry-run]` | Bumps the version everywhere it lives, rebuilds `css/hope.css` and `dist/`, runs `npm run check` and prints the git commands. Runs no git command (below). |
+| `npm run release:check -- [vX.Y.Z]` | Release consistency: tag name, `package.json`, `dist/manifest.json`, `dist:check`, the CHANGELOG entry and every version place agree. Writes nothing. |
+| `npm run release:changelog` | Only the CHANGELOG heading for the `package.json` version (part of `npm run check`). |
 | `npm run pin -- vX.Y.Z --project <path>` | Pins the Hope tag and the SRI hash in the pages of a consumer project (below). |
 | `npm run pin:check -- --project <path>` | Checks a consumer project's pin against the files the CDN serves. Writes nothing. |
 | `npm run snippet` | Prints the HTML a new project pastes to load Hope from the CDN, with SRI. No network. |
@@ -18,6 +21,20 @@ Build and check scripts of the Hope design system. Run them from the repository 
 | `npm run docs:check` | Checks the docs against the real CSS, including the all caps rule (D-46) and the typography literals (D-52). Fails on errors. |
 | `npm run design:lint` | Lints `design-organization/DESIGN.md` with `@google/design.md` 0.4.0 (alpha format), run through `npm exec` so nothing is added to the dependencies (needs network the first time). Exit code 1 only when it finds errors; warnings do not fail it. It uses the `designmd` alias: on Windows, `npx` with the dotted `design.md` bin prints nothing. |
 | `npm run snapshots:open` | Open-state snapshots of the Modal, Lightbox and Popover demos (below). Not part of `docs:check`. |
+
+## Release and CI (`release.mjs`, `check-release.mjs`, `release-places.mjs`, `.github/workflows/`)
+
+`release-places.mjs` is the one list of the places that carry the current version and must change on every release, each with its exact pattern and the exact number of matches: `package.json` (1), `package-lock.json` (2, root and `packages[""]`), the header of `css/tokens.css` (1), `design-organization/DESIGN.md` (front matter 1, footer 1) and the `@vX.Y.Z` examples in `README.md` (2 URLs and 1 rule example). `css/hope.css` and everything in `dist/` are generated and rewritten by the build. What never changes: CHANGELOG entries, the GOVERNANCE history, decision records, prose such as "dist/ starts at v2.27.0", and the example tag in the usage messages of `pin-hope.mjs`.
+
+**`release.mjs`**: `npm run release -- X.Y.Z [--dry-run]`. It stops, writing nothing, when X.Y.Z is not plain semver, is not greater than the `package.json` version, already has a tag (read from `.git/refs/tags` and `.git/packed-refs` as files), or when the CHANGELOG has no `## vX.Y.Z` heading, or when any pattern does not match exactly its expected number of times. Then it bumps, runs `css:build`, `dist:build` and `npm run check` (the first failure stops it), lists the files that really changed (generated files are compared with line endings ignored, so a CRLF-only change is not listed) and prints `git add`, `git commit`, `git merge`, `release:check`, `git tag -a` and `git push` for the owner to run. `--dry-run` prints the plan and writes nothing.
+
+**`check-release.mjs`**: fails unless the tag name equals `v` + the `package.json` version, `dist/manifest.json` has that version, `dist:check` passes (integrity values included), the CHANGELOG has the entry and every version place holds that version. It writes nothing and runs no git command.
+
+**CI** (`.github/workflows/`, `permissions: contents: read`, no secrets, actions pinned to a commit SHA):
+- `ci.yml`, on pull requests and pushes to `main`, on `ubuntu-latest` with Node 24 and `npm ci`: `css:build --check`, `docs:check`, `dist:check`, `release:changelog` and `design:lint`. These are the steps of `npm run check`, one per step. None needs a browser.
+- Not in CI, on purpose: `docs:tokens` and `snapshots:open` (they drive Playwright and Chromium, and write files), `docs:components` and `docs:review` (they regenerate `docs/`, they are generators and not checks). Run them locally.
+- `release-check.yml`, on a pushed tag `v*`: `npm run release:check -- <tag>`. It does not publish, create a release or push anything. It can only run when a real tag is pushed; a failure means "fix it in a new version", never "move the tag".
+- The repository is edited on Windows with `core.autocrlf`; the index holds LF, which is what the runner checks out. `dist/` is `-text` (see `.gitattributes`), so the bytes in the repository are the bytes the CDN serves.
 
 ## Tools for consumer projects (`pin-hope.mjs`, `snippet.mjs`, `audit-hope.mjs`)
 

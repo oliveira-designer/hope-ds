@@ -1,4 +1,4 @@
-/*! Hope Design System v2.27.0 (@renanmoura/hope-css) · js/position.js */
+/*! Hope Design System v2.28.0 (@renanmoura/hope-css) · js/position.js */
 /* Hope DS: js/position.js
    One small positioner shared by the Menu, the Popover, the Breadcrumb Ellipsis panel and (in the docs demos) the Tooltip. It places an
    absolutely positioned panel next to its trigger, flips it to the opposite side when the preferred side does not fit in the viewport,

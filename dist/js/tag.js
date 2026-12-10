@@ -1,4 +1,4 @@
-/*! Hope Design System v2.27.0 (@renanmoura/hope-css) · js/tag.js */
+/*! Hope Design System v2.28.0 (@renanmoura/hope-css) · js/tag.js */
 /* Hope DS: js/tag.js
    Progressive behavior for css/components/tag.css. A Tag with data-tag-removable is removed by a click or, when it has the
    focus, by Delete or Backspace. Before it leaves the page it fires a cancelable "hope:tag-remove" event (bubbles, detail.tag),
