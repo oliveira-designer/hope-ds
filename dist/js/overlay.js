@@ -1,4 +1,4 @@
-/*! Hope Design System v2.27.0 (@renanmoura/hope-css) · js/overlay.js */
+/*! Hope Design System v2.28.0 (@renanmoura/hope-css) · js/overlay.js */
 /* Hope DS: js/overlay.js
    Shared by js/modal.js and js/lightbox.js (load it BEFORE them: a plain script, no bundler). It owns what every blocking
    overlay needs, so the two components behave the same:

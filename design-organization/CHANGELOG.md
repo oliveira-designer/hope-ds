@@ -5,9 +5,57 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.28.0 · 10 de dezembro de 2026 · Ferramentas para consumidores, script de release e CI (MINOR)
+
+**Versão escolhida: MINOR (2.27.0 para 2.28.0), aprovada pelo Renan.** Regra aplicada: seção 3 do `GOVERNANCE.md` (v1.11), MINOR cobre adição, e uma regra nova no próprio GOVERNANCE é MINOR pela cláusula da v1.7. Nenhuma classe, token, markup ou valor de componente mudou: o CSS e o JS de `dist/` são idênticos aos da 2.27.0, salvo os comentários de versão (o banner de cada arquivo e o cabeçalho do `hope.css`). Entram ferramentas de distribuição, o script de release, a verificação de release e o CI. Card, Card interactive, Answer choice e Answer group, antes previstos para a 2.28.0, passam para a 2.29.0.
+
+**A tag `v2.27.1` e por que esta entrada a cobre.** A `v2.27.1` foi publicada sobre o commit `95cef31` ("Move pin tool to Hope and add snippet and audit commands"), com a versão 2.27.0 nos arquivos e sem entrada no CHANGELOG. O que ela traz está listado em "Adicionado, da `v2.27.1`" abaixo. O CSS e o JS que ela serve em `dist/` são idênticos aos da `v2.27.0`; só o `dist/manifest.json` difere (ganhou os valores de integridade), e os banners e o manifest dela dizem 2.27.0. Uma tag publicada nunca é movida nem apagada, então a `v2.27.1` continua como está, não deve ser fixada por consumidores (use `v2.27.0` ou esta versão) e este é o primeiro CHANGELOG que a registra. O `npm run release:check` existe para impedir que isso se repita: ele falha quando o nome da tag não é `v` mais a versão do `package.json`.
+
+**Decisões do Renan (10/12/2026)**
+- Versão 2.28.0 (MINOR). A `v2.27.1` fica como está, nunca é movida e não deve ser consumida.
+- Card, Card interactive, Answer choice e Answer group passam de 2.28.0 para 2.29.0.
+- O `GOVERNANCE.md` passa à 1.11 (MINOR, cláusula da v1.7): o parágrafo do fluxo de publicação com o script e o parágrafo do que o CI confere entram na subseção 11.1.
+
+**Adicionado, da `v2.27.1`** (já publicado, sem entrada até aqui)
+- `scripts/pin-hope.mjs`, trazido do portfólio e adaptado, com `npm run pin -- vX.Y.Z --project <path>` e `npm run pin:check -- --project <path>`. Dono e repositório vêm do `repository` do `package.json`. As páginas do projeto são achadas pelo padrão `cdn.jsdelivr.net/gh/<dono>/<repo>@vX.Y.Z/dist/`, sem lista fixa; qualquer pasta `docs/` do projeto é ignorada e nunca é escrita. Busca `hope.min.css`, `hope.min.js` e `js/lightbox.min.js`, não escreve nada se uma resposta não for HTTP 200, calcula sha384 em base64, é idempotente e usa só módulos nativos do Node. Falha com mensagem clara sem `--project`, com pasta inexistente ou sem nenhuma página no padrão. Não edita página que ainda não carrega o Hope.
+- `npm run snippet` (`scripts/snippet.mjs`): imprime, sem rede, o HTML que um projeto novo cola (preconnect, Google Fonts da Plus Jakarta Sans, o CSS do Hope com SRI, `hope.min.js` e o Lightbox como bloco opcional comentado). A tag é `v` mais a versão do `package.json` e os valores de integridade vêm dos arquivos locais de `dist/`.
+- `npm run audit -- --from vA.B.C --to vX.Y.Z --project <path> [--exclude pasta,pasta]` (`scripts/audit-hope.mjs`): compara o CSS de duas tags com as classes que o projeto usa e informa (a) removidas ou renomeadas, (b) com regras mudadas e (c) só na tag nova, mais as classes novas que o projeto não usa. Sai com 1 se há classe removida e com 2 se não pôde rodar. Para tags anteriores à 2.27.0, que não têm `dist/`, usa `css/hope.css` e avisa. Confere presença de classe e conteúdo de regra, não a aparência renderizada. `--cdn-base` aponta para um espelho ou servidor local, usado nos testes.
+- `scripts/cdn-lib.mjs`: o que as três ferramentas dividem (dono e repositório, URL da CDN, SRI, varredura do projeto, argumentos, saída de erro por `process.exitCode`, sem `process.exit()`, que derruba o Node no Windows durante um `fetch`).
+- `dist/manifest.json` ganha `integrity` (sha384 em base64, com o prefixo `sha384-`) em cada arquivo, ao lado do SHA-256 em hex. O `dist:build` o gera e o `dist:check` falha se faltar ou se não for o sha384 do arquivo.
+
+**Adicionado, desta versão**
+- `scripts/release.mjs` e `scripts/release-places.mjs`, com `npm run release -- X.Y.Z [--dry-run]`. O script valida que X.Y.Z é semver, maior que a versão atual e sem tag existente (lê `.git/refs/tags` e `packed-refs` como arquivos, nunca roda git), exige que o CHANGELOG já tenha o título `## vX.Y.Z`, e só então sobe a versão nos lugares de `release-places.mjs`, cada um com padrão e número de ocorrências exatos (`package.json` 1, `package-lock.json` 2, cabeçalho do `css/tokens.css` 1, `DESIGN.md` 2, exemplos do `README.md` 3). Se um padrão não casar exatamente, para sem escrever nada. Depois roda `css:build`, `dist:build` e `npm run check`, lista os arquivos que mudaram de verdade (sem contar mudança só de fim de linha) e imprime os comandos de `git add`, `commit`, `merge`, `release:check`, `tag` e `push`, sem executar nenhum. `--dry-run` imprime o plano e não escreve nada.
+- `scripts/check-release.mjs`, com `npm run release:check -- [vX.Y.Z]` e `npm run release:changelog`. O `release:check` falha a menos que o nome da tag seja `v` mais a versão do `package.json`, o `dist/manifest.json` tenha a mesma versão, o `dist:check` passe (integridade incluída), o CHANGELOG tenha a entrada e todos os lugares da versão de `release-places.mjs` estejam de acordo. Não escreve nada nem roda git.
+- A conferência do título `## vX.Y.Z` no CHANGELOG para a versão do `package.json` entra em `npm run check` (`release:changelog`), depois do `dist:check` e antes do `design:lint`.
+- `.github/workflows/ci.yml`: em pull requests e em pushes na `main`, em `ubuntu-latest` com Node 24 e `npm ci`, roda `css:build --check`, `docs:check`, `dist:check`, `release:changelog` e `design:lint`, um por passo. Permissões só `contents: read`, sem segredos, actions fixadas por SHA de commit (`actions/checkout` v7.0.1 e `actions/setup-node` v7.2.0). Fora do CI, de propósito: `docs:tokens` e `snapshots:open` (usam Playwright e Chromium e escrevem arquivos), `docs:components` e `docs:review` (regeneram `docs/`, são geradores e não checks).
+- `.github/workflows/release-check.yml`: quando uma tag `v*` é enviada, roda `npm run release:check` com o nome da tag. Não publica, não cria release, não move tag e não envia nada.
+- `GOVERNANCE.md` 1.11: a subseção 11.1 ganha o fluxo de publicação com o script e a verificação, e o que o CI confere.
+- `README.md` e `scripts/README.md`: fluxo de release, o que o CI confere e o que fica de fora, e a nota de que uma tag publicada nunca é movida.
+
+**Alterado**
+- Versão 2.28.0 em `package.json`, no `package-lock.json`, no cabeçalho de `css/tokens.css` (e, por ele, no de `css/hope.css`), no `DESIGN.md` (front matter e rodapé), nos exemplos do `README.md` e nos banners e no `manifest.json` de `dist/`, tudo pelo próprio `npm run release`.
+- Nas entradas da 2.26.0 e da 2.27.0, Card, Card interactive, Answer choice e Answer group passam de 2.28.0 para 2.29.0.
+
+**Decisões do agente, para o Renan reverter se quiser**
+- O `release` recusa uma versão cuja tag já existe, porque `2.27.1` é maior que 2.27.0 e seria aceita; sem isso a tag `v2.27.1` poderia ser reutilizada por engano.
+- O `release:check` confere também os lugares da versão, além dos quatro itens pedidos, para pegar uma versão subida pela metade.
+- O `release` exige o título no CHANGELOG antes de escrever qualquer coisa, e não depois.
+
+**Diferenças e limites**
+- O CI no Ubuntu ainda não foi exercitado quando isto foi escrito: não havia Docker nem WSL na máquina. O `release-check.yml` roda pela primeira vez na tag desta versão, e a aba Actions mostra o primeiro resultado real. O `audit` não vê aparência renderizada, nem classe montada em tempo de execução.
+- A `v2.27.1` continua servindo banners e `manifest.json` com 2.27.0.
+
+**Testes**
+- `pin` e `pin:check` numa cópia descartável do portfólio, com páginas-isca em `docs/`: passa com a tag atual; mesma tag sem diferença; `v0.0.0` falha sem escrever nada; um hash alterado falha; tags misturadas falham; o `pin` conserta a cópia alterada e o `preconnect` e as pastas `docs/` ficam intactos. `audit`: de `v2.26.0` a `v2.27.0`, o Secondary aparece em (b); com tags de mentira, classes removidas aparecem em (a) com saída 1 (inclusive uma usada só em JS), e uma em `docs/` e outra em comentário HTML são ignoradas; tag inexistente e HTTP 500 saem com 2 sem relatório. `snippet`: colado numa página em branco servida por HTTP, o CSS e o JS carregam do jsDelivr com SRI e sem erro de console, o Lightbox opcional funciona e um CSS adulterado é bloqueado.
+- `release` numa cópia descartável: entradas inválidas (sem versão, `abc`, `2.27`, `v2.28.0`, versão igual ou menor, opção desconhecida) recusadas sem escrever; título ausente no CHANGELOG para sem escrever; `--dry-run` não escreve; um padrão que não casa para sem escrever; a tag existente é recusada (testado com `2.27.1` neste repositório, em `--dry-run`); uma execução real de uma versão de teste (2.27.2) mexeu só nos lugares do grupo (a), regenerou `dist/`, passou em `npm run check` e imprimiu os comandos de git. `release:check`: passa com a tag certa e falha com `v2.27.1`, `v2.27.2`, `2.27.0` e `latest`.
+- Os dois workflows passam no actionlint 1.7.12, e um erro proposital é pego no controle negativo. Um checkout limpo em LF com `npm ci` passou nos seis comandos do CI, e as 1946 referências locais de `docs/` foram conferidas quanto a maiúsculas e minúsculas, com 0 divergências. Foi feito com o Node do Windows.
+- Não testado: o CI no Ubuntu, o `release-check.yml` (só roda com uma tag enviada) e o jsDelivr para a tag `v2.28.0`, que só existe depois do push da tag.
+
+---
+
 ## v2.27.0 · 7 de dezembro de 2026 · Distribuição por CDN: `dist/` e tags fixas (MINOR)
 
-**Versão escolhida: MINOR (2.26.1 para 2.27.0), aprovada pelo Renan.** Regra aplicada: seção 3 do `GOVERNANCE.md` (v1.10), MINOR cobre adição, e a 2.25.0 (repositório próprio) já tratou distribuição como MINOR. Não é componente novo nem mudança de valor: entra um canal de distribuição, e nenhuma classe, token ou markup mudou. Card, Card interactive, Answer choice e Answer group, antes previstos para a 2.27.0, passam para a 2.28.0.
+**Versão escolhida: MINOR (2.26.1 para 2.27.0), aprovada pelo Renan.** Regra aplicada: seção 3 do `GOVERNANCE.md` (v1.10), MINOR cobre adição, e a 2.25.0 (repositório próprio) já tratou distribuição como MINOR. Não é componente novo nem mudança de valor: entra um canal de distribuição, e nenhuma classe, token ou markup mudou. Card, Card interactive, Answer choice e Answer group, antes previstos para a 2.27.0, passam para a 2.29.0 (primeiro foram para a 2.28.0; ver a entrada da 2.28.0).
 
 **Decisões do Renan (7/12/2026)**
 - Os projetos que usam o Hope (o portfólio em `renanmoura.dev` primeiro) carregam o `dist/` por uma URL do jsDelivr presa a uma tag exata do Git, sem guardar cópia. O portfólio é estático na Vercel, sem etapa de build, então o CSS tem que funcionar como está.
@@ -25,7 +73,7 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 **Alterado**
 - `design-organization/GOVERNANCE.md` 1.10: changelog da versão, a cláusula da seção 3 que lista os exemplos de MINOR, e a seção 11 (o parágrafo da cópia sai, entra a 11.1).
 - Versão 2.27.0 em `package.json`, no `package-lock.json`, no cabeçalho de `css/tokens.css` (e, por ele, no de `css/hope.css`) e no `DESIGN.md` (front matter e rodapé).
-- Na entrada da 2.26.0, Card, Card interactive, Answer choice e Answer group passam de 2.27.0 para 2.28.0.
+- Na entrada da 2.26.0, Card, Card interactive, Answer choice e Answer group passam de 2.27.0 para 2.28.0 (e, na 2.28.0, de 2.28.0 para 2.29.0).
 
 **Decisão do agente, para o Renan reverter se quiser**
 - O Lightbox fica fora do `hope.js`: ele monta e anexa o próprio diálogo ao `<body>` assim que carrega, em toda página, e mira as `img` dentro de `.case-section` (um gancho do portfólio). Uma página que o queira carrega `dist/js/lightbox.min.js` depois do `hope.min.js`.
@@ -68,7 +116,7 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ## v2.26.0 · 6 de dezembro de 2026 · Multiselect (MINOR)
 
-**Versão escolhida: MINOR (2.25.0 para 2.26.0).** Regra aplicada: seção 3 do `GOVERNANCE.md` (v1.9), MINOR cobre "Novo componente". O Figma Core ganhou a página "Multiselect" (`2735:2`) com dois conjuntos: `Multiselect` (`2738:195`, 24 variantes: Size, Value, State com Open) e `Multiselect panel` (`2738:176`, 2 variantes: Scroll Off e On). O inventário passa de 39 para 41 unidades e as variantes com CSS de 314 para 340, 340 de 340. Os três testes da seção 9 estão registrados lá. Esta versão traz só o Multiselect: Card, Card interactive, Answer choice e Answer group ficam para a 2.28.0.
+**Versão escolhida: MINOR (2.25.0 para 2.26.0).** Regra aplicada: seção 3 do `GOVERNANCE.md` (v1.9), MINOR cobre "Novo componente". O Figma Core ganhou a página "Multiselect" (`2735:2`) com dois conjuntos: `Multiselect` (`2738:195`, 24 variantes: Size, Value, State com Open) e `Multiselect panel` (`2738:176`, 2 variantes: Scroll Off e On). O inventário passa de 39 para 41 unidades e as variantes com CSS de 314 para 340, 340 de 340. Os três testes da seção 9 estão registrados lá. Esta versão traz só o Multiselect: Card, Card interactive, Answer choice e Answer group ficam para a 2.29.0.
 
 **Adicionado**
 - `css/components/multiselect.css`: `.multiselect` (a raiz, posicionada como o `.popover-anchor`), `.multiselect__trigger`, `__value`, `__panel`, `__actions`, `__list` e `__option`. O gatilho é um `<button>` com a aparência exata do `.select`: a caixa e os estados vêm da regra compartilhada do `field.css`, que ganhou `.multiselect__trigger` (e `--sm`, 36px) nos mesmos grupos de seletores de `.input`, `.textarea` e `.select` (base, altura, hover, focus-visible, error, disabled, espaço do ícone, forced-colors). Nenhuma declaração foi copiada. Open usa o mesmo anel de Focus, por `aria-expanded="true"`. O texto vazio usa `data-empty` no gatilho.

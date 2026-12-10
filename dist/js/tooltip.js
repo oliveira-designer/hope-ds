@@ -1,4 +1,4 @@
-/*! Hope Design System v2.27.0 (@renanmoura/hope-css) · js/tooltip.js */
+/*! Hope Design System v2.28.0 (@renanmoura/hope-css) · js/tooltip.js */
 /* Hope DS: js/tooltip.js
    Trigger behavior for css/components/tooltip.css. Load js/position.js before this file. A trigger with data-tooltip-trigger and
    aria-describedby points at its tooltip (role="tooltip"). The tooltip is hidden with the hidden attribute until it is shown.

@@ -1,0 +1,44 @@
+# Project checks on every pull request and every push to main. Read-only: no secrets, no publishing, nothing is pushed.
+# These are the steps of `npm run check`, one per step so a failure names the check. Nothing here needs a browser.
+# NOT run here: docs:tokens and snapshots:open (they drive Playwright/Chromium and write files); docs:components and docs:review
+# (they regenerate docs/, they are not checks). See scripts/README.md, "CI".
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" # playwright is a devDependency, no check uses a browser
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install (exact versions from package-lock.json)
+        run: npm ci
+      - name: css/hope.css is up to date with its sources
+        run: node scripts/build-css.mjs --check
+      - name: Docs checks (docs:check)
+        run: npm run docs:check
+      - name: dist/ is up to date, integrity values included (dist:check)
+        run: npm run dist:check
+      - name: CHANGELOG has an entry for the package.json version
+        run: npm run release:changelog
+      - name: DESIGN.md lint (0 errors required, warnings do not fail)
+        run: npm run design:lint

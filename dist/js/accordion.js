@@ -1,4 +1,4 @@
-/*! Hope Design System v2.27.0 (@renanmoura/hope-css) · js/accordion.js */
+/*! Hope Design System v2.28.0 (@renanmoura/hope-css) · js/accordion.js */
 /* Hope DS: js/accordion.js
    Progressive behavior for css/components/accordion.css. The header is a <button class="accordion__trigger"> with
    aria-expanded and aria-controls; a click, Enter or Space toggles the panel (the native button handles the keys) by setting

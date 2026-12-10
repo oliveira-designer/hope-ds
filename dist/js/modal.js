@@ -1,4 +1,4 @@
-/*! Hope Design System v2.27.0 (@renanmoura/hope-css) · js/modal.js */
+/*! Hope Design System v2.28.0 (@renanmoura/hope-css) · js/modal.js */
 /* Hope DS: js/modal.js
    Progressive behavior for css/components/modal.css. Load js/overlay.js first: it holds what the Modal shares with the
    Lightbox (inert page, scroll lock, focus trap, Escape, focus return).

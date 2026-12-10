@@ -1,4 +1,4 @@
-/*! Hope Design System v2.27.0 (@renanmoura/hope-css) · js/popover.js */
+/*! Hope Design System v2.28.0 (@renanmoura/hope-css) · js/popover.js */
 /* Hope DS: js/popover.js
    Progressive behavior for css/components/popover.css. A trigger with data-popover-trigger, aria-expanded and aria-controls
    points at the panel. A click toggles it, Escape closes it and returns the focus to the trigger, a click outside closes it

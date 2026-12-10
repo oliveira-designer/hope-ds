@@ -1,4 +1,4 @@
-/*! Hope Design System v2.27.0 (@renanmoura/hope-css) · js/lightbox.js */
+/*! Hope Design System v2.28.0 (@renanmoura/hope-css) · js/lightbox.js */
 /**
  * Lightbox: opens case-study images in a full-screen modal.
  * Targets every <img> inside .case-section (excludes nav, hero, avatars) and any <img data-lightbox> (the docs demo).

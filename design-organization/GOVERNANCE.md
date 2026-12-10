@@ -1,6 +1,8 @@
 # GOVERNANCE.md
 # Hope Design System — Regras de Evolução
-# Versão 1.10 · dezembro de 2026
+# Versão 1.11 · dezembro de 2026
+
+**Changelog v1.11 (MINOR, 10/12/2026)**: a subseção 11.1 ganha o fluxo de publicação com o script `npm run release` e a verificação `npm run release:check`, e passa a registrar o que o CI confere. A regra de que uma tag publicada nunca é movida ganha o motivo concreto (a `v2.27.1` foi criada sobre arquivos que ainda diziam 2.27.0). Regra nova no GOVERNANCE, por isso MINOR, pela cláusula da v1.7. Aprovada pelo Renan.
 
 **Changelog v1.10 (MINOR, 07/12/2026)**: a seção 11 deixa de mandar copiar o Hope para cada projeto e ganha a subseção 11.1, Distribuição: o consumidor carrega o `dist/` por uma URL de CDN presa a uma tag exata do Git, e a publicação segue passos fixos (versão, build, `dist/` commitado, tag, push da tag). A regra "copiados, não referenciados" é removida e entra a de tag exata e imutável, por isso MINOR, pela cláusula da v1.7. Proposta do agente, a aprovar pelo Renan.
 
@@ -465,6 +467,8 @@ O Hope é publicado como a pasta `dist/` deste repositório (`dist/hope.css`, `d
 - **Uma tag publicada nunca é movida nem apagada.** A CDN guarda o arquivo daquela tag e um consumidor pode já depender dele. Se uma versão saiu errada, corrige-se com uma versão nova (PATCH).
 - **O `dist/` é gerado, nunca editado à mão.** O `npm run dist:check` falha quando ele não bate com as fontes ou com a versão do `package.json`.
 - **Passos de uma publicação:** (1) subir a versão em `package.json`, no lockfile, nos cabeçalhos e no `DESIGN.md`, com a entrada do CHANGELOG; (2) `npm run css:build` e `npm run dist:build`; (3) `npm run check`; (4) commitar o `dist/` junto com a mudança; (5) criar a tag `vX.Y.Z` nesse commit; (6) enviar a tag (`git push origin vX.Y.Z`). Só o Renan faz os passos 4 a 6.
+- **Fluxo com o script de release e verificação (v1.11):** (1) escrever à mão a entrada do CHANGELOG, com o título `## vX.Y.Z`; (2) `npm run release -- X.Y.Z --dry-run` para ver o plano e, depois, `npm run release -- X.Y.Z`, que sobe a versão só nos lugares listados em `scripts/release-places.mjs`, regenera `css/hope.css` e `dist/`, roda `npm run check` e imprime os comandos de git, sem executar nenhum; (3) o dono commita e faz o merge na `main`; (4) na `main` e antes de criar a tag, `npm run release:check -- vX.Y.Z` precisa passar (nome da tag igual a `v` mais a versão do `package.json`, mesma versão no `dist/manifest.json`, `dist:check`, entrada no CHANGELOG, todos os lugares da versão de acordo); (5) criar a tag e subir a tag. O script recusa uma versão que não seja maior que a atual ou cuja tag já exista.
+- **O que o CI confere:** `ci.yml`, em pull requests e em pushes na `main`, roda `css:build --check`, `docs:check`, `dist:check`, a conferência do título no CHANGELOG e `design:lint`, só com leitura e sem segredos. `release-check.yml` roda `npm run release:check` quando uma tag `v*` é enviada e não publica nada. O CI não substitui o passo 4: ele avisa depois, e uma tag enviada não volta.
 - **Fonte tipográfica:** o CSS não traz `@font-face`. A página do consumidor carrega a Plus Jakarta Sans (400, 500, 600 e 700) do Google Fonts.
 - **Versão da distribuição:** adicionar ou mudar o canal de distribuição é MINOR (precedente: a 2.25.0, repositório próprio). Mudar só o conteúdo de uma tag nova segue a escala da seção 3.
 

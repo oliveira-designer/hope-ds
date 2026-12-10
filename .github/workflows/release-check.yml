@@ -1,0 +1,32 @@
+# Runs on a pushed tag vX.Y.Z. It only CHECKS that the tagged commit is consistent: the tag name, package.json, dist/manifest.json,
+# dist:check (integrity values included), the CHANGELOG entry and every place that carries the version. It does not publish, create a
+# release, move a tag or push anything: read-only, no secrets. A published tag is permanent (jsDelivr serves it), so a failure here
+# means "fix the files in a new version", never "move the tag".
+name: Release check
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  release-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      TAG_NAME: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Release consistency (tag name, versions, dist, CHANGELOG)
+        run: npm run release:check -- "$TAG_NAME"

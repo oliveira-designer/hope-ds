@@ -1,4 +1,4 @@
-/*! Hope Design System v2.27.0 (@renanmoura/hope-css) · js/bottom-sheet.js */
+/*! Hope Design System v2.28.0 (@renanmoura/hope-css) · js/bottom-sheet.js */
 /* Hope DS: js/bottom-sheet.js
    Progressive behavior for css/components/bottom-sheet.css. Load js/overlay.js first: it holds what the Bottom Sheet shares with the
    Modal and the Lightbox (inert page, scroll lock, focus trap, Escape, focus return). This file owns only what is specific to the sheet:
