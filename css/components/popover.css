@@ -44,7 +44,7 @@
   padding: var(--space-4);
   font-family: var(--font-body);
   background-color: var(--color-bg);
-  border: var(--border-width-normal) solid var(--color-border);
+  border: var(--border-width-normal) solid transparent;  /* flat: no visible edge, same box size (GOVERNANCE 12.8) */
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
 }

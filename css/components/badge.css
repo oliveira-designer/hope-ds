@@ -17,9 +17,9 @@
 }
 
 .badge--neutral {
-  background-color: var(--color-bg-alt);
+  background-color: var(--color-bg-tertiary);
   color: var(--color-text-2);
-  border: var(--border-thin);
+  border: var(--border-thin) solid transparent;  /* flat: transparent edge keeps the 28.8px box */
   /* The stroke is drawn inside the box in Figma, so the border is discounted from the padding
      (rule: DESIGN.md, Shapes, "Borda dentro da caixa"). Box = 28.8px high, as the other styles. */
   padding: calc(var(--space-1) - var(--border-width-normal)) calc(var(--space-3) - var(--border-width-normal));

@@ -92,7 +92,7 @@
   width: auto;
   height: auto;
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow: none;
 }
 
 /* Caption: Body/Regular/body-sm, the Figma white variable at 55%, centered, 520 wide. */

@@ -1,6 +1,8 @@
 # GOVERNANCE.md
 # Hope Design System — Regras de Evolução
-# Versão 1.11.1 · dezembro de 2026
+# Versão 1.12.0 · dezembro de 2026
+
+**Changelog v1.12.0 (MINOR, 14/12/2026)**: a seção 12 ganha a subseção 12.8, "Borda e sombra": o Hope é flat por padrão, borda só quando for a única forma de mostrar um limite ou um estado, sombra só em quem flutua sobre o conteúdo. Decisão do Renan de 14/12/2026, na revisão da paleta e dos acentos (Tinta como cor da ação).
 
 **Changelog v1.11.1 (PATCH, 12/12/2026)**: a exceção de nomenclatura do Menu item acompanha o Figma da 2.29.0. `State=Selected` virou `State=Current` (a página atual, como na Pagination) e a marca de opção escolhida saiu do State para o booleano `Checked`, que já segue a regra de seleção como eixo próprio. Nenhuma regra nova; a seção 9 ganha o registro dos três testes do Sidebar.
 
@@ -562,6 +564,21 @@ Componente sem decisão fica numa seção "Em revisão", com o nome sufixado `(l
 - Página de seção: prefixo `📁 ` e o nome, sem traços nem outros adornos (ex.: `📁 Primitives`), em inglês nos dois arquivos. O emoji é só para diferenciar a seção dos itens.
 - Página de componente: prefixo `└ ` e o nome do componente (ex.: `└ Button`), sem emoji, logo abaixo da seção a que pertence.
 - `Cover` fica sozinha no topo.
+
+### 12.8 Borda e sombra
+
+Decisão do Renan de 14/12/2026. O Hope é flat por padrão.
+
+**Borda: só quando é a única forma de mostrar um limite ou um estado.**
+- **Mantém:** anel de foco (todos os componentes); campos de formulário (Input, Textarea, Select, Multiselect, com `Border/Utilities/Input`, 3:1 contra a página, WCAG 1.4.11); Checkbox, Radio e Switch desmarcados; estados de erro; linhas da Table; guia de submenu da Sidebar; vidro do Lightbox sobre foto; divisores de Header, Navbar, Action bar, Tab group e Accordion.
+- **Não usa:** borda decorativa em superfície, chip ou contêiner (Card, Toast, Menu, Popover, Modal, Bottom Sheet, painel do Multiselect, Badge Neutral, Tag). A separação vem do fundo (`Background/Default/Secondary` ou `Background/Default/Tertiary`) ou, nos elementos flutuantes, da sombra.
+- No código, a borda removida vira `transparent`, não `none`: a caixa mantém o tamanho do Figma (o traço é interno) e o modo de cores forçadas continua mostrando o contorno.
+
+**Sombra: só em quem flutua sobre o conteúdo.**
+- **Mantém:** Toast, Menu, Popover, painel do Multiselect e o menu aberto do Navbar.
+- **Não usa:** Card, Modal e Bottom Sheet (o scrim já separa), imagem do Lightbox. A variante Elevated do Card foi removida; a variante `Gray` (fundo `Background/Default/Secondary`, sem borda nem sombra) a substitui.
+
+**Fill translúcido.** `Background/Default/Tertiary` (`--color-bg-tertiary`): Tinta a 10% no Light, branco a 10% no Dark. É o fill do Button e do Icon Button Secondary, da Tag e do Badge Neutral, porque escurece (ou clareia) o fundo onde está e funciona sobre `Background/Default/Default` e `Background/Default/Secondary` (cerca de 1,24:1 contra qualquer um dos dois). O Secondary não usa mais `Background/Default/Secondary`, que dava 1,07:1 contra o branco.
 
 ---
 

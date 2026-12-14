@@ -31,7 +31,7 @@
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   background-color: var(--color-bg);
-  border: var(--border-width-normal) solid var(--color-border);
+  border: var(--border-width-normal) solid transparent;  /* flat: no visible edge, same box size (GOVERNANCE 12.8) */
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);  /* Figma Shadow/lg: 0 8px 32px at 10% */
   font-family: var(--font-body);

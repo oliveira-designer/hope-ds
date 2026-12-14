@@ -5,6 +5,32 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## Não lançado · 14 de dezembro de 2026 · Hope flat: Secondary translúcido, menos borda e sombra (a classificar)
+
+**Versão: a escolher pelo Renan.** O CSS abaixo já foi alterado em `css/`, mas `docs/`, `dist/` e `DESIGN.md` ainda não foram regenerados nem atualizados. Sugestão: entra na 2.30.0, junto com Card e Answer choice, como MINOR (token novo `--color-bg-tertiary`); as bordas e sombras removidas são ajuste visual sem mudança de API.
+
+**Decisões do Renan (14/12/2026)**
+- Rebranding descartado: é evolução. O Hope já usa Tinta como cor da ação, Âncora como estrutura discreta e Solar como ponto raro; o brandbook v4 vai oficializar isso.
+- O Button Secondary tinha pouco contraste (fill `bg-alt`, 1,07:1 contra o branco, invisível sobre `bg-alt`, o fundo do Checkbox). Passa a usar Tinta a 10%.
+- Evitar borda e sombra: tudo flat, exceto o que flutua (Toast, Menu, Popover, Multiselect, Navbar).
+- Card Elevated removido; variante `Gray` no lugar (como os painéis cinza dos cases do portfólio).
+
+**Adicionado**
+- Token `--color-bg-tertiary` (Light `rgba(13, 13, 15, 0.10)`, Dark `rgba(255, 255, 255, 0.10)`), no Figma `Background/Default/Tertiary` (Foundation).
+- `GOVERNANCE.md` v1.12.0, seção 12.8 "Borda e sombra".
+
+**Alterado em `css/hope.css` e `css/tokens.css`**
+- `.btn--secondary`, `.badge--neutral` e `.tag`: fill `--color-bg-tertiary`; hover da Tag em duas camadas do mesmo fill.
+- `.toast`, `.menu`, `.popover`, `.multiselect__panel`, `.modal`, `.bottom-sheet`, `.badge--neutral`, `.tag`: borda `transparent` (mesma caixa).
+- `.modal`, `.bottom-sheet` e `.lightbox__img`: `box-shadow: none`.
+
+**Pendente**
+- `.sidebar__nav` ainda tem borda e sombra: o Sidebar do Figma não foi revisado.
+- Rodar `npm run build` e regenerar os docs (`docs/components/*.html`, `docs/data/*.json`) no Windows; o Card e o Answer choice ainda não existem no CSS.
+- Checkbox: subir a tag nova e tirar as bordas locais dos componentes em `pending-hope`.
+
+---
+
 ## v2.29.0 · 12 de dezembro de 2026 · Navegação: Menu item com Current, Checked e seta, Sidebar e logo nova (MINOR)
 
 **Versão escolhida: MINOR (2.28.0 para 2.29.0), escolhida pelo Renan no plano de lotes do `hope-gaps.md` ("2.29.0 Navegação").** Regra aplicada: seção 3 do `GOVERNANCE.md`, MINOR cobre componente novo (Sidebar) e propriedades novas (Show arrow, Arrow icon, Checked). Nenhuma classe ou token foi removido ou renomeado. Card, Card interactive, Answer choice e Answer group, antes previstos para a 2.29.0, passam para a 2.30.0 (lote Superfícies).

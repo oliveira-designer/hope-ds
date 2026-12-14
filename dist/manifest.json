@@ -4,9 +4,9 @@
   "files": [
     {
       "path": "hope.css",
-      "bytes": 202318,
-      "sha256": "013729e554800b2031dd66714163d425a4371cdf3c2f71b2e0f74e469c82b077",
-      "integrity": "sha384-SRLehKutf5gXhq8n6dCujrE9rVu4mdzjTprejk2lPhsmX3ZJ9vJfdMjtIlbAsFCs"
+      "bytes": 203088,
+      "sha256": "bf0cbaa896ed3e3928009a2f04c62992e3f3a0ccc5e46fd34c9d4be3bc991e30",
+      "integrity": "sha384-5+y86OuctXJjJrMRP+gkbDI7BAC+ZNWqXyM1B+gYYThywqZEh52jLA2k29pxuhZN"
     },
     {
       "path": "hope.js",
@@ -16,9 +16,9 @@
     },
     {
       "path": "hope.min.css",
-      "bytes": 82934,
-      "sha256": "189fd877f0898cb071d4c32893961d4fbddc5c348706882777ab7f39657c4b4d",
-      "integrity": "sha384-4Oty+1CrY8lQuw2ApI+xP5jn6D90MQOgPxdujBKyep1ERR4jdTxhfmWQDPcHKulr"
+      "bytes": 83008,
+      "sha256": "79ccfc6d3f541c9e8b4fa028e26dbfb5967b10639062f276ebeb5f4d75fd7330",
+      "integrity": "sha384-EEBBqde6mcnPrezeRhOjyY/zmFlMMQL4n/lil1OoSmGcUZ3KhrDyhPVH3+1iyyUM"
     },
     {
       "path": "hope.min.js",

@@ -31,10 +31,10 @@
   line-height: var(--lh-160);
   white-space: nowrap;
   color: var(--color-text-1);
-  background-color: var(--color-bg-alt);
+  background-color: var(--color-bg-tertiary);
   /* Figma Border/Utilities/Input in Default, Hover and Focus (D-45): the Tag is interactive, so its edge follows the field
      border (3:1 against the page) instead of Border/Default/Default (1.29:1). Disabled keeps its own border token below. */
-  border: var(--border-width-normal) solid var(--color-border-input);
+  border: var(--border-width-normal) solid transparent;  /* flat: no visible edge; the box keeps its 28px */
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: background-color var(--duration-normal) var(--ease-out);
@@ -55,7 +55,8 @@
 
 /* Hover: fill Border/Default/Default. */
 .tag:hover:not(:disabled) {
-  background-color: var(--color-border);
+  /* Hover: Tertiary twice (a second layer over the fill), as in Figma. */
+  background-image: linear-gradient(var(--color-bg-tertiary), var(--color-bg-tertiary));
 }
 
 /* Focus: ring around the whole Tag, 75 by 36 around a 67 by 28 tag (4px outside each side), following the pill (radius 18). */

@@ -59,7 +59,7 @@
    so the Disabled border changes nothing in the box); Hover Neutral/Hover fill with the Neutral icon. */
 .icon-btn--secondary {
   color: var(--icon-color-default);
-  background-color: var(--color-bg-alt);
+  background-color: var(--color-bg-tertiary);
   border: var(--border-width-normal) solid transparent;
   transition:
     background-color var(--duration-normal) var(--ease-out),

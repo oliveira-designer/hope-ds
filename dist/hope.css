@@ -152,6 +152,7 @@
      ---------------------------------------------------------- */
   --color-bg-neutral-default:     var(--color-ink);
   --color-bg-neutral-hover:       var(--color-shadow);
+  --color-bg-tertiary:            rgba(13, 13, 15, 0.10);   /* Ink at 10%: Secondary fill, neutral Badge and Tag. Works on bg and bg-alt (about 1.24:1 against either) */
   --color-text-neutral-default:   var(--color-cloud);
 
   --color-bg-brand-secondary:     var(--color-sky);
@@ -449,6 +450,7 @@
 
   --color-bg-neutral-default:     var(--color-cloud);
   --color-bg-neutral-hover:       var(--color-border-base);
+  --color-bg-tertiary:            rgba(255, 255, 255, 0.10);
   --color-text-neutral-default:   var(--color-ink);
 
   --color-bg-neutral-inverse:     #0d0d0f;
@@ -1204,9 +1206,9 @@ p { max-width: 70ch; }
 }
 
 .badge--neutral {
-  background-color: var(--color-bg-alt);
+  background-color: var(--color-bg-tertiary);
   color: var(--color-text-2);
-  border: var(--border-thin);
+  border: var(--border-thin) solid transparent;  /* flat: transparent edge keeps the 28.8px box */
   /* The stroke is drawn inside the box in Figma, so the border is discounted from the padding
      (rule: DESIGN.md, Shapes, "Borda dentro da caixa"). Box = 28.8px high, as the other styles. */
   padding: calc(var(--space-1) - var(--border-width-normal)) calc(var(--space-3) - var(--border-width-normal));
@@ -1418,10 +1420,10 @@ p { max-width: 70ch; }
   overflow: hidden;
   font-family: var(--font-body);
   background-color: var(--color-bg);
-  border: var(--border-width-normal) solid var(--color-border);
+  border: var(--border-width-normal) solid transparent;  /* flat: no visible edge, same box size (GOVERNANCE 12.8) */
   border-bottom-width: 0;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  box-shadow: var(--shadow-lg);
+  box-shadow: none;
 }
 
 .bottom-sheet[hidden] {
@@ -1788,7 +1790,7 @@ p { max-width: 70ch; }
    transparent, so the content inset is the same 20px (Medium) and 16px (Small) as every other style. Hover is the Neutral/Hover
    fill with the Neutral label. Disabled and Loading are below. */
 .btn--secondary {
-  background-color: var(--color-bg-alt);
+  background-color: var(--color-bg-tertiary);
   color: var(--color-text-1);
   border-color: transparent;
 }
@@ -2519,7 +2521,7 @@ p { max-width: 70ch; }
    so the Disabled border changes nothing in the box); Hover Neutral/Hover fill with the Neutral icon. */
 .icon-btn--secondary {
   color: var(--icon-color-default);
-  background-color: var(--color-bg-alt);
+  background-color: var(--color-bg-tertiary);
   border: var(--border-width-normal) solid transparent;
   transition:
     background-color var(--duration-normal) var(--ease-out),
@@ -2792,7 +2794,7 @@ p { max-width: 70ch; }
   width: auto;
   height: auto;
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow: none;
 }
 
 /* Caption: Body/Regular/body-sm, the Figma white variable at 55%, centered, 520 wide. */
@@ -2975,7 +2977,7 @@ p { max-width: 70ch; }
   padding: var(--space-2);
   font-family: var(--font-body);
   background-color: var(--color-bg);
-  border: var(--border-width-normal) solid var(--color-border);
+  border: var(--border-width-normal) solid transparent;  /* flat: no visible edge, same box size (GOVERNANCE 12.8) */
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
 }
@@ -3239,9 +3241,9 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   overflow: hidden;
   font-family: var(--font-body);
   background-color: var(--color-bg);
-  border: var(--border-width-normal) solid var(--color-border);
+  border: var(--border-width-normal) solid transparent;  /* flat: no visible edge, same box size (GOVERNANCE 12.8) */
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow: none;
 }
 
 .modal[hidden] {
@@ -3472,7 +3474,7 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   overflow: hidden;
   font-family: var(--font-body);
   background-color: var(--color-bg);
-  border: var(--border-width-normal) solid var(--color-border);
+  border: var(--border-width-normal) solid transparent;  /* flat: no visible edge, same box size (GOVERNANCE 12.8) */
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
 }
@@ -3785,7 +3787,7 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   padding: var(--space-4);
   font-family: var(--font-body);
   background-color: var(--color-bg);
-  border: var(--border-width-normal) solid var(--color-border);
+  border: var(--border-width-normal) solid transparent;  /* flat: no visible edge, same box size (GOVERNANCE 12.8) */
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
 }
@@ -4967,10 +4969,10 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   line-height: var(--lh-160);
   white-space: nowrap;
   color: var(--color-text-1);
-  background-color: var(--color-bg-alt);
+  background-color: var(--color-bg-tertiary);
   /* Figma Border/Utilities/Input in Default, Hover and Focus (D-45): the Tag is interactive, so its edge follows the field
      border (3:1 against the page) instead of Border/Default/Default (1.29:1). Disabled keeps its own border token below. */
-  border: var(--border-width-normal) solid var(--color-border-input);
+  border: var(--border-width-normal) solid transparent;  /* flat: no visible edge; the box keeps its 28px */
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: background-color var(--duration-normal) var(--ease-out);
@@ -4991,7 +4993,8 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
 
 /* Hover: fill Border/Default/Default. */
 .tag:hover:not(:disabled) {
-  background-color: var(--color-border);
+  /* Hover: Tertiary twice (a second layer over the fill), as in Figma. */
+  background-image: linear-gradient(var(--color-bg-tertiary), var(--color-bg-tertiary));
 }
 
 /* Focus: ring around the whole Tag, 75 by 36 around a 67 by 28 tag (4px outside each side), following the pill (radius 18). */
@@ -5075,7 +5078,7 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   background-color: var(--color-bg);
-  border: var(--border-width-normal) solid var(--color-border);
+  border: var(--border-width-normal) solid transparent;  /* flat: no visible edge, same box size (GOVERNANCE 12.8) */
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);  /* Figma Shadow/lg: 0 8px 32px at 10% */
   font-family: var(--font-body);

@@ -83,7 +83,7 @@
    transparent, so the content inset is the same 20px (Medium) and 16px (Small) as every other style. Hover is the Neutral/Hover
    fill with the Neutral label. Disabled and Loading are below. */
 .btn--secondary {
-  background-color: var(--color-bg-alt);
+  background-color: var(--color-bg-tertiary);
   color: var(--color-text-1);
   border-color: transparent;
 }
