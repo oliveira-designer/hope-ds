@@ -5,6 +5,50 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.29.0 · 12 de dezembro de 2026 · Navegação: Menu item com Current, Checked e seta, Sidebar e logo nova (MINOR)
+
+**Versão escolhida: MINOR (2.28.0 para 2.29.0), escolhida pelo Renan no plano de lotes do `hope-gaps.md` ("2.29.0 Navegação").** Regra aplicada: seção 3 do `GOVERNANCE.md`, MINOR cobre componente novo (Sidebar) e propriedades novas (Show arrow, Arrow icon, Checked). Nenhuma classe ou token foi removido ou renomeado. Card, Card interactive, Answer choice e Answer group, antes previstos para a 2.29.0, passam para a 2.30.0 (lote Superfícies).
+
+**Decisões do Renan (12/12/2026)**
+- Não existe um componente Nav item: o Menu item é o item único do dropdown e do Sidebar.
+- `State=Selected` do Menu item vira `State=Current` (a página atual), e o check vira o booleano `Checked`, válido em qualquer estado.
+- Current se diferencia do Hover pelo fundo: Current usa `Background/Brand/Secondary` (Sky) e o Hover continua `Background/Default/Secondary`. Aplicado também no Figma (as duas variantes Current do Menu item).
+- Seta opcional de submenu no Menu item (`Show arrow` e `Arrow icon`), como na sidebar do Cloudflare Zero Trust.
+- Sidebar com títulos de seção e submenus de até três níveis (variante `Submenus=On`).
+- Ícones Phosphor Outline (Regular) no Hope e no Checkbox.
+- Logo nova (versão B, sol sobre o horizonte), já aplicada no Figma.
+
+**Adicionado**
+- Sidebar: `css/components/sidebar.css` e `js/sidebar.js`, página `docs/components/sidebar.html`. Um markup para as duas larguras: a partir de 1024px um card de 256px ao lado do conteúdo; abaixo, a Navbar com hambúrguer e o menu num card suspenso. Classes: `.sidebar-layout`, `.sidebar-layout__main`, `.sidebar-layout--hidden`, `.sidebar-show`, `.sidebar`, `.sidebar__top`, `.sidebar__brand`, `.sidebar__collapse`, `.sidebar__toggle`, `.sidebar__nav`, `.sidebar--open`, `.sidebar__list`, `.sidebar__section-title`, `.sidebar__group` e `.sidebar__footer`. O script abre e fecha submenus (`aria-expanded` e `hidden`, e o grupo com a página atual abre ao carregar), abre e fecha o menu suspenso (Esc devolve o foco ao hambúrguer; clique fora ou num link fecha), oculta e mostra o card a partir de 1024px movendo o foco entre os dois botões, e guarda a escolha em `localStorage` só com `data-sidebar-storage`. Figma: Sidebar `2768:269`, Sidebar section title `2802:134` e Navbar `2769:636`.
+- Menu item: `.menu__arrow` (CaretRight de 16px em `--icon-color-secondary`, gira 90° com `aria-expanded="true"`, Danger e Disabled seguem o tom) e `.menu__item[aria-current="page"]` (Current: `--color-bg-brand-secondary` e SemiBold, sem check, e o mesmo fundo sob o ponteiro; com contorno em `forced-colors`).
+- `sidebar` no `JS_ORDER` de `scripts/build-dist.mjs`, então entra em `dist/hope.js` e em `dist/js/sidebar.js`.
+
+**Alterado**
+- Menu item: `aria-checked="true"` só mostra o check, em qualquer estado; não pinta mais o fundo nem o SemiBold (antes era o Selected). Quem marcava a página atual com `aria-checked` deve usar `aria-current="page"`.
+- Docs do Menu: propriedades Current, Checked, Show arrow e Arrow icon; o ícone do exemplo é o Gear Outline Regular; "navegação de página" sai do "quando não usar" e aponta para o Sidebar.
+- `logos/`: `logo-light-mode.svg`, `logo-dark-mode.svg` (130 por 36) e `logo-icon.svg` (quadrado, 24 por 24) com o símbolo novo em Solar `#F5C842`. O logotipo continua em Neutral/ink (Light) e branco (Dark). Os arquivos chegam também a `dist/logos/` e ao favicon e cabeçalho dos docs.
+- Dados dos docs: `components-map.json` (MenuItem com Current; Sidebar, SidebarSectionTitle e Navbar), `components-code-notes.json`, `figma-components-inventory.json` (Menu item relido e três unidades novas) e `components-content.json`.
+- `scripts/check-docs.mjs`: as seções da página de revisão passam a ser contadas pelo elemento, porque o id de "Sidebar section title" termina em `-title` como os títulos.
+- `docs/docs.css`: a demo do Sidebar ocupa o card e não é cortada; `.sidebar__brand` fica fora do sublinhado dos links dos docs.
+- `GOVERNANCE.md` 1.11.1 (PATCH): a exceção de nomenclatura do Menu item passa a `State=Current`, e a seção 9 registra os três testes do Sidebar. `DESIGN.md`: Menu e Sidebar. `decisoes-hope.md`: D-86.
+
+**Decisões do agente, para o Renan reverter se quiser**
+- A seta é um único CaretRight que gira 90°, em vez de trocar por CaretDown como no Figma: o mesmo resultado aberto, com transição, sem trocar o SVG por script.
+- Os itens do Sidebar não têm navegação por setas (sem `role="menu"`): Tab percorre na ordem de leitura, como no Checkbox hoje.
+- `logo-icon.svg` usa o recorte quadrado do favicon do kit, porque o arquivo antigo era quadrado e serve de favicon dos docs.
+- `GOVERNANCE.md` como PATCH (1.11.1), por só acompanhar um nome que o Figma mudou.
+
+**Diferenças e limites**
+- Os fundos de Current (Sky) e Hover (cinza) são próximos em luminância (1,07:1 no Light e 1,04:1 no Dark): a diferença vem do matiz, do SemiBold e do `aria-current`, não só da cor. Texto sobre o Sky: 16,89 e 14,63 (Default), 5,1 e 5,9 (Danger).
+- No código o Sidebar e a Navbar são o mesmo elemento, que muda em 1024px; no Figma são dois componentes.
+- O Checkbox ainda usa ícones Stroke e a sidebar local; a migração entra quando ele fixar a `v2.29.0`.
+
+**Testes**
+- Chrome (Playwright) a 1280 e 390: submenu abre e fecha com Enter e Espaço; o grupo com a página atual abre ao carregar; Ocultar move o foco para Mostrar e vice-versa; no celular o hambúrguer abre o menu, troca o rótulo, Esc fecha e devolve o foco, e o clique fora fecha. Sem erros de console no Sidebar e no Menu. O item com `aria-checked` ficou sem fundo.
+- `npm run check` completo (resultado na mensagem de entrega).
+
+---
+
 ## v2.28.0 · 10 de dezembro de 2026 · Ferramentas para consumidores, script de release e CI (MINOR)
 
 **Versão escolhida: MINOR (2.27.0 para 2.28.0), aprovada pelo Renan.** Regra aplicada: seção 3 do `GOVERNANCE.md` (v1.11), MINOR cobre adição, e uma regra nova no próprio GOVERNANCE é MINOR pela cláusula da v1.7. Nenhuma classe, token, markup ou valor de componente mudou: o CSS e o JS de `dist/` são idênticos aos da 2.27.0, salvo os comentários de versão (o banner de cada arquivo e o cabeçalho do `hope.css`). Entram ferramentas de distribuição, o script de release, a verificação de release e o CI. Card, Card interactive, Answer choice e Answer group, antes previstos para a 2.28.0, passam para a 2.29.0.

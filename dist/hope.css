@@ -1,15 +1,15 @@
-/*! Hope Design System v2.28.0 (@renanmoura/hope-css) · hope.css */
+/*! Hope Design System v2.29.0 (@renanmoura/hope-css) · hope.css */
 /* ============================================================
    HOPE DESIGN SYSTEM: hope.css
    GENERATED FILE. Do not edit by hand.
-   Built by scripts/build-css.mjs (npm run css:build) from 38 source files:
+   Built by scripts/build-css.mjs (npm run css:build) from 39 source files:
    tokens, reset, components/*. Edit the sources, then rebuild.
    ============================================================ */
 
 /* ===== css/tokens.css ===== */
 /* ============================================================
    HOPE DESIGN SYSTEM — tokens.css
-   v2.28.0 · December 2026
+   v2.29.0 · December 2026
    Source of truth: Figma Foundation for VALUES; DESIGN.md
    for prose and rules (GOVERNANCE.md §7)
    ============================================================ */
@@ -2941,8 +2941,8 @@ p { max-width: 70ch; }
 
 /* ===== css/components/menu.css ===== */
 /* Hope DS: css/components/menu.css
-   Figma: Core, Menu (panel, 2413:381) and Menu item (Tone Default|Danger, State Default|Hover|Focus|Selected|Disabled,
-   set 2413:380). Edit this file, then run: npm run css:build. The behavior (open and close, arrow keys, Escape) is in
+   Figma: Core, Menu (panel, 2413:381) and Menu item (Tone Default|Danger, State Default|Hover|Focus|Current|Disabled,
+   set 2413:380; Icon, Show arrow, Arrow icon and Checked properties). Edit this file, then run: npm run css:build. The behavior (open and close, arrow keys, Escape) is in
    js/menu.js. Typeahead is not coded. Positioning against the trigger is opt-in (see .menu[data-placement] below).
 
    Markup contract (docs/components/menu.html):
@@ -2953,8 +2953,12 @@ p { max-width: 70ch; }
        <div class="menu__divider" role="separator"></div>
        <button type="button" class="menu__item menu__item--danger" role="menuitem" tabindex="-1"><span class="menu__label">Sair</span></button>
      </div>
-   A chosen option (Selected in Figma) uses role="menuitemradio" (or menuitemcheckbox) with aria-checked="true"; the check
-   icon is a child with the class menu__check and shows only when the item is checked. */
+   A chosen option (Checked in Figma, since 2.29.0) uses role="menuitemradio" (or menuitemcheckbox) with aria-checked="true";
+   the check icon is a child with the class menu__check and shows only when the item is checked, in any state.
+   The current page (State=Current in Figma, since 2.29.0) is a link with aria-current="page": fill and SemiBold, no check.
+   It is used when the items are page navigation, as in the Sidebar (css/components/sidebar.css), never inside role="menu".
+   An item that opens a submenu carries the optional arrow (Show arrow in Figma) as a child with the class menu__arrow; it
+   turns down when the item has aria-expanded="true". */
 
 /* ----------------------------------------------------------
    MENU PANEL
@@ -3050,6 +3054,35 @@ p { max-width: 70ch; }
   color: var(--icon-color-default);
 }
 
+/* Trailing arrow (Figma Show arrow and Arrow icon, since 2.29.0): CaretRight 16 by 16 after the label, for an item that opens a
+   submenu. Figma swaps CaretRight for CaretDown when the submenu is open; in code the same icon turns 90 degrees on
+   aria-expanded="true". Icon/Color Secondary, Danger in the Danger tone, Disabled when disabled. Two classes, as .menu__check. */
+.menu__item .menu__arrow {
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-4);
+  color: var(--icon-color-secondary);
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.menu__item[aria-expanded="true"] .menu__arrow {
+  transform: rotate(90deg);
+}
+
+.menu__item--danger .menu__arrow {
+  color: var(--icon-color-danger);
+}
+
+.menu__item[aria-disabled="true"] .menu__arrow {
+  color: var(--icon-color-disabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__item .menu__arrow {
+    transition: none;
+  }
+}
+
 /* Hover (Default and Danger): Background/Default/Secondary. */
 .menu__item:hover:not([aria-disabled="true"]) {
   background-color: var(--color-bg-alt);
@@ -3057,6 +3090,10 @@ p { max-width: 70ch; }
 
 /* A link item (for example the hidden levels of a collapsed Breadcrumb): reset.css colors a:hover with the brand hover color,
    but the item keeps its own text color. Danger and Disabled have their own rules and are left out. */
+a.menu__item {
+  text-decoration: none;
+}
+
 a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   color: var(--color-text-1);
 }
@@ -3069,11 +3106,18 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   outline-offset: var(--focus-ring-gap);
 }
 
-/* Selected (a chosen option): Background/Default/Secondary, SemiBold, check visible. */
-.menu__item[aria-checked="true"] {
+/* Current (the current page, Figma State=Current since 2.29.0): Background/Brand/Secondary (Sky) and SemiBold, no check. It replaces
+   the former Selected state. The fill differs from Hover (Background/Default/Secondary) by hue, and the SemiBold and aria-current carry
+   the meaning, so it is not color alone. The :hover selector keeps the Sky fill under the pointer, since the hover rule above is more
+   specific than the attribute alone. */
+.menu__item[aria-current="page"],
+.menu__item[aria-current="page"]:hover:not([aria-disabled="true"]) {
   font-weight: var(--fw-semibold);
-  background-color: var(--color-bg-alt);
+  background-color: var(--color-bg-brand-secondary);
 }
+
+/* Checked (a chosen option, Figma Checked since 2.29.0): only the check shows; fill and weight follow the state, so a checked
+   item keeps its Hover and Focus. */
 
 .menu__item[aria-checked="true"] .menu__check {
   display: block;
@@ -3082,12 +3126,13 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
 /* Danger (Figma Tone=Danger, set 2413:380, 10 variants):
    Default and Hover: Text/Danger/Default, the Hover fill is the same as Default.
    Focus: the shared ring (Border/Utilities/Focus Ring) and the text stays Text/Danger/Default.
-   Selected: Background/Default/Secondary, SemiBold, text Text/Danger/Default, check in the Danger mode of Icon/Color.
+   Current: Background/Brand/Secondary, SemiBold, text Text/Danger/Default. Checked: the check in the Danger mode of Icon/Color.
    Disabled: identical to Default Disabled (below); the variant exists so a Tone switch never lands on a missing combination.
    Each state has its own selector, so the text color does not depend on source order. */
 .menu__item--danger,
 .menu__item--danger:hover:not([aria-disabled="true"]),
 .menu__item--danger:focus-visible,
+.menu__item--danger[aria-current="page"],
 .menu__item--danger[aria-checked="true"] {
   color: var(--color-text-danger-default);
 }
@@ -3125,6 +3170,11 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   }
   .menu__item[aria-disabled="true"] {
     color: GrayText;
+  }
+  /* The current page keeps a visible mark when the fill is dropped. */
+  .menu__item[aria-current="page"] {
+    outline: var(--border-width-normal) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-normal));
   }
 }
 
@@ -4063,6 +4113,311 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   padding: 0;
   border: 0;
   border-top: var(--border-width-normal) solid var(--color-border);
+}
+
+/* ===== css/components/sidebar.css ===== */
+/* Hope DS: css/components/sidebar.css
+   Figma: Core, page Sidebar (2768:160). Sidebar (set 2768:269: Icons On|Off, State Expanded|Hidden, Submenus Off|On), Sidebar
+   section title (2802:134) and Navbar (set 2769:636: Menu Closed|Open). Edit this file, then run: npm run css:build. The behavior
+   (submenus, the hamburger below 1024px, hiding the sidebar from 1024px) is in js/sidebar.js.
+
+   One markup for both widths. From 1024px the sidebar is a card beside the content; below 1024px the same element is a navbar stuck
+   to the top, and the navigation opens as a dropdown card under it. The items are Menu items (css/components/menu.css) used as page
+   navigation: links with aria-current="page", and buttons with aria-expanded for a submenu. No role="menu" here.
+
+   Markup contract (docs/components/sidebar.html):
+     <div class="sidebar-layout">
+       <button type="button" class="icon-btn icon-btn--secondary sidebar-show" aria-label="Show menu" aria-expanded="true"
+               aria-controls="sidebar-nav" data-sidebar-show>...</button>
+       <aside class="sidebar" data-sidebar>
+         <div class="sidebar__top">
+           <a class="sidebar__brand" href="/">Brand</a>
+           <button type="button" class="icon-btn icon-btn--ghost icon-btn--sm sidebar__collapse" aria-label="Hide menu"
+                   aria-expanded="true" aria-controls="sidebar-nav" data-sidebar-collapse>...</button>
+           <button type="button" class="icon-btn icon-btn--ghost sidebar__toggle" aria-label="Open menu" aria-expanded="false"
+                   aria-controls="sidebar-nav" data-sidebar-toggle>...</button>
+         </div>
+         <nav class="sidebar__nav" id="sidebar-nav" aria-label="Main">
+           <h2 class="sidebar__section-title" id="nav-study">Study</h2>
+           <ul class="sidebar__list" aria-labelledby="nav-study">
+             <li><a class="menu__item" href="/" aria-current="page"><svg class="icon menu__icon">...</svg><span class="menu__label">Dashboard</span></a></li>
+             <li>
+               <button type="button" class="menu__item" aria-expanded="true" aria-controls="nav-tests">
+                 <svg class="icon menu__icon">...</svg><span class="menu__label">Tests</span><svg class="icon menu__arrow">...</svg>
+               </button>
+               <ul class="sidebar__list sidebar__group" id="nav-tests">...</ul>
+             </li>
+           </ul>
+           <div class="sidebar__footer"><ul class="sidebar__list">...</ul></div>
+         </nav>
+       </aside>
+       <main class="sidebar-layout__main">...</main>
+     </div> */
+
+/* ----------------------------------------------------------
+   LAYOUT
+   Sidebar width 256 (Figma), 16px from the browser corners, 24px between the card and the content.
+   ---------------------------------------------------------- */
+.sidebar-layout {
+  --sidebar-width: calc(var(--space-16) * 4);
+  --sidebar-margin: var(--space-4);
+  --sidebar-content-gap: var(--space-6);
+  min-width: 0;
+}
+
+.sidebar-layout__main {
+  min-width: 0;
+}
+
+/* The round button that brings a hidden sidebar back exists only from 1024px. */
+.sidebar-show,
+.sidebar__collapse {
+  display: none;
+}
+
+/* ----------------------------------------------------------
+   NAVBAR (below 1024px, Figma Navbar)
+   64 high, padding 0 8 0 24, Background/Default/Default, 1px Border/Default/Default below, brand and a 44px ghost hamburger.
+   ---------------------------------------------------------- */
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  border-bottom: var(--border-normal);
+}
+
+.sidebar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--header-height);
+  padding-inline: var(--space-6) var(--space-2);
+}
+
+/* Brand: Heading/H2 in Text/Default/Default (Figma "name"). */
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-120);
+  color: var(--color-text-1);
+  text-decoration: none;
+}
+
+.sidebar__brand:hover {
+  color: var(--color-text-1);
+}
+
+/* Dropdown (Figma Navbar Menu=Open): a card 8px from the sides and 4px under the bar, padding 8, gap 4, radius md, 1px border
+   and Shadow/md, like the Menu panel. Closed until js/sidebar.js adds .sidebar--open. */
+.sidebar__nav {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: var(--space-2);
+  left: var(--space-2);
+  z-index: var(--z-popover);
+  box-sizing: border-box;
+  display: none;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-height: calc(100dvh - var(--header-height) - var(--space-4));
+  overflow-y: auto;
+  padding: var(--space-2);
+  background-color: var(--color-bg);
+  border: var(--border-normal);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.sidebar--open .sidebar__nav {
+  display: flex;
+}
+
+/* ----------------------------------------------------------
+   LIST, SECTION TITLE, SUBMENU GROUP
+   ---------------------------------------------------------- */
+.sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-none);
+  padding: var(--space-none);
+  list-style: none;
+}
+
+/* Section title (Figma Sidebar section title): Body/Medium/body-xs, Text/Default/Secondary, padding 16 12 4. Not interactive. */
+.sidebar__section-title {
+  margin: var(--space-none);
+  padding: var(--space-4) var(--space-3) var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-xs);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-160);
+  color: var(--color-text-2);
+}
+
+/* Submenu (Figma Submenus=On): indented 20px (the guide line falls under the center of the level 1 icon), a 1px
+   Border/Default/Default guide line, 4px between the line and the items. A third level repeats the rule inside the second. */
+.sidebar__group {
+  margin-block-start: var(--space-1);
+  margin-inline-start: var(--space-5);
+  padding-inline-start: var(--space-1);
+  border-inline-start: var(--border-normal);
+}
+
+.sidebar__group[hidden] {
+  display: none;
+}
+
+/* Footer item (Configurações in Figma): after a separator, pinned to the bottom of the card from 1024px. */
+.sidebar__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block-start: var(--space-2);
+  border-block-start: var(--border-normal);
+}
+
+/* ----------------------------------------------------------
+   SIDEBAR (from 1024px, Figma Sidebar)
+   ---------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .sidebar-layout {
+    display: grid;
+    grid-template-columns: calc(var(--sidebar-width) + var(--sidebar-margin) + var(--sidebar-content-gap)) minmax(0, 1fr);
+    align-items: start;
+    transition: grid-template-columns var(--duration-slow) var(--ease-in-out);
+  }
+
+  /* A card 16px from the browser corners, as tall as the viewport minus the margins; the navigation scrolls inside it. */
+  .sidebar {
+    top: var(--sidebar-margin);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: var(--sidebar-width);
+    height: calc(100dvh - 2 * var(--sidebar-margin));
+    margin: var(--sidebar-margin);
+    background-color: var(--color-bg);
+    border: 0;
+    border-radius: var(--radius-lg);
+    /* Visibility turns on at once when the card comes back, so the Hide button can take the focus right away. */
+    transition:
+      transform var(--duration-slow) var(--ease-in-out),
+      opacity var(--duration-slow) var(--ease-in-out),
+      visibility 0s;
+  }
+
+  /* Brand row: 64 high, padding 0 12 0 20, the 36px ghost collapse button on the right. */
+  .sidebar__top {
+    flex: none;
+    padding-inline: var(--space-5) var(--space-3);
+  }
+
+  .sidebar__toggle {
+    display: none;
+  }
+
+  .sidebar__collapse {
+    display: inline-flex;
+  }
+
+  /* The navigation is the card body: in flow, padding 8, gap 4, no border or shadow of its own. */
+  .sidebar__nav {
+    position: static;
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* The footer sits at the bottom; its separator runs the full width of the card, past the nav padding. */
+  .sidebar__footer {
+    margin-block-start: auto;
+    margin-inline: calc(-1 * var(--space-2));
+    padding-inline: var(--space-2);
+  }
+
+  /* Hidden (Figma State=Hidden): the card slides out to the left and fades, visibility takes it out of the tab order once the
+     motion ends, and the round 44px secondary Icon button at the top-left brings it back. */
+  .sidebar-layout--hidden {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+
+  .sidebar-layout--hidden .sidebar {
+    transform: translateX(calc(-100% - 2 * var(--sidebar-margin)));
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    /* Visibility turns off only after the slide, so the card stays visible while it moves out. */
+    transition:
+      transform var(--duration-slow) var(--ease-in-out),
+      opacity var(--duration-slow) var(--ease-in-out),
+      visibility 0s linear var(--duration-slow);
+  }
+
+  .sidebar-show {
+    position: fixed;
+    top: var(--sidebar-margin);
+    left: var(--sidebar-margin);
+    z-index: var(--z-sticky);
+    display: inline-flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--duration-slow) var(--ease-in-out),
+      visibility 0s linear var(--duration-slow);
+  }
+
+  /* Visible at once, so it can take the focus when the sidebar hides. */
+  .sidebar-layout--hidden .sidebar-show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity var(--duration-slow) var(--ease-in-out),
+      visibility 0s;
+  }
+
+  /* Space for the show button, so the content never sits under it. */
+  .sidebar-layout--hidden .sidebar-layout__main {
+    padding-inline-start: calc(var(--size-control-md) + var(--sidebar-margin) + var(--sidebar-content-gap));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-layout,
+  .sidebar,
+  .sidebar-show,
+  .sidebar-layout--hidden .sidebar,
+  .sidebar-layout--hidden .sidebar-show {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sidebar {
+    border: var(--border-width-normal) solid CanvasText;
+  }
+  .sidebar__nav {
+    border-color: CanvasText;
+  }
+  .sidebar__group,
+  .sidebar__footer {
+    border-color: CanvasText;
+  }
 }
 
 /* ===== css/components/skeleton.css ===== */

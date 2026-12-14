@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <script>
+    (function () {
+      var KEY = 'hope-docs-theme';
+      var html = document.documentElement;
+      var mq = null;
+      try { mq = window.matchMedia('(prefers-color-scheme: dark)'); } catch (e) {}
+      var current = null; // in-memory choice, used when localStorage is blocked
+      function stored() {
+        if (current) return current;
+        try {
+          var v = localStorage.getItem(KEY);
+          return v === 'dark' || v === 'system' ? v : 'light';
+        } catch (e) { return 'light'; }
+      }
+      function resolve(choice) { return choice === 'system' ? (mq && mq.matches ? 'dark' : 'light') : choice; }
+      function apply(choice) { html.setAttribute('data-theme', resolve(choice)); }
+      window.hopeDocsTheme = {
+        get: stored,
+        set: function (choice) {
+          current = choice;
+          try { localStorage.setItem(KEY, choice); } catch (e) {}
+          apply(choice);
+        },
+        apply: apply,
+        mq: mq
+      };
+      apply(stored());
+    })();
+  </script>
+  <title>Sidebar | Hope DS docs</title>
+  <link rel="icon" type="image/svg+xml" href="../../logos/logo-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/hope.css" />
+  <link rel="stylesheet" href="../docs-header.css" />
+  <link rel="stylesheet" href="../docs.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top" role="banner">
+      <nav class="nav" role="navigation" aria-label="Docs navigation">
+        <a href="../index.html" class="nav__logo" aria-label="Hope DS docs home">
+          <img src="../../logos/logo-light-mode.svg" alt="Renan Moura" class="nav__logo-light" />
+          <img src="../../logos/logo-dark-mode.svg" alt="Renan Moura" class="nav__logo-dark" />
+        </a>
+        <div class="nav__controls">
+          <div class="nav__links">
+            <a href="../index.html" class="nav__link">Overview</a>
+            <a href="../tokens.html" class="nav__link">Tokens</a>
+            <a href="../components/index.html" class="nav__link nav__link--active" aria-current="page">Components</a>
+            <a href="https://www.renanmoura.dev/" class="nav__link">Portfolio site</a>
+          </div>
+          <div class="docs-theme" role="group" aria-label="Theme">
+            <button type="button" class="docs-theme__btn" data-theme-choice="light" aria-pressed="false">Light</button>
+            <button type="button" class="docs-theme__btn" data-theme-choice="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="docs-theme__btn" data-theme-choice="system" aria-pressed="false">System</button>
+          </div>
+          <button class="nav__hamburger" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+            <svg viewBox="0 0 256 256" fill="currentColor" id="iconBurger" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>
+            <svg viewBox="0 0 256 256" fill="currentColor" id="iconClose" aria-hidden="true" focusable="false" style="display:none"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
+          </button>
+        </div>
+      </nav>
+      <div class="nav__mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+        <a href="../index.html" class="nav__mobile-link">Overview</a>
+        <a href="../tokens.html" class="nav__mobile-link">Tokens</a>
+        <a href="../components/index.html" class="nav__mobile-link nav__link--active">Components</a>
+        <a href="https://www.renanmoura.dev/" class="nav__mobile-link">Portfolio site</a>
+      </div>
+    </header>
+
+  <main id="main" class="docs-main">
+    <div class="docs-ds-layout">
+        <aside class="docs-ds-sidebar">
+          <nav aria-label="Docs pages">
+            <div class="docs-ds-nav__group">
+              <p class="docs-ds-nav__label text-label">Pages</p>
+              <a class="docs-ds-nav__link" href="../index.html">Overview</a>
+              <a class="docs-ds-nav__link" href="../tokens.html">Tokens</a>
+              <a class="docs-ds-nav__link" href="../components/index.html">Components</a>
+            </div>
+            <div class="docs-ds-nav__group">
+              <p class="docs-ds-nav__label text-label">Components</p>
+              <a class="docs-ds-nav__link" href="../components/button.html">Button</a>
+              <a class="docs-ds-nav__link" href="../components/badge.html">Badge</a>
+              <a class="docs-ds-nav__link" href="../components/link.html">Link</a>
+              <a class="docs-ds-nav__link" href="../components/separator.html">Separator</a>
+              <a class="docs-ds-nav__link" href="../components/logo.html">Logo</a>
+              <a class="docs-ds-nav__link" href="../components/input.html">Input</a>
+              <a class="docs-ds-nav__link" href="../components/textarea.html">Textarea</a>
+              <a class="docs-ds-nav__link" href="../components/select.html">Select</a>
+              <a class="docs-ds-nav__link" href="../components/multiselect.html">Multiselect</a>
+              <a class="docs-ds-nav__link" href="../components/checkbox.html">Checkbox</a>
+              <a class="docs-ds-nav__link" href="../components/radio.html">Radio</a>
+              <a class="docs-ds-nav__link" href="../components/switch.html">Switch</a>
+              <a class="docs-ds-nav__link" href="../components/alert.html">Alert</a>
+              <a class="docs-ds-nav__link" href="../components/toast.html">Toast</a>
+              <a class="docs-ds-nav__link" href="../components/empty-state.html">Empty state</a>
+              <a class="docs-ds-nav__link" href="../components/tooltip.html">Tooltip</a>
+              <a class="docs-ds-nav__link" href="../components/progress.html">Progress</a>
+              <a class="docs-ds-nav__link" href="../components/spinner.html">Spinner</a>
+              <a class="docs-ds-nav__link" href="../components/skeleton.html">Skeleton</a>
+              <a class="docs-ds-nav__link" href="../components/icon-button.html">Icon Button</a>
+              <a class="docs-ds-nav__link" href="../components/review.html">Review (temporary)</a>
+            </div>
+            <div class="docs-ds-nav__group">
+              <p class="docs-ds-nav__label text-label">Navigation</p>
+              <a class="docs-ds-nav__link" href="../components/tabs.html">Tabs</a>
+              <a class="docs-ds-nav__link" href="../components/breadcrumb.html">Breadcrumb</a>
+              <a class="docs-ds-nav__link" href="../components/pagination.html">Pagination</a>
+              <a class="docs-ds-nav__link" href="../components/menu.html">Menu</a>
+              <a class="docs-ds-nav__link" href="../components/sidebar.html" aria-current="page">Sidebar</a>
+            </div>
+            <div class="docs-ds-nav__group">
+              <p class="docs-ds-nav__label text-label">Overlays and data</p>
+              <a class="docs-ds-nav__link" href="../components/table.html">Table</a>
+              <a class="docs-ds-nav__link" href="../components/modal.html">Modal</a>
+              <a class="docs-ds-nav__link" href="../components/bottom-sheet.html">Bottom Sheet</a>
+              <a class="docs-ds-nav__link" href="../components/popover.html">Popover</a>
+              <a class="docs-ds-nav__link" href="../components/lightbox.html">Lightbox</a>
+              <a class="docs-ds-nav__link" href="../components/avatar.html">Avatar</a>
+              <a class="docs-ds-nav__link" href="../components/tag.html">Tag</a>
+              <a class="docs-ds-nav__link" href="../components/accordion.html">Accordion</a>
+              <a class="docs-ds-nav__link" href="../components/chart.html">Chart</a>
+            </div>
+          </nav>
+        </aside>
+        <div class="docs-ds-content">
+          <header class="docs-ds-head">
+            <h1 class="text-h1">Sidebar</h1>
+            <p class="docs-ds-desc">The main navigation of an app: a 256px card beside the content from 1024px, with section titles, Menu items as links and submenus up to three levels, and a navbar with a dropdown below 1024px. It can be hidden and shown back.</p>
+          </header>
+
+          <section class="docs-ds-section" id="example" aria-labelledby="example-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="example-title">Live example</h2>
+            <div class="docs-ds-card">
+              <div class="docs-ds-preview">
+                <!-- demo:start --><div class="sidebar-layout">
+                    <button type="button" class="icon-btn icon-btn--secondary sidebar-show" aria-label="Mostrar menu" aria-expanded="true" aria-controls="sb-demo-nav" data-sidebar-show><svg aria-hidden="true" class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H80V200H40ZM216,200H96V56H216V200Z"/></svg></button>
+                    <aside class="sidebar" data-sidebar>
+                      <div class="sidebar__top">
+                        <a class="sidebar__brand" href="#sidebar-demo">Checkbox</a>
+                        <button type="button" class="icon-btn icon-btn--ghost icon-btn--sm sidebar__collapse" aria-label="Ocultar menu" aria-expanded="true" aria-controls="sb-demo-nav" data-sidebar-collapse><svg aria-hidden="true" class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H80V200H40ZM216,200H96V56H216V200Z"/></svg></button>
+                        <button type="button" class="icon-btn icon-btn--ghost sidebar__toggle" aria-label="Abrir menu" data-label-close="Fechar menu" aria-expanded="false" aria-controls="sb-demo-nav" data-sidebar-toggle><svg aria-hidden="true" class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></button>
+                      </div>
+                      <nav class="sidebar__nav" id="sb-demo-nav" aria-label="Principal">
+                        <h2 class="sidebar__section-title" id="sb-demo-study">Estudo</h2>
+                        <ul class="sidebar__list" aria-labelledby="sb-demo-study">
+                          <li><a class="menu__item" href="#"><svg aria-hidden="true" class="icon menu__icon" viewBox="0 0 256 256" fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg><span class="menu__label">Início</span></a></li>
+                          <li>
+                            <button type="button" class="menu__item" aria-expanded="true" aria-controls="sb-demo-tests"><svg aria-hidden="true" class="icon menu__icon" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V216a8,8,0,0,0,11.58,7.16L64,208.94l28.42,14.22a8,8,0,0,0,7.16,0L128,208.94l28.42,14.22a8,8,0,0,0,7.16,0L192,208.94l28.42,14.22A8,8,0,0,0,232,216V56A16,16,0,0,0,216,40Zm0,163.06-20.42-10.22a8,8,0,0,0-7.16,0L160,207.06l-28.42-14.22a8,8,0,0,0-7.16,0L96,207.06,67.58,192.84a8,8,0,0,0-7.16,0L40,203.06V56H216ZM60.42,167.16a8,8,0,0,0,10.74-3.58L76.94,152h38.12l5.78,11.58a8,8,0,1,0,14.32-7.16l-32-64a8,8,0,0,0-14.32,0l-32,64A8,8,0,0,0,60.42,167.16ZM96,113.89,107.06,136H84.94ZM136,128a8,8,0,0,1,8-8h16V104a8,8,0,0,1,16,0v16h16a8,8,0,0,1,0,16H176v16a8,8,0,0,1-16,0V136H144A8,8,0,0,1,136,128Z"/></svg><span class="menu__label">Simulados</span><svg aria-hidden="true" class="icon menu__arrow" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>
+                            <ul class="sidebar__list sidebar__group" id="sb-demo-tests">
+                              <li><a class="menu__item" href="#"><span class="menu__label">Todos</span></a></li>
+                              <li>
+                            <button type="button" class="menu__item" aria-expanded="true" aria-controls="sb-demo-filters"><span class="menu__label">Filtros</span><svg aria-hidden="true" class="icon menu__arrow" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>
+                            <ul class="sidebar__list sidebar__group" id="sb-demo-filters">
+                              <li><a class="menu__item" href="#sidebar-demo" aria-current="page"><span class="menu__label">Por assunto</span></a></li>
+                              <li><a class="menu__item" href="#"><span class="menu__label">Por banca</span></a></li>
+                            </ul>
+                          </li>
+                            </ul>
+                          </li>
+                          <li><a class="menu__item" href="#"><svg aria-hidden="true" class="icon menu__icon" viewBox="0 0 256 256" fill="currentColor"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"/></svg><span class="menu__label">Desempenho</span></a></li>
+                        </ul>
+                        <h2 class="sidebar__section-title" id="sb-demo-content-title">Conteúdo</h2>
+                        <ul class="sidebar__list" aria-labelledby="sb-demo-content-title">
+                          <li>
+                            <button type="button" class="menu__item" aria-expanded="false" aria-controls="sb-demo-content"><svg aria-hidden="true" class="icon menu__icon" viewBox="0 0 256 256" fill="currentColor"><path d="M231.65,194.55,198.46,36.75a16,16,0,0,0-19-12.39L132.65,34.42a16.08,16.08,0,0,0-12.3,19l33.19,157.8A16,16,0,0,0,169.16,224a16.25,16.25,0,0,0,3.38-.36l46.81-10.06A16.09,16.09,0,0,0,231.65,194.55ZM136,50.15c0-.06,0-.09,0-.09l46.8-10,3.33,15.87L139.33,66Zm6.62,31.47,46.82-10.05,3.34,15.9L146,97.53Zm6.64,31.57,46.82-10.06,13.3,63.24-46.82,10.06ZM216,197.94l-46.8,10-3.33-15.87L212.67,182,216,197.85C216,197.91,216,197.94,216,197.94ZM104,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V48A16,16,0,0,0,104,32ZM56,48h48V64H56Zm0,32h48v96H56Zm48,128H56V192h48v16Z"/></svg><span class="menu__label">Conteúdo</span><svg aria-hidden="true" class="icon menu__arrow" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>
+                            <ul class="sidebar__list sidebar__group" id="sb-demo-content" hidden>
+                              <li><a class="menu__item" href="#"><span class="menu__label">Matérias</span></a></li>
+                              <li><a class="menu__item" href="#"><span class="menu__label">Assuntos</span></a></li>
+                            </ul>
+                          </li>
+                          <li><a class="menu__item" href="#"><svg aria-hidden="true" class="icon menu__icon" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></svg><span class="menu__label">Revisão</span></a></li>
+                        </ul>
+                        <div class="sidebar__footer">
+                          <ul class="sidebar__list">
+                            <li><a class="menu__item" href="#"><svg aria-hidden="true" class="icon menu__icon" viewBox="0 0 256 256" fill="currentColor"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span class="menu__label">Ajuda</span></a></li>
+                          </ul>
+                        </div>
+                      </nav>
+                    </aside>
+                    <div class="sidebar-layout__main" id="sidebar-demo">
+                      <p>Conteúdo da página.</p>
+                    </div>
+                  </div><!-- demo:end -->
+              </div>
+            </div>
+            <details class="docs-ds-code">
+              <summary>HTML</summary>
+<pre class="docs-ds-code__block">&lt;div class=&quot;sidebar-layout&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--secondary sidebar-show&quot; aria-label=&quot;Mostrar menu&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;sb-demo-nav&quot; data-sidebar-show&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H80V200H40ZM216,200H96V56H216V200Z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;aside class=&quot;sidebar&quot; data-sidebar&gt;
+    &lt;div class=&quot;sidebar__top&quot;&gt;
+      &lt;a class=&quot;sidebar__brand&quot; href=&quot;#sidebar-demo&quot;&gt;Checkbox&lt;/a&gt;
+      &lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--ghost icon-btn--sm sidebar__collapse&quot; aria-label=&quot;Ocultar menu&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;sb-demo-nav&quot; data-sidebar-collapse&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H80V200H40ZM216,200H96V56H216V200Z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--ghost sidebar__toggle&quot; aria-label=&quot;Abrir menu&quot; data-label-close=&quot;Fechar menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;sb-demo-nav&quot; data-sidebar-toggle&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;nav class=&quot;sidebar__nav&quot; id=&quot;sb-demo-nav&quot; aria-label=&quot;Principal&quot;&gt;
+      &lt;h2 class=&quot;sidebar__section-title&quot; id=&quot;sb-demo-study&quot;&gt;Estudo&lt;/h2&gt;
+      &lt;ul class=&quot;sidebar__list&quot; aria-labelledby=&quot;sb-demo-study&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;menu__item&quot; href=&quot;#&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;icon menu__icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__label&quot;&gt;Início&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;
+          &lt;button type=&quot;button&quot; class=&quot;menu__item&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;sb-demo-tests&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;icon menu__icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M216,40H40A16,16,0,0,0,24,56V216a8,8,0,0,0,11.58,7.16L64,208.94l28.42,14.22a8,8,0,0,0,7.16,0L128,208.94l28.42,14.22a8,8,0,0,0,7.16,0L192,208.94l28.42,14.22A8,8,0,0,0,232,216V56A16,16,0,0,0,216,40Zm0,163.06-20.42-10.22a8,8,0,0,0-7.16,0L160,207.06l-28.42-14.22a8,8,0,0,0-7.16,0L96,207.06,67.58,192.84a8,8,0,0,0-7.16,0L40,203.06V56H216ZM60.42,167.16a8,8,0,0,0,10.74-3.58L76.94,152h38.12l5.78,11.58a8,8,0,1,0,14.32-7.16l-32-64a8,8,0,0,0-14.32,0l-32,64A8,8,0,0,0,60.42,167.16ZM96,113.89,107.06,136H84.94ZM136,128a8,8,0,0,1,8-8h16V104a8,8,0,0,1,16,0v16h16a8,8,0,0,1,0,16H176v16a8,8,0,0,1-16,0V136H144A8,8,0,0,1,136,128Z&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__label&quot;&gt;Simulados&lt;/span&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;icon menu__arrow&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+          &lt;ul class=&quot;sidebar__list sidebar__group&quot; id=&quot;sb-demo-tests&quot;&gt;
+            &lt;li&gt;&lt;a class=&quot;menu__item&quot; href=&quot;#&quot;&gt;&lt;span class=&quot;menu__label&quot;&gt;Todos&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;
+          &lt;button type=&quot;button&quot; class=&quot;menu__item&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;sb-demo-filters&quot;&gt;&lt;span class=&quot;menu__label&quot;&gt;Filtros&lt;/span&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;icon menu__arrow&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+          &lt;ul class=&quot;sidebar__list sidebar__group&quot; id=&quot;sb-demo-filters&quot;&gt;
+            &lt;li&gt;&lt;a class=&quot;menu__item&quot; href=&quot;#sidebar-demo&quot; aria-current=&quot;page&quot;&gt;&lt;span class=&quot;menu__label&quot;&gt;Por assunto&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a class=&quot;menu__item&quot; href=&quot;#&quot;&gt;&lt;span class=&quot;menu__label&quot;&gt;Por banca&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;menu__item&quot; href=&quot;#&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;icon menu__icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__label&quot;&gt;Desempenho&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;h2 class=&quot;sidebar__section-title&quot; id=&quot;sb-demo-content-title&quot;&gt;Conteúdo&lt;/h2&gt;
+      &lt;ul class=&quot;sidebar__list&quot; aria-labelledby=&quot;sb-demo-content-title&quot;&gt;
+        &lt;li&gt;
+          &lt;button type=&quot;button&quot; class=&quot;menu__item&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;sb-demo-content&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;icon menu__icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M231.65,194.55,198.46,36.75a16,16,0,0,0-19-12.39L132.65,34.42a16.08,16.08,0,0,0-12.3,19l33.19,157.8A16,16,0,0,0,169.16,224a16.25,16.25,0,0,0,3.38-.36l46.81-10.06A16.09,16.09,0,0,0,231.65,194.55ZM136,50.15c0-.06,0-.09,0-.09l46.8-10,3.33,15.87L139.33,66Zm6.62,31.47,46.82-10.05,3.34,15.9L146,97.53Zm6.64,31.57,46.82-10.06,13.3,63.24-46.82,10.06ZM216,197.94l-46.8,10-3.33-15.87L212.67,182,216,197.85C216,197.91,216,197.94,216,197.94ZM104,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V48A16,16,0,0,0,104,32ZM56,48h48V64H56Zm0,32h48v96H56Zm48,128H56V192h48v16Z&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__label&quot;&gt;Conteúdo&lt;/span&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;icon menu__arrow&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+          &lt;ul class=&quot;sidebar__list sidebar__group&quot; id=&quot;sb-demo-content&quot; hidden&gt;
+            &lt;li&gt;&lt;a class=&quot;menu__item&quot; href=&quot;#&quot;&gt;&lt;span class=&quot;menu__label&quot;&gt;Matérias&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a class=&quot;menu__item&quot; href=&quot;#&quot;&gt;&lt;span class=&quot;menu__label&quot;&gt;Assuntos&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;menu__item&quot; href=&quot;#&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;icon menu__icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__label&quot;&gt;Revisão&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class=&quot;sidebar__footer&quot;&gt;
+        &lt;ul class=&quot;sidebar__list&quot;&gt;
+          &lt;li&gt;&lt;a class=&quot;menu__item&quot; href=&quot;#&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;icon menu__icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__label&quot;&gt;Ajuda&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/aside&gt;
+  &lt;div class=&quot;sidebar-layout__main&quot; id=&quot;sidebar-demo&quot;&gt;
+    &lt;p&gt;Conteúdo da página.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+            </details>
+          </section>
+
+          <section class="docs-ds-section" id="when" aria-labelledby="when-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="when-title">When to use</h2>
+            <ul class="docs-ds-list"><li>The main navigation of an app or tool with more than a handful of pages.</li><li>Pages grouped in sections (a section title per group) or in a hierarchy (a submenu per parent, up to three levels).</li><li>Mark the current page with aria-current=&quot;page&quot;; the groups on its path open on load.</li></ul>
+          </section>
+
+          <section class="docs-ds-section" id="when-not" aria-labelledby="when-not-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="when-not-title">When not to use</h2>
+            <ul class="docs-ds-list"><li>A site with a few top-level pages: use a header with links.</li><li>Switching views inside one page: use Tabs.</li><li>Actions on an object: use a Menu (role=&quot;menu&quot;).</li><li>More than three levels: flatten the tree or move the deep levels into the page.</li></ul>
+          </section>
+
+          <section class="docs-ds-section" id="anatomy" aria-labelledby="anatomy-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="anatomy-title">Anatomy</h2>
+            <ul class="docs-ds-list"><li>Card (aside.sidebar[data-sidebar]): the brand row and the navigation.</li><li>Brand row (.sidebar__top): the brand link, the Hide button (from 1024px) and the hamburger (below 1024px).</li><li>Navigation (nav.sidebar__nav): section titles (h2.sidebar__section-title) each followed by a list (ul.sidebar__list) labelled by it.</li><li>Item: a Menu item (.menu__item). A page is a link; the current page has aria-current=&quot;page&quot;. A parent is a button with the arrow (.menu__arrow), aria-expanded and aria-controls.</li><li>Submenu (ul.sidebar__group): indented, with a guide line on the left. A third level repeats it inside the second.</li><li>Footer (.sidebar__footer): items after a separator, at the bottom of the card.</li><li>Show button (.sidebar-show[data-sidebar-show]): outside the card, visible only while the sidebar is hidden.</li></ul>
+          </section>
+
+          <section class="docs-ds-section" id="keyboard" aria-labelledby="keyboard-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="keyboard-title">Keyboard and ARIA</h2>
+            <div class="data-table" role="region" aria-labelledby="sidebar-keyboard-caption" tabindex="0">
+  <table class="data-table__grid">
+    <caption class="data-table__caption" id="sidebar-keyboard-caption">Sidebar keyboard interaction</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="data-table__head-cell">Key</th>
+        <th scope="col" class="data-table__head-cell">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" class="data-table__row-header">Tab</th>
+        <td class="data-table__cell">Moves through the brand, the Hide button and the items in order. Closed submenus are skipped (hidden).</td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Enter or Space on a parent</th>
+        <td class="data-table__cell">Opens or closes its submenu.</td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Enter on a link</th>
+        <td class="data-table__cell">Follows the link; below 1024px the dropdown closes.</td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Escape</th>
+        <td class="data-table__cell">Below 1024px, closes the dropdown and returns the focus to the hamburger.</td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Enter or Space on Hide or Show</th>
+        <td class="data-table__cell">Hides or shows the sidebar and moves the focus to the other button.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+            <ul class="docs-ds-list"><li>nav with aria-label; each list has aria-labelledby pointing at its section title.</li><li>No role=&quot;menu&quot;: the items are links and disclosure buttons, so the arrow keys are not taken over.</li><li>aria-current=&quot;page&quot; on the current link; aria-expanded and aria-controls on each parent and on the hamburger, Hide and Show buttons.</li><li>The arrow and the icons are aria-hidden; the hamburger label switches between Open and Close (data-label-close).</li></ul>
+          </section>
+
+          <section class="docs-ds-section" id="contract" aria-labelledby="contract-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="contract-title">Markup contract</h2>
+            <ul class="docs-ds-list"><li>One markup for both widths; css/components/sidebar.css switches it at 1024px.</li><li>A parent opens on load when its group holds the aria-current item, so the active path is visible.</li><li>data-sidebar-storage=&quot;key&quot; on the aside keeps Hidden or Expanded in localStorage under that key.</li><li>Without js/sidebar.js the groups stay as the markup sets them and the links still work; the hamburger and Hide do nothing.</li></ul>
+          </section>
+
+          <section class="docs-ds-section" id="variants" aria-labelledby="variants-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="variants-title">Classes and tokens</h2>
+            <div class="data-table" role="region" aria-labelledby="sidebar-variants-caption" tabindex="0">
+  <table class="data-table__grid">
+    <caption class="data-table__caption" id="sidebar-variants-caption">Sidebar classes, what each is for and the tokens its rule uses</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="data-table__head-cell">Class</th>
+        <th scope="col" class="data-table__head-cell">Used for</th>
+        <th scope="col" class="data-table__head-cell">Tokens</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.sidebar-layout</code></th>
+        <td class="data-table__cell">Grid of sidebar and content</td>
+        <td class="data-table__cell"><code>--space-16</code> <code>--space-4</code> <code>--space-6</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.sidebar-layout__main</code></th>
+        <td class="data-table__cell">The page content</td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.sidebar-show</code></th>
+        <td class="data-table__cell">Round button that shows a hidden sidebar</td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.sidebar__collapse</code></th>
+        <td class="data-table__cell">Hide button, from 1024px</td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.sidebar</code></th>
+        <td class="data-table__cell">The card from 1024px, the sticky navbar below it</td>
+        <td class="data-table__cell"><code>--z-sticky</code> <code>--font-body</code> <code>--color-bg</code> <code>--border-normal</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.sidebar__top</code></th>
+        <td class="data-table__cell">Brand row and navbar bar</td>
+        <td class="data-table__cell"><code>--space-2</code> <code>--header-height</code> <code>--space-6</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.sidebar__brand</code></th>
+        <td class="data-table__cell">Brand link, Heading/H2</td>
+        <td class="data-table__cell"><code>--space-2</code> <code>--font-display</code> <code>--fs-h2</code> <code>--fw-bold</code> <code>--lh-120</code> <code>--color-text-1</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.sidebar__nav</code></th>
+        <td class="data-table__cell">The navigation; a dropdown card below 1024px</td>
+        <td class="data-table__cell"><code>--space-1</code> <code>--space-2</code> <code>--z-popover</code> <code>--header-height</code> <code>--space-4</code> <code>--color-bg</code> <code>--border-normal</code> <code>--radius-md</code> <code>--shadow-md</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.sidebar--open</code></th>
+        <td class="data-table__cell">Dropdown open, set by js/sidebar.js</td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.sidebar__list</code></th>
+        <td class="data-table__cell">A list of items</td>
+        <td class="data-table__cell"><code>--space-1</code> <code>--space-none</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.sidebar__section-title</code></th>
+        <td class="data-table__cell">Section title</td>
+        <td class="data-table__cell"><code>--space-none</code> <code>--space-4</code> <code>--space-3</code> <code>--space-1</code> <code>--font-body</code> <code>--fs-body-xs</code> <code>--fw-medium</code> <code>--lh-160</code> <code>--color-text-2</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.sidebar__group</code></th>
+        <td class="data-table__cell">Submenu, indented with a guide line</td>
+        <td class="data-table__cell"><code>--space-1</code> <code>--space-5</code> <code>--border-normal</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.sidebar__footer</code></th>
+        <td class="data-table__cell">Items at the bottom, after a separator</td>
+        <td class="data-table__cell"><code>--space-2</code> <code>--border-normal</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.sidebar__toggle</code></th>
+        <td class="data-table__cell">Hamburger, below 1024px</td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.sidebar-layout--hidden</code></th>
+        <td class="data-table__cell">Hidden state, set by js/sidebar.js</td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+          </section>
+
+          <section class="docs-ds-section" id="figma" aria-labelledby="figma-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="figma-title">Figma</h2>
+            <div class="data-table" role="region" aria-labelledby="sidebar-figma-caption" tabindex="0">
+  <table class="data-table__grid">
+    <caption class="data-table__caption" id="sidebar-figma-caption">Sidebar Figma component sets and their node ids</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="data-table__head-cell">Component set</th>
+        <th scope="col" class="data-table__head-cell">Node id</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" class="data-table__row-header">Page</th>
+        <td class="data-table__cell"><code>2768:160</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Sidebar</th>
+        <td class="data-table__cell"><code>2768:269</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Sidebar section title</th>
+        <td class="data-table__cell"><code>2802:134</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Navbar</th>
+        <td class="data-table__cell"><code>2769:636</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+          </section>
+
+          <section class="docs-ds-section" id="accessibility" aria-labelledby="accessibility-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="accessibility-title">Accessibility</h2>
+            <p class="docs-ds-note">The sidebar is a nav landmark of links and disclosure buttons: Tab moves through it, Enter or Space opens a submenu, Escape closes the dropdown below 1024px. Section titles are h2 headings, so the sections also show in the headings list of a screen reader. The hidden sidebar uses visibility hidden, so it leaves the tab order.</p>
+          </section>
+        </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const iconBurger = document.getElementById('iconBurger');
+      const iconClose = document.getElementById('iconClose');
+
+      const theme = window.hopeDocsTheme;
+      const choices = document.querySelectorAll('[data-theme-choice]');
+      function syncSwitch() {
+        const current = theme ? theme.get() : 'light';
+        choices.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-choice') === current));
+        });
+      }
+      function setMenu(open) {
+        mobileMenu.classList.toggle('is-open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        iconBurger.style.display = open ? 'none' : 'block';
+        iconClose.style.display = open ? 'block' : 'none';
+      }
+
+      choices.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (theme) theme.set(btn.getAttribute('data-theme-choice'));
+          syncSwitch();
+        });
+      });
+      if (theme && theme.mq) {
+        const onChange = function () { if (theme.get() === 'system') theme.apply('system'); };
+        try { theme.mq.addEventListener('change', onChange); } catch (e) { try { theme.mq.addListener(onChange); } catch (e2) {} }
+      }
+      syncSwitch();
+
+      menuToggle.addEventListener('click', function () {
+        setMenu(!mobileMenu.classList.contains('is-open'));
+      });
+      mobileMenu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenu(false); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+          setMenu(false);
+          menuToggle.focus();
+        }
+      });
+    })();
+  </script>
+  <script src="../../js/sidebar.js"></script>
+</body>
+</html>

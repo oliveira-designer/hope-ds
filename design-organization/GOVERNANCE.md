@@ -1,6 +1,8 @@
 # GOVERNANCE.md
 # Hope Design System — Regras de Evolução
-# Versão 1.11 · dezembro de 2026
+# Versão 1.11.1 · dezembro de 2026
+
+**Changelog v1.11.1 (PATCH, 12/12/2026)**: a exceção de nomenclatura do Menu item acompanha o Figma da 2.29.0. `State=Selected` virou `State=Current` (a página atual, como na Pagination) e a marca de opção escolhida saiu do State para o booleano `Checked`, que já segue a regra de seleção como eixo próprio. Nenhuma regra nova; a seção 9 ganha o registro dos três testes do Sidebar.
 
 **Changelog v1.11 (MINOR, 10/12/2026)**: a subseção 11.1 ganha o fluxo de publicação com o script `npm run release` e a verificação `npm run release:check`, e passa a registrar o que o CI confere. A regra de que uma tag publicada nunca é movida ganha o motivo concreto (a `v2.27.1` foi criada sobre arquivos que ainda diziam 2.27.0). Regra nova no GOVERNANCE, por isso MINOR, pela cláusula da v1.7. Aprovada pelo Renan.
 
@@ -424,6 +426,8 @@ Vale o preço? Aplique os três testes. Se passou, vale.
 
 **Multiselect (v2.26.0, D-85).** Teste 1: o Select cobre a escolha de um valor, mas não a de vários; estender o `.select` com uma variante mudaria o elemento (um `<select>` nativo não tem painel de caixas), a anatomia e o comportamento, então o Select não cobre 80% do uso. Teste 2: a diferença não é só visual (painel com ações, linhas com Checkbox, resumo, evento, teclado). Teste 3: reuso real, em qualquer filtro com várias opções; o primeiro consumidor será o filtro do app Checkbox, e o Figma Core já tem o componente (`2738:195` e o painel `2738:176`). Passou nos três. Reuso na construção: a caixa do gatilho é a regra compartilhada do `field.css` (estendida, não copiada), o rótulo, o texto de ajuda e o ícone são `.field__*`, as linhas são `.checkbox`, as ações são `.link`, o painel usa os tokens do Menu e do Popover e o comportamento de abrir, fechar e posicionar é o `popover.js` com o `position.js`.
 
+**Sidebar (v2.29.0, D-86).** Teste 1: o Menu cobre ações num painel, mas não a navegação principal de um app: o painel com `role="menu"` toma as setas e fecha ao escolher, e a navegação precisa de links, página atual, seções e submenus abertos lado a lado com o conteúdo. Teste 2: a diferença não é só visual (landmark `nav`, layout em grade a partir de 1024px, navbar com menu suspenso abaixo disso, ocultar e mostrar, submenus com `aria-expanded`). Teste 3: reuso real, o app Checkbox já monta essa navegação localmente (gaps 2 e 37 do `hope-gaps.md`), e o Figma Core já tem o componente (`2768:269`, `2802:134` e `2769:636`). Passou nos três. Reuso na construção: os itens são o próprio Menu item (`.menu__item`, com a seta e o Current novos), sem um Nav item à parte; os botões são Icon Button; o card do menu suspenso usa os tokens do painel do Menu.
+
 ---
 
 ## 10. Princípios de governança em uma frase
@@ -506,7 +510,7 @@ Renomear uma propriedade é mudança que quebra quem usa as instâncias. Fazer e
 - **`State`** descreve só interação e validação: Default, Hover, Focus, Error, Disabled. Ordem fixa dos valores: Default, Hover, Focus, Error (quando existir), Disabled.
 - O estado de foco se chama **`Focus`** (nunca `Active`).
 - **Seleção é um eixo próprio, não um valor de State.** Booleano quando é liga/desliga (`Selected` em Tabs, `Open` em Accordion); eixo nomeado quando tem mais de dois valores (`Checked` com Unchecked, Checked e Indeterminate).
-- Exceções registradas, por terem comportamento próprio e não só aparência: Pagination usa `State=Current` e Menu item usa `State=Selected`. Se um deles precisar de hover e foco quando selecionado, migrar para eixo próprio.
+- Exceções registradas, por terem comportamento próprio e não só aparência: Pagination e Menu item usam `State=Current` (a página atual). Se um deles precisar de hover e foco quando atual, migrar para eixo próprio. No Menu item, a opção escolhida é o booleano `Checked` (desde a 2.29.0, antes `State=Selected`), válido em qualquer estado.
 - Eixo com um único valor não é eixo. O Banner, que tinha só `Type=Notice` (renomeado de `Warning` em novembro de 2026 para não ser confundido com status), foi removido em dezembro de 2026. Manter um eixo apenas enquanto houver chance de um segundo valor; se não houver, remover.
 
 ### 12.3 Nada cru dentro de componente

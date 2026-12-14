@@ -263,7 +263,8 @@ for (const file of pages) {
         const r = (text.match(new RegExp(`data-unit-row="${u.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`, 'g')) || []).length;
         if (r !== 1) errors.push(`docs/components/review.html: unit "${u.name}" has ${r} rows in the Still to create table, expected 1`);
       }
-      const unitSections = (text.match(/id="unit-[a-z0-9-]+"/g) || []).filter((x) => !x.endsWith('-title"')).length;
+      // Count the section elements, not the ids: a unit named "... title" (Sidebar section title) has an id ending in -title too.
+      const unitSections = (text.match(/class="docs-section docs-unit" id="unit-[a-z0-9-]+"/g) || []).length;
       if (unitSections !== units.length) errors.push(`docs/components/review.html: ${unitSections} unit sections for ${units.length} inventory units`);
       const rows = (text.match(/data-unit-row="/g) || []).length;
       if (rows !== units.length) errors.push(`docs/components/review.html: ${rows} table rows for ${units.length} inventory units`);

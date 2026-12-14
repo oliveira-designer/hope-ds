@@ -1,6 +1,6 @@
 /* Hope DS: css/components/menu.css
-   Figma: Core, Menu (panel, 2413:381) and Menu item (Tone Default|Danger, State Default|Hover|Focus|Selected|Disabled,
-   set 2413:380). Edit this file, then run: npm run css:build. The behavior (open and close, arrow keys, Escape) is in
+   Figma: Core, Menu (panel, 2413:381) and Menu item (Tone Default|Danger, State Default|Hover|Focus|Current|Disabled,
+   set 2413:380; Icon, Show arrow, Arrow icon and Checked properties). Edit this file, then run: npm run css:build. The behavior (open and close, arrow keys, Escape) is in
    js/menu.js. Typeahead is not coded. Positioning against the trigger is opt-in (see .menu[data-placement] below).
 
    Markup contract (docs/components/menu.html):
@@ -11,8 +11,12 @@
        <div class="menu__divider" role="separator"></div>
        <button type="button" class="menu__item menu__item--danger" role="menuitem" tabindex="-1"><span class="menu__label">Sair</span></button>
      </div>
-   A chosen option (Selected in Figma) uses role="menuitemradio" (or menuitemcheckbox) with aria-checked="true"; the check
-   icon is a child with the class menu__check and shows only when the item is checked. */
+   A chosen option (Checked in Figma, since 2.29.0) uses role="menuitemradio" (or menuitemcheckbox) with aria-checked="true";
+   the check icon is a child with the class menu__check and shows only when the item is checked, in any state.
+   The current page (State=Current in Figma, since 2.29.0) is a link with aria-current="page": fill and SemiBold, no check.
+   It is used when the items are page navigation, as in the Sidebar (css/components/sidebar.css), never inside role="menu".
+   An item that opens a submenu carries the optional arrow (Show arrow in Figma) as a child with the class menu__arrow; it
+   turns down when the item has aria-expanded="true". */
 
 /* ----------------------------------------------------------
    MENU PANEL
@@ -108,6 +112,35 @@
   color: var(--icon-color-default);
 }
 
+/* Trailing arrow (Figma Show arrow and Arrow icon, since 2.29.0): CaretRight 16 by 16 after the label, for an item that opens a
+   submenu. Figma swaps CaretRight for CaretDown when the submenu is open; in code the same icon turns 90 degrees on
+   aria-expanded="true". Icon/Color Secondary, Danger in the Danger tone, Disabled when disabled. Two classes, as .menu__check. */
+.menu__item .menu__arrow {
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-4);
+  color: var(--icon-color-secondary);
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.menu__item[aria-expanded="true"] .menu__arrow {
+  transform: rotate(90deg);
+}
+
+.menu__item--danger .menu__arrow {
+  color: var(--icon-color-danger);
+}
+
+.menu__item[aria-disabled="true"] .menu__arrow {
+  color: var(--icon-color-disabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__item .menu__arrow {
+    transition: none;
+  }
+}
+
 /* Hover (Default and Danger): Background/Default/Secondary. */
 .menu__item:hover:not([aria-disabled="true"]) {
   background-color: var(--color-bg-alt);
@@ -115,6 +148,10 @@
 
 /* A link item (for example the hidden levels of a collapsed Breadcrumb): reset.css colors a:hover with the brand hover color,
    but the item keeps its own text color. Danger and Disabled have their own rules and are left out. */
+a.menu__item {
+  text-decoration: none;
+}
+
 a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   color: var(--color-text-1);
 }
@@ -127,11 +164,18 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   outline-offset: var(--focus-ring-gap);
 }
 
-/* Selected (a chosen option): Background/Default/Secondary, SemiBold, check visible. */
-.menu__item[aria-checked="true"] {
+/* Current (the current page, Figma State=Current since 2.29.0): Background/Brand/Secondary (Sky) and SemiBold, no check. It replaces
+   the former Selected state. The fill differs from Hover (Background/Default/Secondary) by hue, and the SemiBold and aria-current carry
+   the meaning, so it is not color alone. The :hover selector keeps the Sky fill under the pointer, since the hover rule above is more
+   specific than the attribute alone. */
+.menu__item[aria-current="page"],
+.menu__item[aria-current="page"]:hover:not([aria-disabled="true"]) {
   font-weight: var(--fw-semibold);
-  background-color: var(--color-bg-alt);
+  background-color: var(--color-bg-brand-secondary);
 }
+
+/* Checked (a chosen option, Figma Checked since 2.29.0): only the check shows; fill and weight follow the state, so a checked
+   item keeps its Hover and Focus. */
 
 .menu__item[aria-checked="true"] .menu__check {
   display: block;
@@ -140,12 +184,13 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
 /* Danger (Figma Tone=Danger, set 2413:380, 10 variants):
    Default and Hover: Text/Danger/Default, the Hover fill is the same as Default.
    Focus: the shared ring (Border/Utilities/Focus Ring) and the text stays Text/Danger/Default.
-   Selected: Background/Default/Secondary, SemiBold, text Text/Danger/Default, check in the Danger mode of Icon/Color.
+   Current: Background/Brand/Secondary, SemiBold, text Text/Danger/Default. Checked: the check in the Danger mode of Icon/Color.
    Disabled: identical to Default Disabled (below); the variant exists so a Tone switch never lands on a missing combination.
    Each state has its own selector, so the text color does not depend on source order. */
 .menu__item--danger,
 .menu__item--danger:hover:not([aria-disabled="true"]),
 .menu__item--danger:focus-visible,
+.menu__item--danger[aria-current="page"],
 .menu__item--danger[aria-checked="true"] {
   color: var(--color-text-danger-default);
 }
@@ -183,5 +228,10 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   }
   .menu__item[aria-disabled="true"] {
     color: GrayText;
+  }
+  /* The current page keeps a visible mark when the fill is dropped. */
+  .menu__item[aria-current="page"] {
+    outline: var(--border-width-normal) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-normal));
   }
 }

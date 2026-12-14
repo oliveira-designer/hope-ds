@@ -2430,7 +2430,9 @@
       "stateMechanisms": {
         "hover": "pseudo-class :hover",
         "focus": "pseudo-class :focus-visible, outline 2px with 2px offset",
-        "disabled": "aria-disabled=\"true\""
+        "disabled": "aria-disabled=\"true\"",
+        "current": "aria-current=\"page\" (page navigation, Sidebar)",
+        "checked": "aria-checked=\"true\" shows .menu__check in any state"
       },
       "variants": [
         {
@@ -2456,10 +2458,10 @@
         },
         {
           "tone": "Default",
-          "state": "Selected",
+          "state": "Current",
           "selector": ".menu__item",
-          "rule": ".menu__item[aria-checked=\"true\"]",
-          "mechanism": "aria-checked=\"true\""
+          "rule": ".menu__item[aria-current=\"page\"]",
+          "mechanism": "aria-current=\"page\": Sky fill (--color-bg-brand-secondary) and SemiBold, no check"
         },
         {
           "tone": "Default",
@@ -2491,10 +2493,10 @@
         },
         {
           "tone": "Danger",
-          "state": "Selected",
+          "state": "Current",
           "selector": ".menu__item.menu__item--danger",
-          "rule": ".menu__item--danger[aria-checked=\"true\"]",
-          "mechanism": "aria-checked=\"true\", text Danger, check in --icon-color-danger"
+          "rule": ".menu__item--danger[aria-current=\"page\"]",
+          "mechanism": "aria-current=\"page\", text Danger, fill and SemiBold"
         },
         {
           "tone": "Danger",
@@ -2523,6 +2525,95 @@
         }
       ],
       "renderOnPage": "menu"
+    },
+    "Sidebar": {
+      "figmaVariants": 4,
+      "implemented": 4,
+      "base": ".sidebar",
+      "stateMechanisms": {
+        "hover": "on the Menu items",
+        "focus": "on the Menu items and buttons",
+        "disabled": "not applicable"
+      },
+      "variants": [
+        {
+          "icons": "On",
+          "state": "Expanded",
+          "submenus": "Off",
+          "selector": ".sidebar",
+          "rule": ".sidebar",
+          "mechanism": "aside.sidebar with Menu item links; a card from 1024px"
+        },
+        {
+          "icons": "Off",
+          "state": "Expanded",
+          "submenus": "Off",
+          "selector": ".sidebar",
+          "rule": ".sidebar__list",
+          "mechanism": "the same markup without the .menu__icon svgs"
+        },
+        {
+          "icons": "On",
+          "state": "Hidden",
+          "submenus": "Off",
+          "selector": ".sidebar-layout.sidebar-layout--hidden",
+          "rule": ".sidebar-layout--hidden .sidebar",
+          "mechanism": "js/sidebar.js adds the modifier; the .sidebar-show button stays"
+        },
+        {
+          "icons": "On",
+          "state": "Expanded",
+          "submenus": "On",
+          "selector": ".sidebar__group",
+          "rule": ".sidebar__group",
+          "mechanism": "section titles and button.menu__item with aria-expanded and aria-controls opening a .sidebar__group"
+        }
+      ],
+      "renderOnPage": "sidebar",
+      "note": "The layout and the hidden state depend on the viewport and on js/sidebar.js, so the review page does not render it."
+    },
+    "SidebarSectionTitle": {
+      "figmaVariants": 1,
+      "implemented": 1,
+      "base": ".sidebar__section-title",
+      "stateMechanisms": {
+        "hover": "not applicable",
+        "focus": "not applicable",
+        "disabled": "not applicable"
+      },
+      "variants": [
+        {
+          "selector": ".sidebar__section-title",
+          "rule": ".sidebar__section-title",
+          "mechanism": "h2 that labels the list after it"
+        }
+      ],
+      "renderOnPage": "sidebar"
+    },
+    "Navbar": {
+      "figmaVariants": 2,
+      "implemented": 2,
+      "base": ".sidebar__top",
+      "stateMechanisms": {
+        "hover": "on the hamburger (Icon Button Ghost)",
+        "focus": "on the hamburger",
+        "disabled": "not applicable"
+      },
+      "variants": [
+        {
+          "menu": "Closed",
+          "selector": ".sidebar",
+          "rule": ".sidebar__top",
+          "mechanism": "below 1024px the sidebar is a sticky bar"
+        },
+        {
+          "menu": "Open",
+          "selector": ".sidebar.sidebar--open",
+          "rule": ".sidebar--open .sidebar__nav",
+          "mechanism": "js/sidebar.js adds .sidebar--open; the navigation shows as a dropdown card"
+        }
+      ],
+      "renderOnPage": "sidebar"
     },
     "Modal": {
       "figmaVariants": 1,

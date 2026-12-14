@@ -42,7 +42,7 @@
   color: var(--color-text-2);
 }
 
-.docs-ds-content a:where(:not(.link, .btn, .alert__action, .toast__action, .breadcrumb__link, .pagination__item, .menu__item)) { /* components in the live demos keep their own colour */
+.docs-ds-content a:where(:not(.link, .btn, .alert__action, .toast__action, .breadcrumb__link, .pagination__item, .menu__item, .sidebar__brand)) { /* components in the live demos keep their own colour */
   color: var(--color-text-brand-default);
   text-decoration: underline;
 }
@@ -457,6 +457,20 @@
 .docs-ds-preview:has(.multiselect) {
   align-items: flex-start;
   row-gap: var(--space-6);
+}
+
+/* Sidebar demo: the layout fills the card, and below 1024px the navigation hangs below the bar as a dropdown, so the card must not
+   clip it. From 1024px the sidebar card is as tall as the viewport, as in an app. */
+.docs-ds-card:has(.sidebar-layout) {
+  overflow: visible;
+}
+
+.docs-ds-preview:has(.sidebar-layout) {
+  align-items: flex-start;
+}
+
+.docs-ds-preview > .sidebar-layout {
+  flex: 1 1 100%;
 }
 
 /* Positioned demos (Menu with data-placement, Tooltip with data-anchor): the panels are placed by js/position.js, so the card must not

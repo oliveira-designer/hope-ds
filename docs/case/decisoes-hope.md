@@ -919,6 +919,13 @@ Versão 0.57 · 2026-12-03 · Rascunho vivo, uso interno (Renan e agentes)
 - **Código sem Figma:** hover da linha em `--color-bg-alt`, para desenhar no Figma. Lacunas e diferenças no CHANGELOG da 2.26.0 e no `knownGaps` da página.
 - **Testes:** ver o CHANGELOG da 2.26.0. [Registrado]
 
+### D-86 Navegação no Hope: Menu item com Current, Checked e seta, e o Sidebar (2.29.0)
+- **Contexto:** Renan quis submenus como na sidebar do Cloudflare Zero Trust (seções, seta, até três níveis, linha guia, item atual destacado). O app Checkbox já montava a sidebar localmente (gaps 2, 37 e 43 do `hope-gaps.md`).
+- **Decisão (12/12/2026):** não existe um Nav item; o Menu item é o item único do dropdown e do Sidebar. `State=Selected` virou `State=Current` (página atual) e o check virou o booleano `Checked`. Seta opcional com `Show arrow` e `Arrow icon`. Sidebar novo com título de seção e submenus. Ícones em Phosphor Outline Regular. Versão MINOR 2.29.0; a logo nova (versão B, sol sobre o horizonte) entra em `logos/` na mesma versão.
+- **Código:** a página atual é `aria-current="page"` e a opção escolhida segue em `aria-checked`, então nenhum consumidor perde marcação; o que muda é que `aria-checked` não pinta mais o fundo nem o SemiBold. A seta é um único CaretRight que gira 90° em vez de trocar o ícone.
+- **Current e Hover (12/12/2026):** Renan pediu diferença pelo fundo. Current passa a `Background/Brand/Secondary` (Sky), Hover fica em `Background/Default/Secondary`; aplicado no Figma e no código.
+- **Testes:** ver o CHANGELOG da 2.29.0. [Registrado]
+
 ## Pendências para o case
 
 - Confirmar com Renan o motivo das decisões marcadas como Inferência.

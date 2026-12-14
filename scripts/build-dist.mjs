@@ -33,7 +33,7 @@ const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
 // Lightbox is not in the bundle: it builds and appends its own dialog to <body> as soon as it loads, on every page, and it targets
 // every <img> inside .case-section (a portfolio hook). A page that wants it loads dist/js/lightbox.min.js after hope.min.js.
 const BUNDLE_SKIP = ['lightbox'];
-const JS_ORDER = ['position', 'overlay', 'accordion', 'bottom-sheet', 'lightbox', 'menu', 'modal', 'popover', 'multiselect', 'tabs', 'tag', 'tooltip'];
+const JS_ORDER = ['position', 'overlay', 'accordion', 'bottom-sheet', 'lightbox', 'menu', 'modal', 'popover', 'multiselect', 'sidebar', 'tabs', 'tag', 'tooltip'];
 
 const lf = (text) => text.replace(/\r\n/g, '\n');
 const banner = (name) => `/*! Hope Design System v${PKG.version} (${PKG.name}) · ${name} */\n`;

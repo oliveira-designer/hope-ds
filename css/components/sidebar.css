@@ -1,0 +1,303 @@
+/* Hope DS: css/components/sidebar.css
+   Figma: Core, page Sidebar (2768:160). Sidebar (set 2768:269: Icons On|Off, State Expanded|Hidden, Submenus Off|On), Sidebar
+   section title (2802:134) and Navbar (set 2769:636: Menu Closed|Open). Edit this file, then run: npm run css:build. The behavior
+   (submenus, the hamburger below 1024px, hiding the sidebar from 1024px) is in js/sidebar.js.
+
+   One markup for both widths. From 1024px the sidebar is a card beside the content; below 1024px the same element is a navbar stuck
+   to the top, and the navigation opens as a dropdown card under it. The items are Menu items (css/components/menu.css) used as page
+   navigation: links with aria-current="page", and buttons with aria-expanded for a submenu. No role="menu" here.
+
+   Markup contract (docs/components/sidebar.html):
+     <div class="sidebar-layout">
+       <button type="button" class="icon-btn icon-btn--secondary sidebar-show" aria-label="Show menu" aria-expanded="true"
+               aria-controls="sidebar-nav" data-sidebar-show>...</button>
+       <aside class="sidebar" data-sidebar>
+         <div class="sidebar__top">
+           <a class="sidebar__brand" href="/">Brand</a>
+           <button type="button" class="icon-btn icon-btn--ghost icon-btn--sm sidebar__collapse" aria-label="Hide menu"
+                   aria-expanded="true" aria-controls="sidebar-nav" data-sidebar-collapse>...</button>
+           <button type="button" class="icon-btn icon-btn--ghost sidebar__toggle" aria-label="Open menu" aria-expanded="false"
+                   aria-controls="sidebar-nav" data-sidebar-toggle>...</button>
+         </div>
+         <nav class="sidebar__nav" id="sidebar-nav" aria-label="Main">
+           <h2 class="sidebar__section-title" id="nav-study">Study</h2>
+           <ul class="sidebar__list" aria-labelledby="nav-study">
+             <li><a class="menu__item" href="/" aria-current="page"><svg class="icon menu__icon">...</svg><span class="menu__label">Dashboard</span></a></li>
+             <li>
+               <button type="button" class="menu__item" aria-expanded="true" aria-controls="nav-tests">
+                 <svg class="icon menu__icon">...</svg><span class="menu__label">Tests</span><svg class="icon menu__arrow">...</svg>
+               </button>
+               <ul class="sidebar__list sidebar__group" id="nav-tests">...</ul>
+             </li>
+           </ul>
+           <div class="sidebar__footer"><ul class="sidebar__list">...</ul></div>
+         </nav>
+       </aside>
+       <main class="sidebar-layout__main">...</main>
+     </div> */
+
+/* ----------------------------------------------------------
+   LAYOUT
+   Sidebar width 256 (Figma), 16px from the browser corners, 24px between the card and the content.
+   ---------------------------------------------------------- */
+.sidebar-layout {
+  --sidebar-width: calc(var(--space-16) * 4);
+  --sidebar-margin: var(--space-4);
+  --sidebar-content-gap: var(--space-6);
+  min-width: 0;
+}
+
+.sidebar-layout__main {
+  min-width: 0;
+}
+
+/* The round button that brings a hidden sidebar back exists only from 1024px. */
+.sidebar-show,
+.sidebar__collapse {
+  display: none;
+}
+
+/* ----------------------------------------------------------
+   NAVBAR (below 1024px, Figma Navbar)
+   64 high, padding 0 8 0 24, Background/Default/Default, 1px Border/Default/Default below, brand and a 44px ghost hamburger.
+   ---------------------------------------------------------- */
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  border-bottom: var(--border-normal);
+}
+
+.sidebar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--header-height);
+  padding-inline: var(--space-6) var(--space-2);
+}
+
+/* Brand: Heading/H2 in Text/Default/Default (Figma "name"). */
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-120);
+  color: var(--color-text-1);
+  text-decoration: none;
+}
+
+.sidebar__brand:hover {
+  color: var(--color-text-1);
+}
+
+/* Dropdown (Figma Navbar Menu=Open): a card 8px from the sides and 4px under the bar, padding 8, gap 4, radius md, 1px border
+   and Shadow/md, like the Menu panel. Closed until js/sidebar.js adds .sidebar--open. */
+.sidebar__nav {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: var(--space-2);
+  left: var(--space-2);
+  z-index: var(--z-popover);
+  box-sizing: border-box;
+  display: none;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-height: calc(100dvh - var(--header-height) - var(--space-4));
+  overflow-y: auto;
+  padding: var(--space-2);
+  background-color: var(--color-bg);
+  border: var(--border-normal);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.sidebar--open .sidebar__nav {
+  display: flex;
+}
+
+/* ----------------------------------------------------------
+   LIST, SECTION TITLE, SUBMENU GROUP
+   ---------------------------------------------------------- */
+.sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-none);
+  padding: var(--space-none);
+  list-style: none;
+}
+
+/* Section title (Figma Sidebar section title): Body/Medium/body-xs, Text/Default/Secondary, padding 16 12 4. Not interactive. */
+.sidebar__section-title {
+  margin: var(--space-none);
+  padding: var(--space-4) var(--space-3) var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-xs);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-160);
+  color: var(--color-text-2);
+}
+
+/* Submenu (Figma Submenus=On): indented 20px (the guide line falls under the center of the level 1 icon), a 1px
+   Border/Default/Default guide line, 4px between the line and the items. A third level repeats the rule inside the second. */
+.sidebar__group {
+  margin-block-start: var(--space-1);
+  margin-inline-start: var(--space-5);
+  padding-inline-start: var(--space-1);
+  border-inline-start: var(--border-normal);
+}
+
+.sidebar__group[hidden] {
+  display: none;
+}
+
+/* Footer item (Configurações in Figma): after a separator, pinned to the bottom of the card from 1024px. */
+.sidebar__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block-start: var(--space-2);
+  border-block-start: var(--border-normal);
+}
+
+/* ----------------------------------------------------------
+   SIDEBAR (from 1024px, Figma Sidebar)
+   ---------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .sidebar-layout {
+    display: grid;
+    grid-template-columns: calc(var(--sidebar-width) + var(--sidebar-margin) + var(--sidebar-content-gap)) minmax(0, 1fr);
+    align-items: start;
+    transition: grid-template-columns var(--duration-slow) var(--ease-in-out);
+  }
+
+  /* A card 16px from the browser corners, as tall as the viewport minus the margins; the navigation scrolls inside it. */
+  .sidebar {
+    top: var(--sidebar-margin);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: var(--sidebar-width);
+    height: calc(100dvh - 2 * var(--sidebar-margin));
+    margin: var(--sidebar-margin);
+    background-color: var(--color-bg);
+    border: 0;
+    border-radius: var(--radius-lg);
+    /* Visibility turns on at once when the card comes back, so the Hide button can take the focus right away. */
+    transition:
+      transform var(--duration-slow) var(--ease-in-out),
+      opacity var(--duration-slow) var(--ease-in-out),
+      visibility 0s;
+  }
+
+  /* Brand row: 64 high, padding 0 12 0 20, the 36px ghost collapse button on the right. */
+  .sidebar__top {
+    flex: none;
+    padding-inline: var(--space-5) var(--space-3);
+  }
+
+  .sidebar__toggle {
+    display: none;
+  }
+
+  .sidebar__collapse {
+    display: inline-flex;
+  }
+
+  /* The navigation is the card body: in flow, padding 8, gap 4, no border or shadow of its own. */
+  .sidebar__nav {
+    position: static;
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* The footer sits at the bottom; its separator runs the full width of the card, past the nav padding. */
+  .sidebar__footer {
+    margin-block-start: auto;
+    margin-inline: calc(-1 * var(--space-2));
+    padding-inline: var(--space-2);
+  }
+
+  /* Hidden (Figma State=Hidden): the card slides out to the left and fades, visibility takes it out of the tab order once the
+     motion ends, and the round 44px secondary Icon button at the top-left brings it back. */
+  .sidebar-layout--hidden {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+
+  .sidebar-layout--hidden .sidebar {
+    transform: translateX(calc(-100% - 2 * var(--sidebar-margin)));
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    /* Visibility turns off only after the slide, so the card stays visible while it moves out. */
+    transition:
+      transform var(--duration-slow) var(--ease-in-out),
+      opacity var(--duration-slow) var(--ease-in-out),
+      visibility 0s linear var(--duration-slow);
+  }
+
+  .sidebar-show {
+    position: fixed;
+    top: var(--sidebar-margin);
+    left: var(--sidebar-margin);
+    z-index: var(--z-sticky);
+    display: inline-flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--duration-slow) var(--ease-in-out),
+      visibility 0s linear var(--duration-slow);
+  }
+
+  /* Visible at once, so it can take the focus when the sidebar hides. */
+  .sidebar-layout--hidden .sidebar-show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity var(--duration-slow) var(--ease-in-out),
+      visibility 0s;
+  }
+
+  /* Space for the show button, so the content never sits under it. */
+  .sidebar-layout--hidden .sidebar-layout__main {
+    padding-inline-start: calc(var(--size-control-md) + var(--sidebar-margin) + var(--sidebar-content-gap));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-layout,
+  .sidebar,
+  .sidebar-show,
+  .sidebar-layout--hidden .sidebar,
+  .sidebar-layout--hidden .sidebar-show {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sidebar {
+    border: var(--border-width-normal) solid CanvasText;
+  }
+  .sidebar__nav {
+    border-color: CanvasText;
+  }
+  .sidebar__group,
+  .sidebar__footer {
+    border-color: CanvasText;
+  }
+}

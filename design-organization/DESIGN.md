@@ -1,5 +1,5 @@
 ---
-version: v2.28.0
+version: v2.29.0
 name: Hope
 description: >
   Design system pessoal de Renan Moura. Tradução técnica do Brandbook V2.2
@@ -1140,7 +1140,7 @@ Esta seção espelha o que mudou no Figma (Hope DS | Foundation e Core Component
 
 ### Componentes novos no Figma (sem CSS ainda)
 
-Feedback: Tooltip, Progress, Spinner, Skeleton. Navegação: Tabs, Breadcrumb, Pagination, Menu. Overlays e dados: Modal, Bottom Sheet, Popover, Avatar, Tag, Accordion.
+Feedback: Tooltip, Progress, Spinner, Skeleton. Navegação: Tabs, Breadcrumb, Pagination, Menu, Sidebar (2.29.0). Overlays e dados: Modal, Bottom Sheet, Popover, Avatar, Tag, Accordion.
 
 Entram neste arquivo e em `css/components/` quando forem implementados no código, em lotes por família (GOVERNANCE v1.6). O Card genérico fica de fora por decisão. A Table já está no código (v2.8.0).
 
@@ -1179,8 +1179,9 @@ Entram neste arquivo e em `css/components/` quando forem implementados no códig
 - **Tabs:** `css/components/tabs.css` (`.tabs`, `.tabs__list`, `.tab`, `.tabs__panel`) e `js/tabs.js`. Item de 40px com a linha inferior de 1,5px incluída na altura (o `strokesIncludedInLayout` do Figma é verdadeiro), linha-base de 1px sob a lista, texto Medium também quando selecionado (v2.13.0). `role=tablist`, `tab` e `tabpanel`, tabindex móvel, setas, Home e End, aba desabilitada pulada.
 - **Breadcrumb:** `breadcrumb.css` (`.breadcrumb__list`, `__item`, `__link`, `__current`, `__separator`). O anel de foco envolve só o rótulo; o último item não leva separador; a página atual é texto com `aria-current="page"`. Caminho recolhido (v2.15.0): `__ellipsis` é um botão com `aria-haspopup="menu"` que abre o Menu com os níveis escondidos (`__collapse` é o contêiner); o autor decide quais níveis recolher, sem recolhimento automático.
 - **Pagination:** `pagination.css` (`.pagination__item`, `--ellipsis`). Itens de 36 por 36 com raio 12, atual com preenchimento escuro e `aria-current="page"`, Prev e Next desabilitados com `aria-disabled` e sem `href`, reticências decorativas.
-- **Menu:** `menu.css` (`.menu`, `.menu__item`, `--danger`, `.menu__divider`, `.menu__check`) e `js/menu.js`. Painel com borda incluída no layout (238 = 220 + 16 + 2), `--z-popover`, itens de 36px, opção escolhida com `menuitemradio` e check. O posicionamento é opt-in: o painel com `data-placement` é posicionado pelo `js/position.js`; sem o atributo, continua no fluxo. Tom Danger com os cinco estados (Default, Hover, Focus, Selected, Disabled), 10 variantes no Figma.
-- **Atual em três jeitos, de propósito:** Tabs marca com linha inferior e cor do texto, Pagination com preenchimento escuro, Menu com preenchimento claro, SemiBold e check.
+- **Menu:** `menu.css` (`.menu`, `.menu__item`, `--danger`, `.menu__divider`, `.menu__check`, `.menu__arrow`) e `js/menu.js`. Painel com borda incluída no layout (238 = 220 + 16 + 2), `--z-popover`, itens de 36px, opção escolhida com `menuitemradio` e check (booleano `Checked` no Figma, em qualquer estado). O posicionamento é opt-in: o painel com `data-placement` é posicionado pelo `js/position.js`; sem o atributo, continua no fluxo. Tom Danger com os cinco estados (Default, Hover, Focus, Current, Disabled), 10 variantes no Figma. Desde a 2.29.0: `State=Current` (antes Selected) é a página atual, `aria-current="page"`, preenchimento `--color-bg-brand-secondary` (Sky, diferente do cinza do Hover) e SemiBold, sem check, só em navegação; a seta opcional (`Show arrow`, CaretRight Outline de 16px em `--icon-color-secondary`) marca um item com submenu e gira 90° com `aria-expanded="true"`. Ícones do Menu item em Phosphor Outline Regular.
+- **Sidebar (2.29.0):** `sidebar.css` (`.sidebar-layout`, `__main`, `--hidden`, `.sidebar-show`, `.sidebar`, `__top`, `__brand`, `__collapse`, `__toggle`, `__nav`, `--open`, `__list`, `__section-title`, `__group`, `__footer`) e `js/sidebar.js`. Um markup para as duas larguras: a partir de 1024px é um card de 256px a `--space-4` das bordas, `--radius-lg`, altura da viewport menos as margens, com o conteúdo a `--space-6`; abaixo de 1024px é a Navbar (64px, fixa no topo, borda inferior) com hambúrguer de 44px e o menu num card suspenso com os tokens do painel do Menu. Itens são Menu items: links com `aria-current="page"` e botões com `aria-expanded` e `aria-controls` que abrem um `.sidebar__group` (recuo `--space-5`, linha guia de 1px em `--color-border`, até três níveis). Títulos de seção são `h2` em body-xs Medium e `--color-text-2`. O grupo que contém a página atual abre ao carregar. Ocultar e mostrar a partir de 1024px (`.sidebar-layout--hidden`, botão redondo Icon Button Secondary de 44px), com `data-sidebar-storage` opcional para lembrar a escolha. Figma: Sidebar `2768:269` (Icons, State, Submenus), Sidebar section title `2802:134`, Navbar `2769:636`.
+- **Atual em três jeitos, de propósito:** Tabs marca com linha inferior e cor do texto, Pagination com preenchimento escuro, Menu item (no Sidebar) com preenchimento Sky e SemiBold.
 
 ### Sobreposições e dados no código (Lote 4, 2026-11-24)
 
@@ -1250,4 +1251,4 @@ Convenções que o código segue hoje, verificadas em `css/`, `js/` e nos arquiv
 
 **Logos:** `logo-light-mode.svg`, `logo-dark-mode.svg`, `logo-icon.svg` — todos no diretório `/logos`.
 
-*Hope Design System · v2.28.0 · dezembro de 2026 · Renan Moura*
+*Hope Design System · v2.29.0 · dezembro de 2026 · Renan Moura*
