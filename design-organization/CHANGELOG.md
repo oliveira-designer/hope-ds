@@ -5,9 +5,9 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
-## Não lançado · 14 de dezembro de 2026 · Hope flat: Secondary translúcido, menos borda e sombra (a classificar)
+## v2.30.0 · 14 de dezembro de 2026 · Hope flat: Secondary translúcido, menos borda e sombra (MINOR)
 
-**Versão: a escolher pelo Renan.** O CSS abaixo já foi alterado em `css/`, mas `docs/`, `dist/` e `DESIGN.md` ainda não foram regenerados nem atualizados. Sugestão: entra na 2.30.0, junto com Card e Answer choice, como MINOR (token novo `--color-bg-tertiary`); as bordas e sombras removidas são ajuste visual sem mudança de API.
+**Versão escolhida: MINOR (2.29.0 para 2.30.0), escolhida pelo Renan em 14/12/2026.** Regra aplicada: seção 3 do `GOVERNANCE.md`, MINOR cobre a família de token nova (`--color-bg-tertiary`). As bordas e sombras removidas são ajuste visual sem mudança de API: nenhuma classe foi removida ou renomeada. Card, Card interactive, Answer choice e Answer group, que estavam previstos para a 2.30.0, passam para a 2.31.0 (lote Superfícies), e os lotes seguintes andam uma versão.
 
 **Decisões do Renan (14/12/2026)**
 - Rebranding descartado: é evolução. O Hope já usa Tinta como cor da ação, Âncora como estrutura discreta e Solar como ponto raro; o brandbook v4 vai oficializar isso.
@@ -24,9 +24,9 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 - `.toast`, `.menu`, `.popover`, `.multiselect__panel`, `.modal`, `.bottom-sheet`, `.badge--neutral`, `.tag`: borda `transparent` (mesma caixa).
 - `.modal`, `.bottom-sheet` e `.lightbox__img`: `box-shadow: none`.
 
-**Pendente**
+**Não incluído nesta versão**
 - `.sidebar__nav` ainda tem borda e sombra: o Sidebar do Figma não foi revisado.
-- Rodar `npm run build` e regenerar os docs (`docs/components/*.html`, `docs/data/*.json`) no Windows; o Card e o Answer choice ainda não existem no CSS.
+- Card (com a variante `Gray` no lugar do Elevated), Card interactive e Answer choice ainda não existem no CSS do Hope; entram na 2.31.0 já sem borda e sombra decorativas.
 - Checkbox: subir a tag nova e tirar as bordas locais dos componentes em `pending-hope`.
 
 ---

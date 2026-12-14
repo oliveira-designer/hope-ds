@@ -1,5 +1,5 @@
 ---
-version: v2.29.0
+version: v2.30.0
 name: Hope
 description: >
   Design system pessoal de Renan Moura. Tradução técnica do Brandbook V2.2
@@ -879,11 +879,11 @@ Se você está adicionando o 6º elemento a um card, **provavelmente o card viro
 
 ## Elevation & Depth
 
-O sistema é flat por princípio. Sombras existem mas são usadas com parcimônia.
+O sistema é flat por princípio. Sombras existem mas são usadas com parcimônia. Desde a v2.30.0 (GOVERNANCE 12.8) a sombra fica só em quem flutua sobre o conteúdo (Toast, Menu, Popover, painel do Multiselect e menu do Navbar), e a borda só quando é a única forma de mostrar um limite ou um estado (foco, campos, controles desmarcados, erro, tabela e divisores). Card, Modal, Bottom Sheet e a imagem do Lightbox não têm sombra.
 
 - **Sombra sutil (`sm`):** `0 1px 3px rgba(13, 13, 15, 0.06)` — cards estáticos
 - **Sombra média (`md`):** `0 4px 12px rgba(13, 13, 15, 0.08)` — cards em hover, popovers
-- **Sombra grande (`lg`):** `0 8px 32px rgba(13, 13, 15, 0.10)` — modais, overlays
+- **Sombra grande (`lg`):** `0 8px 32px rgba(13, 13, 15, 0.10)` — Toast (o Modal e o Bottom Sheet deixaram de usá-la na v2.30.0)
 
 Hierarquia de profundidade (z-index):
 
@@ -1161,7 +1161,7 @@ Entram neste arquivo e em `css/components/` quando forem implementados no códig
 ### Mensagens no código (Lote 2A, 2026-11-23)
 
 - **Alert:** `css/components/alert.css` (`.alert` com `--info`, `--success`, `--warning` e `--error`, mais `__icon`, `__content`, `__title`, `__description`, `__action` e `__dismiss`). Preenchimento e borda por tipo, ícone de status de 20px na cor do tipo, dismiss de 16px. Error com `role="alert"`, Warning, Info e Success com `role="status"` (regiões vivas anunciam conteúdo inserido dinamicamente). A borda não é descontada do padding: o Figma inclui o traço no layout (105 de altura).
-- **Toast:** `toast.css` (`.toast` com `--success`, `--warning`, `--error` e `--info`; Info é o tipo padrão). Mesma borda e fundo em todos os tipos, sombra `--shadow-lg`, camada 500. O tipo vem do glifo e da cor do ícone. A região de posicionamento, o auto-dismiss e o movimento não estão no código.
+- **Toast:** `toast.css` (`.toast` com `--success`, `--warning`, `--error` e `--info`; Info é o tipo padrão). Mesmo fundo em todos os tipos, sem borda visível (borda `transparent`, v2.30.0), sombra `--shadow-lg`, camada 500. O tipo vem do glifo e da cor do ícone. A região de posicionamento, o auto-dismiss e o movimento não estão no código.
 - **Toast sobre Modal ou Bottom Sheet:** o Toast que aparece com um overlay aberto é só informativo. A camada 500 o deixa visível acima do scrim (200) e o ponteiro o alcança, mas o Tab não chega nele, porque a página fica inerte enquanto o overlay está aberto. Não ponha nele uma ação essencial: ela fica dentro do diálogo. Verificado no navegador: visibilidade, ponteiro e Tab. Não testado: se um leitor de tela anuncia um Toast mostrado sobre um overlay (lacuna `toast-over-overlay-screen-reader`).
 - **Empty state:** `empty-state.css` (`.empty-state`, `__icon`, `__title`, `__description`), com o Button Primary do Hope como ação. O nível do título é escolha de quem usa.
 
@@ -1185,11 +1185,11 @@ Entram neste arquivo e em `css/components/` quando forem implementados no códig
 
 ### Sobreposições e dados no código (Lote 4, 2026-11-24)
 
-- **Modal:** `css/components/modal.css` (`.modal`, `__header`, `__title`, `__close`, `__body`, `__footer`, `.modal-scrim`) e `js/modal.js`. Painel de 480 com borda incluída no layout (430 de conteúdo), `--shadow-lg`, camadas `--z-modal-scrim` (100) e `--z-modal` (200). Em tela estreita a largura é `min(480px, 100% - 32px)`, o corpo rola e o cabeçalho e o rodapé ficam fixos (v2.13.1). O X segue o Icon Button Ghost (hover com `--color-bg-alt`). `role="dialog"`, `aria-modal`, foco preso, Esc fecha, página inerte, rolagem travada; o clique no scrim não fecha. A parte comum com o Lightbox está em `js/overlay.js`.
+- **Modal:** `css/components/modal.css` (`.modal`, `__header`, `__title`, `__close`, `__body`, `__footer`, `.modal-scrim`) e `js/modal.js`. Painel de 480 com borda incluída no layout (430 de conteúdo; a borda é `transparent` desde a v2.30.0, sem sombra, o scrim separa), camadas `--z-modal-scrim` (100) e `--z-modal` (200). Em tela estreita a largura é `min(480px, 100% - 32px)`, o corpo rola e o cabeçalho e o rodapé ficam fixos (v2.13.1). O X segue o Icon Button Ghost (hover com `--color-bg-alt`). `role="dialog"`, `aria-modal`, foco preso, Esc fecha, página inerte, rolagem travada; o clique no scrim não fecha. A parte comum com o Lightbox está em `js/overlay.js`.
 - **Bottom Sheet:** `css/components/bottom-sheet.css` (`.bottom-sheet`, `__handle`, `__grabber`, `__content`, `__header`, `__title`, `__body`, `__footer`), `js/bottom-sheet.js` e `js/overlay.js`. Folha ancorada na borda inferior, com a largura da tela, borda de 1px em cima e nas laterais, raio `--radius-lg` só nos cantos de cima, `--shadow-lg`, camada `--z-modal` (200) sobre o mesmo scrim do Modal. O conteúdo é o do Modal (título, corpo, rodapé com dois botões em coluna, o principal em cima); não tem X. Fecha pelo botão secundário, por Esc ou por deslizar para baixo (reforço, nunca o único caminho): arrasto só pelo grabber e pelo título, fecha além de 30% da altura ou por velocidade, `pointercancel` volta ao repouso. O clique no scrim não fecha. Em confirmação destrutiva, `data-bottom-sheet-initial-focus` no Cancelar. Em tela larga use o Modal. Lacunas: `bottom-sheet-non-dismissible`, `bottom-sheet-detents`, `bottom-sheet-action-list`.
 - **Popover:** `popover.css` (`.popover-anchor`, `.popover`, `__title`, `__body`) e `js/popover.js`. Painel de 280, `--shadow-md`, `--z-popover`, abre abaixo do gatilho a 8px, sem seta; vira para cima e se alinha ao fim ou se desloca pelo `js/position.js` (ver Posicionamento).
 - **Posicionamento (Menu, Popover, painel do Breadcrumb e Tooltip):** um módulo só, `js/position.js`, com a API por atributo `data-placement="top|bottom|left|right"` e `data-align="start|center|end"` (os nomes das posições do Tooltip no Figma). Padrão de Popover, Menu e painel do Breadcrumb: `bottom` mais `start`; o Tooltip fica em `top` centralizado. A distância entre gatilho e painel é `--space-2` (8px) e a margem da borda da viewport é `--space-4`, lidas dos tokens. Colisão: se o lado preferido não cabe e o oposto cabe, inverte; se nenhum cabe, fica no lado com mais espaço; no eixo cruzado inverte o alinhamento (start para end) quando isso resolve e, senão, desloca o painel para dentro. O cálculo roda ao abrir, no resize e na rolagem de qualquer ancestral enquanto aberto, e os listeners saem ao fechar. O foco nunca se move e nenhuma animação é adicionada. O Menu posicionado tem a largura do conteúdo, sem mínimo ligado ao gatilho; o painel do Breadcrumb mantém os 238px e a sua posição em CSS. Sem o script, o CSS dá a posição padrão (abaixo, alinhado ao início). A escala de camadas não muda (Popover e Menu 300, Tooltip 400, Toast 500) e não se usa a camada superior, então um painel nunca cobre um Toast. Não se usa ancoragem nativa em CSS nem a Popover API (suporte não resolvido, e a camada superior ignora `z-index`). Seta do Tooltip: quando o balão é deslocado, a seta continua apontando para o centro do gatilho nas quatro posições. Regra dos diálogos (opção C3, decidida pelo Renan em 25/11/2026): Popover e Menu não são suportados dentro de Modal ou Bottom Sheet, porque estes têm `overflow: hidden` e o painel é cortado (lacuna `position-clipped-in-dialog`, aceita como limitação). Sem portal e sem estratégia `fixed` por enquanto. O gatilho para reabrir a questão é o primeiro caso real de Menu, Popover, combobox ou date picker dentro de um diálogo, e a estratégia `fixed` no `js/position.js` é a opção conhecida. Regra do Tooltip (decisão do Renan em 26/11/2026): o Tooltip não segue o limite dos diálogos, porque inverte e desloca contra o ancestral mais próximo que corta (`overflow`, `overflow-x` ou `overflow-y` diferente de `visible`) cruzado com a viewport, com a mesma margem de `--space-4`, então o balão fica dentro do contêiner e preso ao gatilho. Menu, Popover e o painel do Breadcrumb medem só contra a viewport.
-- **Lightbox:** alinhado ao Figma: imagem até 960 com `--shadow-lg`, legenda de 520, blur de fundo `blur(6px)` (o raio do Figma, 12, equivale ao dobro do CSS), botão de fechar de 36 no canto da imagem com os estados do componente `Lightbox close` (Default, Hover, Focus em `--color-border-accent-default`), foco preso e página inerte pelo `js/overlay.js`.
+- **Lightbox:** alinhado ao Figma: imagem até 960 sem sombra (v2.30.0), legenda de 520, blur de fundo `blur(6px)` (o raio do Figma, 12, equivale ao dobro do CSS), botão de fechar de 36 no canto da imagem com os estados do componente `Lightbox close` (Default, Hover, Focus em `--color-border-accent-default`), foco preso e página inerte pelo `js/overlay.js`.
 - **Avatar:** `avatar.css` (`.avatar`, `--small`, `--medium`, `--large`, `__image`), 32, 40 e 56.
 - **Tag:** `tag.css` (`.tag`, `__label`, `__dismiss`) e `js/tag.js`. Botão de 28 com borda incluída no layout; Delete ou Backspace remove. A borda é `--color-border-input` (como os campos) em Default, Hover e Focus desde a v2.15.0. Sem versão não interativa: use o Badge.
 - **Accordion:** `accordion.css` (`.accordion`, `__item`, `__trigger`, `__chevron`, `__panel`) e `js/accordion.js`. Item com só a borda inferior, anel de foco em volta do item inteiro por `:has()`.
@@ -1251,4 +1251,4 @@ Convenções que o código segue hoje, verificadas em `css/`, `js/` e nos arquiv
 
 **Logos:** `logo-light-mode.svg`, `logo-dark-mode.svg`, `logo-icon.svg` — todos no diretório `/logos`.
 
-*Hope Design System · v2.29.0 · dezembro de 2026 · Renan Moura*
+*Hope Design System · v2.30.0 · dezembro de 2026 · Renan Moura*

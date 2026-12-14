@@ -22,15 +22,15 @@ A project does not keep a copy of Hope. It loads `dist/` from jsDelivr, which se
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.29.0/dist/hope.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.30.0/dist/hope.min.css">
 <!-- at the end of <body>, only if the page uses an interactive component -->
-<script src="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.29.0/dist/hope.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.30.0/dist/hope.min.js"></script>
 ```
 
 URL pattern: `https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@<tag>/dist/<file>`.
 
 **Rules for consumers**
-- Always pin an exact tag (`@v2.29.0`). Never a branch (`@main`), never `@latest`, never a range (`@2`). A project moves to a new Hope version by changing the tag, after reading `design-organization/CHANGELOG.md`.
+- Always pin an exact tag (`@v2.30.0`). Never a branch (`@main`), never `@latest`, never a range (`@2`). A project moves to a new Hope version by changing the tag, after reading `design-organization/CHANGELOG.md`.
 - A published tag is never moved or deleted. A wrong release is fixed with a new version.
 - The site layer of a project (for example the portfolio's `css/site/*`) stays in that project and loads after Hope.
 
