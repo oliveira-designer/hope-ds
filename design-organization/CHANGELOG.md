@@ -5,6 +5,16 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.30.1 · 14 de dezembro de 2026 · Logo: símbolo centralizado na vertical (PATCH)
+
+**Versão escolhida: PATCH (2.30.0 para 2.30.1).** Regra aplicada: seção 3 do `GOVERNANCE.md`; só muda o desenho de dois arquivos de imagem, sem API, token ou classe novos. Proposta do Claude, a confirmar pelo Renan.
+
+**Corrigido**
+- `logos/logo-light-mode.svg` e `logos/logo-dark-mode.svg`: o símbolo novo (2.29.0) estava alinhado pela base do wordmark e ficava 4 px acima do centro das maiúsculas; desce 4 px (`transform="translate(0 4)"`), como o Renan ajustou no Figma. Tamanho continua 130 por 36. `logo-icon.svg` não muda.
+- O portfólio já usa esses mesmos arquivos (renanmoura.dev, PR 1 do `oliveira-designer.github.io`).
+
+---
+
 ## v2.30.0 · 14 de dezembro de 2026 · Hope flat: Secondary translúcido, menos borda e sombra (MINOR)
 
 **Versão escolhida: MINOR (2.29.0 para 2.30.0), escolhida pelo Renan em 14/12/2026.** Regra aplicada: seção 3 do `GOVERNANCE.md`, MINOR cobre a família de token nova (`--color-bg-tertiary`). As bordas e sombras removidas são ajuste visual sem mudança de API: nenhuma classe foi removida ou renomeada. Card, Card interactive, Answer choice e Answer group, que estavam previstos para a 2.30.0, passam para a 2.31.0 (lote Superfícies), e os lotes seguintes andam uma versão.
