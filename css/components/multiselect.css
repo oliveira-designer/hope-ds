@@ -31,9 +31,14 @@
                </div>
              </div>
            </fieldset>
+           <p class="multiselect__empty" role="status" hidden>No results found.</p>     (only with search)
          </div>
        </div>
        <p class="field__help" id="ms-help">Helper text</p>
+     </div>
+   Search (optional), as the first child of the panel:
+     <div class="multiselect__search field__control">
+       <input type="search" class="input input--sm" data-multiselect-search aria-label="Search" placeholder="Search">
      </div>
    The panel is inside .field__control (which is position: relative), so its width is the control width without any script.
    Small: add .multiselect__trigger--sm. Error: aria-invalid="true" on the trigger. Disabled: the disabled attribute on the
@@ -189,6 +194,8 @@
 }
 
 .multiselect__option .checkbox {
+  position: static;  /* the label covers the row, also on touch screens (checkbox.css) */
+  min-height: 0;     /* the row already gives the 44px */
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -211,6 +218,47 @@
 .multiselect__option:has(.checkbox__input:disabled) .checkbox__label {
   color: var(--color-text-disabled-default);
   cursor: not-allowed;
+}
+
+/* ----------------------------------------------------------
+   SEARCH (Figma Multiselect panel, Search=On and NoResults)
+   A Small Input with the magnifier as .field__icon, above the actions. .multiselect__empty replaces the rows when nothing
+   matches; the actions are then disabled. js/multiselect.js filters.
+   ---------------------------------------------------------- */
+.multiselect__search {
+  padding: var(--space-4) var(--space-4) var(--space-none);
+}
+
+.multiselect__empty {
+  margin: 0;
+  padding: var(--space-4);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-160);
+  color: var(--color-text-2);
+}
+
+.multiselect__option[hidden],
+.multiselect__empty[hidden],
+.multiselect__list[hidden] {
+  display: none;
+}
+
+.multiselect__actions .link:disabled {
+  color: var(--color-text-disabled-default);
+  cursor: not-allowed;
+}
+
+/* Touch screens: "Select all" and "Clear" get a 44px high target without moving. */
+@media (pointer: coarse) {
+  .multiselect__actions .link {
+    position: relative;
+  }
+
+  .multiselect__actions .link::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--space-3) * -1) 0;
+  }
 }
 
 /* ----------------------------------------------------------
@@ -241,4 +289,23 @@
   .multiselect__list::-webkit-scrollbar-thumb {
     background-color: CanvasText;
   }
+}
+
+/* Motion (ART-DIRECTION 8): enters in duration-slow with a fade and a 4px rise, leaves in duration-fast with a fade. CSS only:
+   @starting-style and allow-discrete; an older browser shows and hides at once. Reduced motion is zeroed in tokens.css. */
+.multiselect__panel:not([hidden]) {
+  transition: opacity var(--duration-slow) var(--ease-out), translate var(--duration-slow) var(--ease-out);
+}
+
+@starting-style {
+  .multiselect__panel:not([hidden]) {
+    opacity: 0;
+    translate: 0 var(--space-1);
+  }
+}
+
+.multiselect__panel[hidden] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-in), display var(--duration-fast) allow-discrete;
 }

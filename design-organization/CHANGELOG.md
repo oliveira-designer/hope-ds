@@ -5,6 +5,31 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.32.0 · 16 de dezembro de 2026 · Segunda leva de componentes e alvo de toque de 44px (MINOR)
+
+**Versão: MINOR (2.31.0 para 2.32.0), a confirmar pelo Renan.** Componentes, classes e scripts novos; nenhuma classe ou token removido.
+
+**Adicionado**
+- **Action bar, Stat card e Settings row** (`action-bar.css`, `stat-card.css`, `settings-row.css`, `js/action-bar.js`).
+- **Line chart** (`line-chart.css`, `js/line-chart.js`), dentro do `.chart`.
+- **Alert:** duas ações (`.alert__actions`) e estados Hover, Focus e Disabled da ação.
+- **Multiselect com busca** (`data-multiselect-search`, `.multiselect__search`, `.multiselect__empty`).
+- **Modal grande** (`.modal--large`) e **Bottom sheet cheio** (`.bottom-sheet--full`), só no código.
+
+**Alterado (visível)**
+- Movimento: Menu, Popover, Tooltip, Toast, painel do Multiselect, Modal e Bottom sheet entram com fade e saem rápido; a marca de Checkbox e Radio aparece com fade e escala; Checkbox, Radio, Switch e Icon Button cedem no pressionado; a ação do Alert sublinha suavemente. Tudo desligado com `prefers-reduced-motion`.
+- Em telas de toque (`pointer: coarse`): Checkbox, Radio e Switch com linha de 44px clicável, Tab com 44px (Figma: 40) e área de 44px em "Select all" e "Clear".
+- Alert e Chart sem borda visível, como no Figma (GOVERNANCE 12.8). O Alert fica 2px mais baixo.
+- `DESIGN.md`: menções a Lua removidas, nota de obsoleto do `ease-bounce` enxugada, fundo `bg-alt` de aplicações registrado.
+
+**Figma (Core)**
+- Card: variante `Gray` removida (igual à `Alt`, com cor solta); descrição sem Elevated. No código, `.card--gray` segue como sinônimo. **Falta publicar a biblioteca.**
+
+**Para o Checkbox**
+- Depois da tag, podem sair: `.app-touch-row`, `.app-tabs-touch`, `.app-action-bar*`, `.app-kpi*`, `.app-settings-row`, `.app-evo*`, `.app-alert-actions`, `.app-multiselect-search`, `.app-modal--large` e `.app-sheet--full`. Onde o app precisa de 44px também com mouse, mantenha a classe local.
+
+---
+
 ## v2.31.0 · 15 de dezembro de 2026 · Card, Answer choice, accordion animado e direção de arte (MINOR)
 
 **Versão: MINOR (2.30.1 para 2.31.0), a confirmar pelo Renan no fim, depois de ver o que sobe.** Componentes novos entram como MINOR. Regra aplicada: seção 3 do `GOVERNANCE.md`, comportamento novo em componente existente (`__panel-inner` e `data-open`, aditivo, sem quebrar markup).

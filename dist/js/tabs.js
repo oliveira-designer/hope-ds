@@ -1,4 +1,4 @@
-/*! Hope Design System v2.31.0 (@renanmoura/hope-css) · js/tabs.js */
+/*! Hope Design System v2.32.0 (@renanmoura/hope-css) · js/tabs.js */
 /* Hope DS: js/tabs.js
    Progressive behavior for css/components/tabs.css. The markup already carries the no-JavaScript state (first tab
    selected, first panel visible, the others hidden); this script adds selection by click, roving tabindex, arrow keys

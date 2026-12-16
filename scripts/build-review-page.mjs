@@ -89,6 +89,15 @@ const MAP_KEY = {
   Avatar: 'Avatar',
   Tag: 'Tag',
   'Accordion item': 'AccordionItem',
+  'Card': 'Card',
+  'Card interactive': 'CardInteractive',
+  'Answer choice': 'AnswerChoice',
+  'Answer group': 'AnswerGroup',
+  'Action bar': 'ActionBar',
+  'Stat card': 'StatCard',
+  'Settings row': 'SettingsRow',
+  'Line chart': 'LineChart',
+  'Alert action': 'AlertAction',
 };
 
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

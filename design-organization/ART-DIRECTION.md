@@ -100,6 +100,7 @@ Os valores já existem em `tokens.css` e no DESIGN.md (Motion). Esta seção diz
 **Princípios**
 - Saída mais rápida que entrada. Quanto mais íntima a interação, mais rápido o retorno.
 - Movimento de até 4px, escala de até 0,98 a 1,02. Deslocamentos maiores só em transição de página.
+- Exceções (16/12/2026), porque em peças de 20px 2% não se vê: a marca de Checkbox e Radio cresce de 0,6 a 1 com `opacity`, a caixa cede a 0,92 no pressionado (Switch a 0,96) e o Bottom sheet entra de baixo por inteiro.
 - Superfícies grandes (Card interactive, Answer choice) usam `scale(0.99)` no pressionado, não 0,98: quanto maior a área, menos ela se move.
 - **Sem mola e sem bounce.** O overshoot de Strider (`0.175, 0.885, 0.32, 1.2`) é o oposto do tom. `--ease-bounce` está obsoleto (15/12/2026) e sai na próxima MAJOR.
 - **Toda animação respeita `prefers-reduced-motion`.** Em modo reduzido: sem `transform` nem deslocamento, só troca de cor e `opacity` curta. O bloco canônico já está em `tokens.css`.
@@ -165,6 +166,6 @@ Colunas: o que aproveitar / o que não combina. Snapshots coletados em 15/12/202
 
 ## Pendências
 
-- [ ] Conferir a entrada em fade com translate de Menu, Popover e Toast (seção 8).
-- [ ] Limpar o restante de Senshi e Lua no DESIGN.md (seções de cor), fora desta rodada.
-- [ ] Fundo `bg-alt` em aplicações de produto: avisar no DESIGN.md (Colors) numa próxima edição.
+- [x] Entrada em fade com 4px aplicada a Menu, Popover, Tooltip, Toast, painel do Multiselect, Modal e Bottom sheet (16/12/2026).
+- [x] Limpar Lua no DESIGN.md (16/12/2026).
+- [x] Fundo `bg-alt` em aplicações de produto registrado no DESIGN.md (16/12/2026).

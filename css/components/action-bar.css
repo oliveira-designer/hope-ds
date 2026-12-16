@@ -1,0 +1,129 @@
+/* Hope DS: css/components/action-bar.css
+   Figma: Core, Action bar (Layout Floating|Attached), page "Action bar". Edit this file, then run: npm run css:build.
+   The optional js/action-bar.js publishes the height of the bar as --action-bar-height on <html>.
+
+   Markup contract (docs/components/action-bar.html):
+     <div class="action-bar" role="group" aria-label="Session actions" data-action-bar>
+       <div class="action-bar__summary"><span class="badge badge--anchor">180 questions</span></div>
+       <div class="action-bar__actions">
+         <button type="button" class="btn btn--primary">Start</button>
+       </div>
+     </div>
+   Attached (under 1024px): fixed to the bottom, full width, top border. Floating (1024px and up): a card 16px from the bottom
+   and 24px from the sides, radius lg, no border; inside a .sidebar-layout it starts where the content does.
+   Reserve the space in the page with .action-bar-space on the scrolling container.
+   Modifiers: --static keeps the bar in the flow (documentation, or a bar at the end of a panel); --floating and --attached
+   force a Figma layout at any width. __actions--scroll (code only, not in Figma) turns a long group into a horizontal carousel
+   under 768px. */
+
+.action-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-sticky);
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  border: 0;
+  border-top: var(--border-width-normal) solid var(--color-border);
+}
+
+.action-bar__summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.action-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+/* .btn is full width under 768px; inside the bar it hugs its label. */
+.action-bar .btn {
+  width: auto;
+}
+
+@media (min-width: 1024px) {
+  .action-bar {
+    right: var(--space-6);
+    bottom: var(--space-4);
+    left: var(--action-bar-inset-start, var(--space-6));
+    padding-bottom: var(--space-3);
+    border-top: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  .sidebar-layout .action-bar {
+    --action-bar-inset-start: calc(var(--sidebar-width) + var(--sidebar-margin) + var(--sidebar-content-gap));
+  }
+
+  .sidebar-layout--hidden .action-bar {
+    --action-bar-inset-start: calc(var(--size-control-md) + var(--sidebar-margin) + var(--sidebar-content-gap));
+  }
+}
+
+.action-bar.action-bar--attached {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-top: var(--border-width-normal) solid var(--color-border);
+  border-radius: 0;
+}
+
+.action-bar.action-bar--floating {
+  right: var(--space-6);
+  bottom: var(--space-4);
+  left: var(--action-bar-inset-start, var(--space-6));
+  border-top: 0;
+  border-radius: var(--radius-lg);
+}
+
+.action-bar.action-bar--static {
+  position: static;
+}
+
+.action-bar-space {
+  padding-bottom: calc(var(--action-bar-height, 0px) + var(--space-4));
+}
+
+@media (max-width: 767px) {
+  .action-bar__actions--scroll {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    min-width: 0;
+    margin-inline: calc(var(--space-4) * -1);
+    padding: var(--space-1) var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--space-4);
+    scrollbar-width: none;
+  }
+
+  .action-bar__actions--scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .action-bar__actions--scroll > .btn {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}
+
+@media (forced-colors: active) {
+  .action-bar {
+    border: var(--border-width-normal) solid CanvasText;
+  }
+}

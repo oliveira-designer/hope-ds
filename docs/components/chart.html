@@ -118,6 +118,7 @@
               <a class="docs-ds-nav__link" href="../components/pagination.html">Pagination</a>
               <a class="docs-ds-nav__link" href="../components/menu.html">Menu</a>
               <a class="docs-ds-nav__link" href="../components/sidebar.html">Sidebar</a>
+              <a class="docs-ds-nav__link" href="../components/action-bar.html">Action bar</a>
             </div>
             <div class="docs-ds-nav__group">
               <p class="docs-ds-nav__label text-label">Overlays and data</p>
@@ -130,6 +131,8 @@
               <a class="docs-ds-nav__link" href="../components/tag.html">Tag</a>
               <a class="docs-ds-nav__link" href="../components/accordion.html">Accordion</a>
               <a class="docs-ds-nav__link" href="../components/chart.html" aria-current="page">Chart</a>
+              <a class="docs-ds-nav__link" href="../components/stat-card.html">Stat card</a>
+              <a class="docs-ds-nav__link" href="../components/settings-row.html">Settings row</a>
             </div>
             <div class="docs-ds-nav__group">
               <p class="docs-ds-nav__label text-label">Primitives</p>
@@ -202,6 +205,22 @@
                       </div>
                     </div>
                     <p class="chart__footer">Note or source, for example: Source: user survey.</p>
+                  </div>
+                  <div class="chart">
+                    <div class="chart__header">
+                      <h3 class="chart__title">Accuracy by week</h3>
+                      <p class="chart__description">Share of right answers each week.</p>
+                    </div>
+                    <div class="line-chart" data-line-chart>
+                      <ol class="line-chart__labels">
+                        <li data-value="48"><span>48%</span><span>03/11</span></li>
+                        <li data-value="55"><span>55%</span><span>10/11</span></li>
+                        <li data-value="52"><span>52%</span><span>17/11</span></li>
+                        <li data-value="63"><span>63%</span><span>24/11</span></li>
+                        <li data-value="71"><span>71%</span><span>01/12</span></li>
+                      </ol>
+                    </div>
+                    <p class="chart__footer">The percentage and the date are always written under each week.</p>
                   </div><!-- demo:end -->
               </div>
             </div>
@@ -256,6 +275,22 @@
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;p class=&quot;chart__footer&quot;&gt;Note or source, for example: Source: user survey.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;chart&quot;&gt;
+  &lt;div class=&quot;chart__header&quot;&gt;
+    &lt;h3 class=&quot;chart__title&quot;&gt;Accuracy by week&lt;/h3&gt;
+    &lt;p class=&quot;chart__description&quot;&gt;Share of right answers each week.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;line-chart&quot; data-line-chart&gt;
+    &lt;ol class=&quot;line-chart__labels&quot;&gt;
+      &lt;li data-value=&quot;48&quot;&gt;&lt;span&gt;48%&lt;/span&gt;&lt;span&gt;03/11&lt;/span&gt;&lt;/li&gt;
+      &lt;li data-value=&quot;55&quot;&gt;&lt;span&gt;55%&lt;/span&gt;&lt;span&gt;10/11&lt;/span&gt;&lt;/li&gt;
+      &lt;li data-value=&quot;52&quot;&gt;&lt;span&gt;52%&lt;/span&gt;&lt;span&gt;17/11&lt;/span&gt;&lt;/li&gt;
+      &lt;li data-value=&quot;63&quot;&gt;&lt;span&gt;63%&lt;/span&gt;&lt;span&gt;24/11&lt;/span&gt;&lt;/li&gt;
+      &lt;li data-value=&quot;71&quot;&gt;&lt;span&gt;71%&lt;/span&gt;&lt;span&gt;01/12&lt;/span&gt;&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;chart__footer&quot;&gt;The percentage and the date are always written under each week.&lt;/p&gt;
 &lt;/div&gt;</pre>
             </details>
           </section>
@@ -391,7 +426,12 @@
       <tr>
         <th scope="row" class="data-table__row-header">Chart</th>
         <td class="data-table__cell"><code>.chart</code></td>
-        <td class="data-table__cell"><code>--space-4</code> <code>--space-6</code> <code>--border-width-normal</code> <code>--border-normal</code> <code>--radius-md</code> <code>--color-bg</code> <code>--font-body</code></td>
+        <td class="data-table__cell"><code>--space-4</code> <code>--space-6</code> <code>--border-width-normal</code> <code>--radius-md</code> <code>--color-bg</code> <code>--font-body</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Chart</th>
+        <td class="data-table__cell"><code>.line-chart</code></td>
+        <td class="data-table__cell"><code>--space-2</code></td>
       </tr>
     </tbody>
   </table>
@@ -456,6 +496,6 @@
       });
     })();
   </script>
-  
+  <script src="../../js/line-chart.js"></script>
 </body>
 </html>

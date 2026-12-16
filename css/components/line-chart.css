@@ -1,0 +1,102 @@
+/* Hope DS: css/components/line-chart.css
+   Figma: Core, Chart page, Line chart. The card is the Hope .chart (header, title, description, footer); this file adds only
+   the plot and the labels under it. Edit this file, then run: npm run css:build.
+
+   Markup contract (docs/components/chart.html):
+     <div class="chart">
+       <div class="chart__header">...</div>
+       <div class="line-chart" data-line-chart>
+         <ol class="line-chart__labels">
+           <li data-value="48"><span>48%</span><span>03/11</span></li>
+           <li data-value="55"><span>55%</span><span>10/11</span></li>
+         </ol>
+       </div>
+       <p class="chart__footer">...</p>
+     </div>
+   The list is the accessible content: the value and the date are always written. js/line-chart.js reads data-value (0 to 100;
+   leave it out for a period with no data, which breaks the line) and inserts .line-chart__plot, decorative (aria-hidden),
+   before the list. A framework can render the same plot markup itself:
+     <div class="line-chart__plot" aria-hidden="true">
+       <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line class="line-chart__grid" .../><polyline class="line-chart__line" .../></svg>
+       <span class="line-chart__dot" style="left: 10%; bottom: 48%"></span>
+     </div>
+   No animation: the line does not draw itself. */
+
+.line-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.line-chart__plot {
+  position: relative;
+  height: calc(var(--space-16) * 2 + var(--space-8));  /* Figma: 160 */
+}
+
+.line-chart__plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.line-chart__grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.line-chart__line {
+  fill: none;
+  stroke: var(--color-anchor);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.line-chart__dot {
+  position: absolute;
+  width: var(--space-2);
+  height: var(--space-2);
+  background-color: var(--color-anchor);
+  border-radius: var(--radius-pill);
+  transform: translate(-50%, 50%);
+}
+
+.line-chart__labels {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line-chart__labels li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-160);
+  color: var(--color-text-2);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  .line-chart__plot {
+    forced-color-adjust: none;
+  }
+  .line-chart__grid {
+    stroke: GrayText;
+  }
+  .line-chart__line {
+    stroke: CanvasText;
+  }
+  .line-chart__dot {
+    background-color: CanvasText;
+  }
+}

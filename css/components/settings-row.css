@@ -1,0 +1,63 @@
+/* Hope DS: css/components/settings-row.css
+   Figma: Core, Settings row (Tone Default|Destructive), page "Settings row". A surface with a title and a description on the
+   left and one action on the right. The Destructive tone differs only in the action, a Destructive Button.
+   Edit this file, then run: npm run css:build.
+
+   Markup contract (docs/components/settings-row.html):
+     <div class="settings-row">
+       <div class="settings-row__text">
+         <h3 class="settings-row__title">Answers</h3>
+         <p class="settings-row__description">Erases the answer history.</p>
+       </div>
+       <button type="button" class="btn btn--secondary btn--sm">Export</button>     (or btn--destructive)
+     </div>
+   The action moves under the text when the row is too narrow. */
+
+.settings-row {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-6);
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  border: var(--border-width-normal) solid transparent;
+  border-radius: var(--radius-lg);
+}
+
+.settings-row__text {
+  display: flex;
+  flex: 1 1 calc(var(--space-16) * 3);
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.settings-row__title {
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-140);
+  color: var(--color-text-1);
+}
+
+.settings-row__description {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  color: var(--color-text-2);
+}
+
+.settings-row > .btn {
+  flex: none;
+  width: auto;
+}
+
+@media (forced-colors: active) {
+  .settings-row {
+    border-color: CanvasText;
+  }
+}

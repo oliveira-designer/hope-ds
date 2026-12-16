@@ -1,15 +1,15 @@
-/*! Hope Design System v2.31.0 (@renanmoura/hope-css) · hope.css */
+/*! Hope Design System v2.32.0 (@renanmoura/hope-css) · hope.css */
 /* ============================================================
    HOPE DESIGN SYSTEM: hope.css
    GENERATED FILE. Do not edit by hand.
-   Built by scripts/build-css.mjs (npm run css:build) from 43 source files:
+   Built by scripts/build-css.mjs (npm run css:build) from 47 source files:
    tokens, reset, components/*. Edit the sources, then rebuild.
    ============================================================ */
 
 /* ===== css/tokens.css ===== */
 /* ============================================================
    HOPE DESIGN SYSTEM — tokens.css
-   v2.31.0 · December 2026
+   v2.32.0 · December 2026
    Source of truth: Figma Foundation for VALUES; DESIGN.md
    for prose and rules (GOVERNANCE.md §7)
    ============================================================ */
@@ -1024,6 +1024,137 @@ p { max-width: 70ch; }
   }
 }
 
+/* ===== css/components/action-bar.css ===== */
+/* Hope DS: css/components/action-bar.css
+   Figma: Core, Action bar (Layout Floating|Attached), page "Action bar". Edit this file, then run: npm run css:build.
+   The optional js/action-bar.js publishes the height of the bar as --action-bar-height on <html>.
+
+   Markup contract (docs/components/action-bar.html):
+     <div class="action-bar" role="group" aria-label="Session actions" data-action-bar>
+       <div class="action-bar__summary"><span class="badge badge--anchor">180 questions</span></div>
+       <div class="action-bar__actions">
+         <button type="button" class="btn btn--primary">Start</button>
+       </div>
+     </div>
+   Attached (under 1024px): fixed to the bottom, full width, top border. Floating (1024px and up): a card 16px from the bottom
+   and 24px from the sides, radius lg, no border; inside a .sidebar-layout it starts where the content does.
+   Reserve the space in the page with .action-bar-space on the scrolling container.
+   Modifiers: --static keeps the bar in the flow (documentation, or a bar at the end of a panel); --floating and --attached
+   force a Figma layout at any width. __actions--scroll (code only, not in Figma) turns a long group into a horizontal carousel
+   under 768px. */
+
+.action-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-sticky);
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  border: 0;
+  border-top: var(--border-width-normal) solid var(--color-border);
+}
+
+.action-bar__summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.action-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+/* .btn is full width under 768px; inside the bar it hugs its label. */
+.action-bar .btn {
+  width: auto;
+}
+
+@media (min-width: 1024px) {
+  .action-bar {
+    right: var(--space-6);
+    bottom: var(--space-4);
+    left: var(--action-bar-inset-start, var(--space-6));
+    padding-bottom: var(--space-3);
+    border-top: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  .sidebar-layout .action-bar {
+    --action-bar-inset-start: calc(var(--sidebar-width) + var(--sidebar-margin) + var(--sidebar-content-gap));
+  }
+
+  .sidebar-layout--hidden .action-bar {
+    --action-bar-inset-start: calc(var(--size-control-md) + var(--sidebar-margin) + var(--sidebar-content-gap));
+  }
+}
+
+.action-bar.action-bar--attached {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-top: var(--border-width-normal) solid var(--color-border);
+  border-radius: 0;
+}
+
+.action-bar.action-bar--floating {
+  right: var(--space-6);
+  bottom: var(--space-4);
+  left: var(--action-bar-inset-start, var(--space-6));
+  border-top: 0;
+  border-radius: var(--radius-lg);
+}
+
+.action-bar.action-bar--static {
+  position: static;
+}
+
+.action-bar-space {
+  padding-bottom: calc(var(--action-bar-height, 0px) + var(--space-4));
+}
+
+@media (max-width: 767px) {
+  .action-bar__actions--scroll {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    min-width: 0;
+    margin-inline: calc(var(--space-4) * -1);
+    padding: var(--space-1) var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--space-4);
+    scrollbar-width: none;
+  }
+
+  .action-bar__actions--scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .action-bar__actions--scroll > .btn {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}
+
+@media (forced-colors: active) {
+  .action-bar {
+    border: var(--border-width-normal) solid CanvasText;
+  }
+}
+
 /* ===== css/components/alert.css ===== */
 /* Hope DS: css/components/alert.css
    Figma: Core, Alert (Type Info|Success|Warning|Error). Optional title, action and dismiss.
@@ -1036,28 +1167,26 @@ p { max-width: 70ch; }
          <p class="alert__title">Title</p>
          <p class="alert__description">Description</p>
          <a class="alert__action" href="#">Action</a>            (or a <button type="button">)
+         (two actions: <div class="alert__actions"> with two .alert__action inside)
        </div>
        <button type="button" class="alert__dismiss" aria-label="Dismiss"><svg class="icon" ...>...</svg></button>
      </div>
    Error uses role="alert", Warning, Info and Success use role="status". The width is fluid (Figma shows 480).
-   Figma defines no hover, no underline and no focus for the action: it uses the Hope focus ring. */
+   Action states follow the Figma "Alert action" component: Default, Hover (bold, underline), Focus and Disabled. */
 
 /* ----------------------------------------------------------
    ALERT
-   The border is NOT discounted from the padding here. Figma property strokesIncludedInLayout is true on this node
-   (DESIGN.md, Shapes, "Borda dentro da caixa"), so the box is content + padding + border, as in CSS; the frame
-   is 105 high with three lines (3 x 20.8 + 8 + 32 + 2). Fill, border and icon color come from the type.
+   No border (Figma, GOVERNANCE 12.8): the status fill separates the box. Forced colors add one. Fill and icon color come
+   from the type.
    ---------------------------------------------------------- */
 .alert {
   --alert-bg: var(--color-bg-info-secondary);
-  --alert-border: var(--color-border-info-default);
   --alert-icon: var(--icon-color-info);
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
   padding: var(--space-4);
   background-color: var(--alert-bg);
-  border: var(--border-width-normal) solid var(--alert-border);
   border-radius: var(--radius-md);
   font-family: var(--font-body);
   font-size: var(--fs-body-sm);
@@ -1066,25 +1195,21 @@ p { max-width: 70ch; }
 
 .alert--info {
   --alert-bg: var(--color-bg-info-secondary);
-  --alert-border: var(--color-border-info-default);
   --alert-icon: var(--icon-color-info);
 }
 
 .alert--success {
   --alert-bg: var(--color-bg-positive-secondary);
-  --alert-border: var(--color-border-positive-default);
   --alert-icon: var(--icon-color-positive);
 }
 
 .alert--warning {
   --alert-bg: var(--color-bg-warning-secondary);
-  --alert-border: var(--color-border-warning-default);
   --alert-icon: var(--icon-color-warning);
 }
 
 .alert--error {
   --alert-bg: var(--color-bg-danger-secondary);
-  --alert-border: var(--color-border-danger-default);
   --alert-icon: var(--icon-color-danger);
 }
 
@@ -1130,15 +1255,38 @@ p { max-width: 70ch; }
   font: inherit;
   font-weight: var(--fw-semibold);
   color: var(--color-text-1);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: transparent;
   white-space: nowrap;
   background: none;
   border: 0;
   cursor: pointer;
+  transition: color var(--duration-normal) var(--ease-out), text-decoration-color var(--duration-normal) var(--ease-out);
 }
 
-.alert__action:hover {
+.alert__action:hover:not(:disabled, [aria-disabled="true"]),
+.alert__action:focus-visible {
+  font-weight: var(--fw-bold);
   color: var(--color-text-1);
+  text-decoration-color: currentcolor;
+}
+
+.alert__action:disabled,
+.alert__action[aria-disabled="true"] {
+  color: var(--color-text-disabled-default);
+  cursor: not-allowed;
+}
+
+/* 8px on top of the content gap: 12px between the description and the actions (Figma "actions" row). */
+.alert__actions,
+.alert__content > .alert__action {
+  margin-top: var(--space-2);
+}
+
+.alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
 }
 
 .alert__action:focus-visible,
@@ -1177,7 +1325,7 @@ p { max-width: 70ch; }
 
 @media (forced-colors: active) {
   .alert {
-    border-color: CanvasText;
+    border: var(--border-width-normal) solid CanvasText;
   }
 }
 
@@ -1758,6 +1906,11 @@ p { max-width: 70ch; }
   box-shadow: none;
 }
 
+/* Full (code only, not in Figma yet): as tall as the maximum height instead of as tall as the content. */
+.bottom-sheet.bottom-sheet--full {
+  height: calc(100dvh - var(--space-4));
+}
+
 .bottom-sheet[hidden] {
   display: none;
 }
@@ -1865,6 +2018,25 @@ p { max-width: 70ch; }
     forced-color-adjust: none;
     background-color: CanvasText;
   }
+}
+
+/* Motion (ART-DIRECTION 8): enters in duration-slow with a fade and a 4px rise, leaves in duration-fast with a fade. CSS only:
+   @starting-style and allow-discrete; an older browser shows and hides at once. Reduced motion is zeroed in tokens.css. */
+.bottom-sheet:not([hidden]) {
+  transition: opacity var(--duration-slow) var(--ease-out), translate var(--duration-slow) var(--ease-out);
+}
+
+@starting-style {
+  .bottom-sheet:not([hidden]) {
+    opacity: 0;
+    translate: 0 100%;
+  }
+}
+
+.bottom-sheet[hidden] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-in), display var(--duration-fast) allow-discrete;
 }
 
 /* ===== css/components/breadcrumb.css ===== */
@@ -2481,7 +2653,7 @@ p { max-width: 70ch; }
   width: 100%;
   max-width: 640px;
   padding: calc(var(--space-6) - var(--border-width-normal)); /* D-23: the 1px border is inside the 640 and the content stays 592 wide, as in Figma */
-  border: var(--border-normal);
+  border: var(--border-width-normal) solid transparent; /* flat: no visible edge, same box (GOVERNANCE 12.8, Figma Chart) */
   border-radius: var(--radius-md);
   background-color: var(--color-bg);
   font-family: var(--font-body);
@@ -2543,6 +2715,12 @@ p { max-width: 70ch; }
   line-height: var(--lh-160);
   letter-spacing: var(--ls-normal);
   color: var(--color-text-3);
+}
+
+@media (forced-colors: active) {
+  .chart {
+    border-color: CanvasText;
+  }
 }
 
 /* ===== css/components/checkbox.css ===== */
@@ -2712,6 +2890,55 @@ p { max-width: 70ch; }
   }
   .checkbox__input:disabled::after {
     background-color: GrayText;
+  }
+}
+
+/* Touch screens (pointer: coarse): the row is at least 44px high (Size/control-md, WCAG 2.5.5) and all of it is the click
+   target. With a mouse the row keeps the Figma height. */
+@media (pointer: coarse) {
+  .checkbox {
+    position: relative;
+    align-content: center;
+    min-height: var(--size-control-md);
+  }
+
+  .checkbox__label::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .checkbox__input {
+    z-index: 1;
+  }
+}
+
+/* Motion: the mark fades and grows in; the box gives while pressed. */
+.checkbox__input {
+  transition:
+    background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
+}
+
+.checkbox__input::after {
+  scale: 0.6;
+  transition: opacity var(--duration-normal) var(--ease-out), scale var(--duration-normal) var(--ease-out);
+}
+
+.checkbox__input:checked::after,
+.checkbox__input:indeterminate::after {
+  scale: 1;
+}
+
+.checkbox:active .checkbox__input:not(:disabled) {
+  scale: 0.92;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkbox__input::after,
+  .checkbox:active .checkbox__input:not(:disabled) {
+    scale: 1;
   }
 }
 
@@ -3159,6 +3386,25 @@ p { max-width: 70ch; }
   }
 }
 
+/* Press (ART-DIRECTION 8), as the Button. */
+.icon-btn {
+  transition:
+    background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out),
+    color var(--duration-normal) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
+}
+
+.icon-btn:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  scale: 0.98;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-btn:active {
+    scale: 1;
+  }
+}
+
 /* ===== css/components/icon.css ===== */
 /* Hope DS: css/components/icon.css
    Split from css/components.css on 2026-11-20 (D-18). No selector, declaration or rule order changed.
@@ -3370,6 +3616,110 @@ p { max-width: 70ch; }
     color: ButtonText;
     background: ButtonFace;
     border-color: ButtonText;
+  }
+}
+
+/* ===== css/components/line-chart.css ===== */
+/* Hope DS: css/components/line-chart.css
+   Figma: Core, Chart page, Line chart. The card is the Hope .chart (header, title, description, footer); this file adds only
+   the plot and the labels under it. Edit this file, then run: npm run css:build.
+
+   Markup contract (docs/components/chart.html):
+     <div class="chart">
+       <div class="chart__header">...</div>
+       <div class="line-chart" data-line-chart>
+         <ol class="line-chart__labels">
+           <li data-value="48"><span>48%</span><span>03/11</span></li>
+           <li data-value="55"><span>55%</span><span>10/11</span></li>
+         </ol>
+       </div>
+       <p class="chart__footer">...</p>
+     </div>
+   The list is the accessible content: the value and the date are always written. js/line-chart.js reads data-value (0 to 100;
+   leave it out for a period with no data, which breaks the line) and inserts .line-chart__plot, decorative (aria-hidden),
+   before the list. A framework can render the same plot markup itself:
+     <div class="line-chart__plot" aria-hidden="true">
+       <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line class="line-chart__grid" .../><polyline class="line-chart__line" .../></svg>
+       <span class="line-chart__dot" style="left: 10%; bottom: 48%"></span>
+     </div>
+   No animation: the line does not draw itself. */
+
+.line-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.line-chart__plot {
+  position: relative;
+  height: calc(var(--space-16) * 2 + var(--space-8));  /* Figma: 160 */
+}
+
+.line-chart__plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.line-chart__grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.line-chart__line {
+  fill: none;
+  stroke: var(--color-anchor);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.line-chart__dot {
+  position: absolute;
+  width: var(--space-2);
+  height: var(--space-2);
+  background-color: var(--color-anchor);
+  border-radius: var(--radius-pill);
+  transform: translate(-50%, 50%);
+}
+
+.line-chart__labels {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line-chart__labels li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-160);
+  color: var(--color-text-2);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  .line-chart__plot {
+    forced-color-adjust: none;
+  }
+  .line-chart__grid {
+    stroke: GrayText;
+  }
+  .line-chart__line {
+    stroke: CanvasText;
+  }
+  .line-chart__dot {
+    background-color: CanvasText;
   }
 }
 
@@ -3686,6 +4036,25 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   }
 }
 
+/* Motion (ART-DIRECTION 8): enters in duration-slow with a fade and a 4px rise, leaves in duration-fast with a fade. CSS only:
+   @starting-style and allow-discrete; an older browser shows and hides at once. Reduced motion is zeroed in tokens.css. */
+.menu:not([hidden]) {
+  transition: opacity var(--duration-slow) var(--ease-out), translate var(--duration-slow) var(--ease-out);
+}
+
+@starting-style {
+  .menu:not([hidden]) {
+    opacity: 0;
+    translate: 0 var(--space-1);
+  }
+}
+
+.menu[hidden] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-in), display var(--duration-fast) allow-discrete;
+}
+
 /* ===== css/components/modal.css ===== */
 /* Hope DS: css/components/modal.css
    Figma: Core, Modal (component 2413:472, page "Modal"). Edit this file, then run: npm run css:build. The behavior (open and
@@ -3754,6 +4123,13 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
 
 .modal[hidden] {
   display: none;
+}
+
+/* Large (code only, not in Figma yet): 768 wide and as tall as the screen allows, for long content such as a filter tree.
+   The body scrolls; header and footer stay. */
+.modal.modal--large {
+  width: min(calc(var(--space-32) * 6), calc(100% - 2 * var(--space-4)));  /* 768 */
+  height: calc(100dvh - 2 * var(--space-4));
 }
 
 /* The dialog gets the focus when it has nothing focusable: no ring on the panel itself. */
@@ -3877,6 +4253,44 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   }
 }
 
+/* Motion (ART-DIRECTION 8): enters in duration-slow with a fade and a 4px rise, leaves in duration-fast with a fade. CSS only:
+   @starting-style and allow-discrete; an older browser shows and hides at once. Reduced motion is zeroed in tokens.css. */
+.modal:not([hidden]) {
+  transition: opacity var(--duration-slow) var(--ease-out), translate var(--duration-slow) var(--ease-out);
+}
+
+@starting-style {
+  .modal:not([hidden]) {
+    opacity: 0;
+    translate: 0 var(--space-1);
+  }
+}
+
+.modal[hidden] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-in), display var(--duration-fast) allow-discrete;
+}
+
+/* Motion (ART-DIRECTION 8): enters in duration-slow with a fade and a 4px rise, leaves in duration-fast with a fade. CSS only:
+   @starting-style and allow-discrete; an older browser shows and hides at once. Reduced motion is zeroed in tokens.css. */
+.modal-scrim:not([hidden]) {
+  transition: opacity var(--duration-slow) var(--ease-out), translate var(--duration-slow) var(--ease-out);
+}
+
+@starting-style {
+  .modal-scrim:not([hidden]) {
+    opacity: 0;
+    translate: none;
+  }
+}
+
+.modal-scrim[hidden] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-in), display var(--duration-fast) allow-discrete;
+}
+
 /* ===== css/components/multiselect.css ===== */
 /* Hope DS: css/components/multiselect.css
    Figma: Core, Multiselect (set 2738:195: Size Medium|Small, Value Empty|Filled, State Default|Hover|Focus|Error|Disabled|Open)
@@ -3911,9 +4325,14 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
                </div>
              </div>
            </fieldset>
+           <p class="multiselect__empty" role="status" hidden>No results found.</p>     (only with search)
          </div>
        </div>
        <p class="field__help" id="ms-help">Helper text</p>
+     </div>
+   Search (optional), as the first child of the panel:
+     <div class="multiselect__search field__control">
+       <input type="search" class="input input--sm" data-multiselect-search aria-label="Search" placeholder="Search">
      </div>
    The panel is inside .field__control (which is position: relative), so its width is the control width without any script.
    Small: add .multiselect__trigger--sm. Error: aria-invalid="true" on the trigger. Disabled: the disabled attribute on the
@@ -4069,6 +4488,8 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
 }
 
 .multiselect__option .checkbox {
+  position: static;  /* the label covers the row, also on touch screens (checkbox.css) */
+  min-height: 0;     /* the row already gives the 44px */
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -4091,6 +4512,47 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
 .multiselect__option:has(.checkbox__input:disabled) .checkbox__label {
   color: var(--color-text-disabled-default);
   cursor: not-allowed;
+}
+
+/* ----------------------------------------------------------
+   SEARCH (Figma Multiselect panel, Search=On and NoResults)
+   A Small Input with the magnifier as .field__icon, above the actions. .multiselect__empty replaces the rows when nothing
+   matches; the actions are then disabled. js/multiselect.js filters.
+   ---------------------------------------------------------- */
+.multiselect__search {
+  padding: var(--space-4) var(--space-4) var(--space-none);
+}
+
+.multiselect__empty {
+  margin: 0;
+  padding: var(--space-4);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-160);
+  color: var(--color-text-2);
+}
+
+.multiselect__option[hidden],
+.multiselect__empty[hidden],
+.multiselect__list[hidden] {
+  display: none;
+}
+
+.multiselect__actions .link:disabled {
+  color: var(--color-text-disabled-default);
+  cursor: not-allowed;
+}
+
+/* Touch screens: "Select all" and "Clear" get a 44px high target without moving. */
+@media (pointer: coarse) {
+  .multiselect__actions .link {
+    position: relative;
+  }
+
+  .multiselect__actions .link::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--space-3) * -1) 0;
+  }
 }
 
 /* ----------------------------------------------------------
@@ -4121,6 +4583,25 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   .multiselect__list::-webkit-scrollbar-thumb {
     background-color: CanvasText;
   }
+}
+
+/* Motion (ART-DIRECTION 8): enters in duration-slow with a fade and a 4px rise, leaves in duration-fast with a fade. CSS only:
+   @starting-style and allow-discrete; an older browser shows and hides at once. Reduced motion is zeroed in tokens.css. */
+.multiselect__panel:not([hidden]) {
+  transition: opacity var(--duration-slow) var(--ease-out), translate var(--duration-slow) var(--ease-out);
+}
+
+@starting-style {
+  .multiselect__panel:not([hidden]) {
+    opacity: 0;
+    translate: 0 var(--space-1);
+  }
+}
+
+.multiselect__panel[hidden] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-in), display var(--duration-fast) allow-discrete;
 }
 
 /* ===== css/components/pagination.css ===== */
@@ -4324,6 +4805,25 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   .popover {
     border-color: CanvasText;
   }
+}
+
+/* Motion (ART-DIRECTION 8): enters in duration-slow with a fade and a 4px rise, leaves in duration-fast with a fade. CSS only:
+   @starting-style and allow-discrete; an older browser shows and hides at once. Reduced motion is zeroed in tokens.css. */
+.popover:not([hidden]) {
+  transition: opacity var(--duration-slow) var(--ease-out), translate var(--duration-slow) var(--ease-out);
+}
+
+@starting-style {
+  .popover:not([hidden]) {
+    opacity: 0;
+    translate: 0 var(--space-1);
+  }
+}
+
+.popover[hidden] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-in), display var(--duration-fast) allow-discrete;
 }
 
 /* ===== css/components/progress.css ===== */
@@ -4571,6 +5071,54 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   }
 }
 
+/* Touch screens (pointer: coarse): the row is at least 44px high (Size/control-md, WCAG 2.5.5) and all of it is the click
+   target. With a mouse the row keeps the Figma height. */
+@media (pointer: coarse) {
+  .radio {
+    position: relative;
+    align-content: center;
+    min-height: var(--size-control-md);
+  }
+
+  .radio__label::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .radio__input {
+    z-index: 1;
+  }
+}
+
+/* Motion: the mark fades and grows in; the box gives while pressed. */
+.radio__input {
+  transition:
+    background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
+}
+
+.radio__input::after {
+  scale: 0.6;
+  transition: opacity var(--duration-normal) var(--ease-out), scale var(--duration-normal) var(--ease-out);
+}
+
+.radio__input:checked::after {
+  scale: 1;
+}
+
+.radio:active .radio__input:not(:disabled) {
+  scale: 0.92;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radio__input::after,
+  .radio:active .radio__input:not(:disabled) {
+    scale: 1;
+  }
+}
+
 /* ===== css/components/select.css ===== */
 /* Hope DS: css/components/select.css
    Figma: Core, Select (the closed trigger). The box, the states and the label are in field.css.
@@ -4621,6 +5169,71 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   padding: 0;
   border: 0;
   border-top: var(--border-width-normal) solid var(--color-border);
+}
+
+/* ===== css/components/settings-row.css ===== */
+/* Hope DS: css/components/settings-row.css
+   Figma: Core, Settings row (Tone Default|Destructive), page "Settings row". A surface with a title and a description on the
+   left and one action on the right. The Destructive tone differs only in the action, a Destructive Button.
+   Edit this file, then run: npm run css:build.
+
+   Markup contract (docs/components/settings-row.html):
+     <div class="settings-row">
+       <div class="settings-row__text">
+         <h3 class="settings-row__title">Answers</h3>
+         <p class="settings-row__description">Erases the answer history.</p>
+       </div>
+       <button type="button" class="btn btn--secondary btn--sm">Export</button>     (or btn--destructive)
+     </div>
+   The action moves under the text when the row is too narrow. */
+
+.settings-row {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-6);
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  border: var(--border-width-normal) solid transparent;
+  border-radius: var(--radius-lg);
+}
+
+.settings-row__text {
+  display: flex;
+  flex: 1 1 calc(var(--space-16) * 3);
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.settings-row__title {
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-140);
+  color: var(--color-text-1);
+}
+
+.settings-row__description {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  color: var(--color-text-2);
+}
+
+.settings-row > .btn {
+  flex: none;
+  width: auto;
+}
+
+@media (forced-colors: active) {
+  .settings-row {
+    border-color: CanvasText;
+  }
 }
 
 /* ===== css/components/sidebar.css ===== */
@@ -5054,6 +5667,76 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   }
 }
 
+/* ===== css/components/stat-card.css ===== */
+/* Hope DS: css/components/stat-card.css
+   Figma: Core, Stat card, page "Stat card". One indicator: label with an icon at the end, large value, hint.
+   Flat: no border, no shadow (GOVERNANCE 12.8). Not clickable. Edit this file, then run: npm run css:build.
+
+   Markup contract (docs/components/stat-card.html):
+     <div class="stat-card">
+       <p class="stat-card__label">Accuracy<svg class="icon stat-card__icon" aria-hidden="true">...</svg></p>   (icon optional)
+       <p class="stat-card__value">72%</p>
+       <p class="stat-card__hint">Last 30 days</p>
+     </div> */
+
+.stat-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-6);
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  border: var(--border-width-normal) solid transparent;
+  border-radius: var(--radius-md);
+}
+
+.stat-card__label {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  color: var(--color-text-2);
+}
+
+/* 24px icon, centered on the first line of a label that wraps. */
+.stat-card__icon {
+  flex: none;
+  width: var(--space-6);
+  height: var(--space-6);
+  margin-block: calc((var(--fs-body-sm) * var(--lh-160) - var(--space-6)) / 2);
+  color: var(--icon-color-default);
+}
+
+.stat-card__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-120);
+  color: var(--color-text-1);
+  overflow-wrap: anywhere;
+}
+
+.stat-card__hint {
+  margin: 0;
+  font-size: var(--fs-body-xs);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  color: var(--color-text-3);
+}
+
+@media (forced-colors: active) {
+  .stat-card {
+    border-color: CanvasText;
+  }
+}
+
 /* ===== css/components/switch.css ===== */
 /* Hope DS: css/components/switch.css
    Figma: Core, Switch (Checked Off|On, State Default|Hover|Focus|Disabled). There is no Error: a switch is not validated.
@@ -5203,6 +5886,44 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   }
   .switch__input:disabled::after {
     background-color: GrayText;
+  }
+}
+
+/* Touch screens (pointer: coarse): the row is at least 44px high (Size/control-md, WCAG 2.5.5) and all of it is the click
+   target. With a mouse the row keeps the Figma height. */
+@media (pointer: coarse) {
+  .switch {
+    position: relative;
+    align-content: center;
+    min-height: var(--size-control-md);
+  }
+
+  .switch__label::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .switch__input {
+    z-index: 1;
+  }
+}
+
+/* Motion: the thumb slides (above); the track gives while pressed. */
+.switch__input {
+  transition:
+    background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
+}
+
+.switch:active .switch__input:not(:disabled) {
+  scale: 0.96;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch:active .switch__input:not(:disabled) {
+    scale: 1;
   }
 }
 
@@ -5438,6 +6159,13 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   }
   .tab[aria-disabled="true"][aria-selected="true"] {
     border-bottom-color: GrayText;
+  }
+}
+
+/* Touch screens: 44px (Size/control-md, WCAG 2.5.5); Figma draws 40. */
+@media (pointer: coarse) {
+  .tab {
+    height: var(--size-control-md);
   }
 }
 
@@ -5705,6 +6433,25 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   }
 }
 
+/* Motion (ART-DIRECTION 8): enters in duration-slow with a fade and a 4px rise, leaves in duration-fast with a fade. CSS only:
+   @starting-style and allow-discrete; an older browser shows and hides at once. Reduced motion is zeroed in tokens.css. */
+.toast:not([hidden]) {
+  transition: opacity var(--duration-slow) var(--ease-out), translate var(--duration-slow) var(--ease-out);
+}
+
+@starting-style {
+  .toast:not([hidden]) {
+    opacity: 0;
+    translate: 0 var(--space-1);
+  }
+}
+
+.toast[hidden] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-in), display var(--duration-fast) allow-discrete;
+}
+
 /* ===== css/components/tooltip.css ===== */
 /* Hope DS: css/components/tooltip.css
    Figma: Core, Tooltip (Placement Top|Bottom|Left|Right). Text only; no link, button or long content (that is a Popover).
@@ -5853,4 +6600,23 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   .tooltip__bubble {
     color: Canvas;
   }
+}
+
+/* Motion (ART-DIRECTION 8): enters in duration-slow with a fade and a 4px rise, leaves in duration-fast with a fade. CSS only:
+   @starting-style and allow-discrete; an older browser shows and hides at once. Reduced motion is zeroed in tokens.css. */
+.tooltip:not([hidden]) {
+  transition: opacity var(--duration-slow) var(--ease-out), translate var(--duration-slow) var(--ease-out);
+}
+
+@starting-style {
+  .tooltip:not([hidden]) {
+    opacity: 0;
+    translate: 0 var(--space-1);
+  }
+}
+
+.tooltip[hidden] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-in), display var(--duration-fast) allow-discrete;
 }

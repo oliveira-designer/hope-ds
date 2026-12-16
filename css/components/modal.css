@@ -67,6 +67,13 @@
   display: none;
 }
 
+/* Large (code only, not in Figma yet): 768 wide and as tall as the screen allows, for long content such as a filter tree.
+   The body scrolls; header and footer stay. */
+.modal.modal--large {
+  width: min(calc(var(--space-32) * 6), calc(100% - 2 * var(--space-4)));  /* 768 */
+  height: calc(100dvh - 2 * var(--space-4));
+}
+
 /* The dialog gets the focus when it has nothing focusable: no ring on the panel itself. */
 .modal:focus {
   outline: none;
@@ -186,4 +193,42 @@
     forced-color-adjust: none;
     color: ButtonText;
   }
+}
+
+/* Motion (ART-DIRECTION 8): enters in duration-slow with a fade and a 4px rise, leaves in duration-fast with a fade. CSS only:
+   @starting-style and allow-discrete; an older browser shows and hides at once. Reduced motion is zeroed in tokens.css. */
+.modal:not([hidden]) {
+  transition: opacity var(--duration-slow) var(--ease-out), translate var(--duration-slow) var(--ease-out);
+}
+
+@starting-style {
+  .modal:not([hidden]) {
+    opacity: 0;
+    translate: 0 var(--space-1);
+  }
+}
+
+.modal[hidden] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-in), display var(--duration-fast) allow-discrete;
+}
+
+/* Motion (ART-DIRECTION 8): enters in duration-slow with a fade and a 4px rise, leaves in duration-fast with a fade. CSS only:
+   @starting-style and allow-discrete; an older browser shows and hides at once. Reduced motion is zeroed in tokens.css. */
+.modal-scrim:not([hidden]) {
+  transition: opacity var(--duration-slow) var(--ease-out), translate var(--duration-slow) var(--ease-out);
+}
+
+@starting-style {
+  .modal-scrim:not([hidden]) {
+    opacity: 0;
+    translate: none;
+  }
+}
+
+.modal-scrim[hidden] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-in), display var(--duration-fast) allow-discrete;
 }

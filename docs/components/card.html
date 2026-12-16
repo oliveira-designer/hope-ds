@@ -118,6 +118,7 @@
               <a class="docs-ds-nav__link" href="../components/pagination.html">Pagination</a>
               <a class="docs-ds-nav__link" href="../components/menu.html">Menu</a>
               <a class="docs-ds-nav__link" href="../components/sidebar.html">Sidebar</a>
+              <a class="docs-ds-nav__link" href="../components/action-bar.html">Action bar</a>
             </div>
             <div class="docs-ds-nav__group">
               <p class="docs-ds-nav__label text-label">Overlays and data</p>
@@ -130,6 +131,8 @@
               <a class="docs-ds-nav__link" href="../components/tag.html">Tag</a>
               <a class="docs-ds-nav__link" href="../components/accordion.html">Accordion</a>
               <a class="docs-ds-nav__link" href="../components/chart.html">Chart</a>
+              <a class="docs-ds-nav__link" href="../components/stat-card.html">Stat card</a>
+              <a class="docs-ds-nav__link" href="../components/settings-row.html">Settings row</a>
             </div>
             <div class="docs-ds-nav__group">
               <p class="docs-ds-nav__label text-label">Primitives</p>
@@ -191,43 +194,38 @@
             <h2 class="text-body-xs-semibold text-tertiary" id="variants-title">Variants and tokens</h2>
             <div class="data-table" role="region" aria-labelledby="card-variants-caption" tabindex="0">
   <table class="data-table__grid">
-    <caption class="data-table__caption" id="card-variants-caption">Card variants, the CSS class of each and the tokens its rule uses</caption>
+    <caption class="data-table__caption" id="card-variants-caption">Card variants, the CSS class of each and the tokens it uses</caption>
     <thead>
       <tr>
         <th scope="col" class="data-table__head-cell">Variant</th>
         <th scope="col" class="data-table__head-cell">Class</th>
-        <th scope="col" class="data-table__head-cell">Tokens</th>
+        <th scope="col" class="data-table__head-cell">Fill</th>
+        <th scope="col" class="data-table__head-cell">Text</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <th scope="row" class="data-table__row-header">Default, md</th>
         <td class="data-table__cell"><code>.card</code></td>
-        <td class="data-table__cell"><code>--gap-element</code> <code>--space-6</code> <code>--color-bg</code> <code>--border-width-normal</code> <code>--radius-lg</code> <code>--color-text-1</code> <code>--font-body</code></td>
+        <td class="data-table__cell"><code>--color-bg</code><span class="docs-token__note">Background/Default/Default</span></td>
+        <td class="data-table__cell"><code>--color-text-1</code></td>
       </tr>
       <tr>
         <th scope="row" class="data-table__row-header">Alt, md</th>
-        <td class="data-table__cell"><code>.card--alt</code></td>
+        <td class="data-table__cell"><code>.card--alt, .card--gray</code></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
-      </tr>
-      <tr>
-        <th scope="row" class="data-table__row-header">Gray, md</th>
-        <td class="data-table__cell"><code>.card--gray</code></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
       </tr>
       <tr>
         <th scope="row" class="data-table__row-header">Default, sm</th>
         <td class="data-table__cell"><code>.card--sm</code></td>
-        <td class="data-table__cell"><code>--space-4</code> <code>--radius-md</code></td>
-      </tr>
-      <tr>
-        <th scope="row" class="data-table__row-header">Alt, sm</th>
-        <td class="data-table__cell"><code>.card--alt.card--sm</code></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">Gray, sm</th>
-        <td class="data-table__cell"><code>.card--gray.card--sm</code></td>
+        <th scope="row" class="data-table__row-header">Alt, sm</th>
+        <td class="data-table__cell"><code>.card--alt, .card--gray</code></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
       </tr>
     </tbody>

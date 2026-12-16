@@ -118,6 +118,7 @@
               <a class="docs-ds-nav__link" href="../components/pagination.html">Pagination</a>
               <a class="docs-ds-nav__link" href="../components/menu.html">Menu</a>
               <a class="docs-ds-nav__link" href="../components/sidebar.html">Sidebar</a>
+              <a class="docs-ds-nav__link" href="../components/action-bar.html">Action bar</a>
             </div>
             <div class="docs-ds-nav__group">
               <p class="docs-ds-nav__label text-label">Overlays and data</p>
@@ -130,6 +131,8 @@
               <a class="docs-ds-nav__link" href="../components/tag.html">Tag</a>
               <a class="docs-ds-nav__link" href="../components/accordion.html">Accordion</a>
               <a class="docs-ds-nav__link" href="../components/chart.html">Chart</a>
+              <a class="docs-ds-nav__link" href="../components/stat-card.html">Stat card</a>
+              <a class="docs-ds-nav__link" href="../components/settings-row.html">Settings row</a>
             </div>
             <div class="docs-ds-nav__group">
               <p class="docs-ds-nav__label text-label">Primitives</p>
@@ -188,6 +191,14 @@
                       <a class="alert__action" href="#example">Action</a>
                     </div>
                     <button type="button" class="alert__dismiss" aria-label="Dismiss"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+                  </div>
+                  <div class="alert alert--info" role="status">
+                    <span class="alert__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg></span>
+                    <div class="alert__content">
+                      <p class="alert__title">Session in progress</p>
+                      <p class="alert__description">You stopped at question 12.</p>
+                      <div class="alert__actions"><button type="button" class="alert__action">Continue</button><button type="button" class="alert__action">Discard</button></div>
+                    </div>
                   </div><!-- demo:end -->
               </div>
             </div>
@@ -228,6 +239,14 @@
     &lt;a class=&quot;alert__action&quot; href=&quot;#example&quot;&gt;Action&lt;/a&gt;
   &lt;/div&gt;
   &lt;button type=&quot;button&quot; class=&quot;alert__dismiss&quot; aria-label=&quot;Dismiss&quot;&gt;&lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;alert alert--info&quot; role=&quot;status&quot;&gt;
+  &lt;span class=&quot;alert__icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+  &lt;div class=&quot;alert__content&quot;&gt;
+    &lt;p class=&quot;alert__title&quot;&gt;Session in progress&lt;/p&gt;
+    &lt;p class=&quot;alert__description&quot;&gt;You stopped at question 12.&lt;/p&gt;
+    &lt;div class=&quot;alert__actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;alert__action&quot;&gt;Continue&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;alert__action&quot;&gt;Discard&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</pre>
             </details>
           </section>
@@ -253,22 +272,27 @@
       <tr>
         <th scope="row" class="data-table__row-header">Info</th>
         <td class="data-table__cell"><code>.alert.alert--info</code></td>
-        <td class="data-table__cell"><code>--color-bg-info-secondary</code> <code>--color-border-info-default</code> <code>--icon-color-info</code></td>
+        <td class="data-table__cell"><code>--color-bg-info-secondary</code> <code>--icon-color-info</code></td>
       </tr>
       <tr>
         <th scope="row" class="data-table__row-header">Success</th>
         <td class="data-table__cell"><code>.alert.alert--success</code></td>
-        <td class="data-table__cell"><code>--color-bg-positive-secondary</code> <code>--color-border-positive-default</code> <code>--icon-color-positive</code></td>
+        <td class="data-table__cell"><code>--color-bg-positive-secondary</code> <code>--icon-color-positive</code></td>
       </tr>
       <tr>
         <th scope="row" class="data-table__row-header">Warning</th>
         <td class="data-table__cell"><code>.alert.alert--warning</code></td>
-        <td class="data-table__cell"><code>--color-bg-warning-secondary</code> <code>--color-border-warning-default</code> <code>--icon-color-warning</code></td>
+        <td class="data-table__cell"><code>--color-bg-warning-secondary</code> <code>--icon-color-warning</code></td>
       </tr>
       <tr>
         <th scope="row" class="data-table__row-header">Error</th>
         <td class="data-table__cell"><code>.alert.alert--error</code></td>
-        <td class="data-table__cell"><code>--color-bg-danger-secondary</code> <code>--color-border-danger-default</code> <code>--icon-color-danger</code></td>
+        <td class="data-table__cell"><code>--color-bg-danger-secondary</code> <code>--icon-color-danger</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Alert</th>
+        <td class="data-table__cell"><code>.alert__action</code></td>
+        <td class="data-table__cell"><code>--fw-semibold</code> <code>--color-text-1</code> <code>--duration-normal</code> <code>--ease-out</code></td>
       </tr>
     </tbody>
   </table>

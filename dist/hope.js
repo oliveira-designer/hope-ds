@@ -1,4 +1,4 @@
-/*! Hope Design System v2.31.0 (@renanmoura/hope-css) · hope.js */
+/*! Hope Design System v2.32.0 (@renanmoura/hope-css) · hope.js */
 /* ===== js/position.js ===== */
 /* Hope DS: js/position.js
    One small positioner shared by the Menu, the Popover, the Breadcrumb Ellipsis panel and (in the docs demos) the Tooltip. It places an
@@ -781,12 +781,17 @@
      - the summary text in the trigger (.multiselect__value) and the data-empty attribute on the trigger;
      - "Select all" and "Clear" (data-multiselect-action="all|clear");
      - ArrowDown on the trigger: opens the panel and moves the focus to the first option;
-     - the bubbling event hope:multiselect-change.
+     - the bubbling event hope:multiselect-change;
+     - optional search (input[data-multiselect-search]): filters by every typed word, ignoring case and accents. While there
+       is text, the two actions act on the results only ("Select results", "Clear results"); Enter picks the only result;
+       ArrowDown goes to the first one. Opening the panel clears the search and focuses it.
 
    Root attributes (all optional, English defaults):
      data-placeholder   text when nothing is chosen                         default "Select options"
      data-all-label     text when every option is chosen                    default "All selected"
      data-many-label    text for two or more chosen, {n} is the count       default "{n} selected"
+     data-all-results-label     first action while searching                default "Select results"
+     data-clear-results-label   second action while searching               default "Clear results"
    One chosen option shows its own label. The options are real <input type="checkbox" name value>, so a form submits them natively.
 
    Event: hope:multiselect-change, dispatched on the root after a change (a click on an option, Select all, Clear), it bubbles.
@@ -818,6 +823,42 @@
 
     function checkedInputs() {
       return inputs().filter(function (input) { return input.checked; });
+    }
+
+    var search = panel.querySelector('[data-multiselect-search]');
+    var list = panel.querySelector('.multiselect__list');
+    var empty = panel.querySelector('.multiselect__empty');
+    var actions = Array.prototype.slice.call(panel.querySelectorAll('[data-multiselect-action]'));
+    var actionText = actions.map(function (button) { return button.textContent; });
+
+    function plain(text) {
+      return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    function optionOf(input) {
+      return input.closest('.multiselect__option') || input.parentNode;
+    }
+
+    function visibleInputs() {
+      return inputs().filter(function (input) { return !optionOf(input).hidden; });
+    }
+
+    function filter() {
+      var words = plain(search.value).split(/\s+/).filter(Boolean);
+      inputs().forEach(function (input) {
+        var text = plain(labelOf(input));
+        optionOf(input).hidden = !words.every(function (word) { return text.indexOf(word) !== -1; });
+      });
+      var none = visibleInputs().length === 0;
+      if (list) list.hidden = none;
+      if (empty) empty.hidden = !none;
+      actions.forEach(function (button, i) {
+        var all = button.getAttribute('data-multiselect-action') === 'all';
+        var label = all ? root.getAttribute('data-all-results-label') || 'Select results'
+                        : root.getAttribute('data-clear-results-label') || 'Clear results';
+        button.textContent = words.length ? label : actionText[i];
+        button.disabled = none;
+      });
     }
 
     // Writes the summary and data-empty from the checkboxes. It is the only place the text is built.
@@ -852,7 +893,7 @@
       if (!button || !panel.contains(button)) return;
       var checked = button.getAttribute('data-multiselect-action') === 'all';
       var changed = false;
-      inputs().forEach(function (input) {
+      (search ? visibleInputs() : inputs()).forEach(function (input) {
         if (input.disabled || input.checked === checked) return;
         input.checked = checked;
         changed = true;
@@ -865,9 +906,30 @@
       if (e.key !== 'ArrowDown' || trigger.disabled) return;
       e.preventDefault();
       if (trigger.getAttribute('aria-expanded') !== 'true') trigger.click();
-      var first = inputs().filter(function (input) { return !input.disabled; })[0];
+      var first = search || inputs().filter(function (input) { return !input.disabled; })[0];
       if (first && trigger.getAttribute('aria-expanded') === 'true') first.focus();
     });
+
+    if (search) {
+      search.addEventListener('input', filter);
+      search.addEventListener('keydown', function (e) {
+        var found = visibleInputs().filter(function (input) { return !input.disabled; });
+        if (e.key === 'ArrowDown' && found[0]) {
+          e.preventDefault();
+          found[0].focus();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();  // never submit the surrounding form from the search box
+          if (found.length === 1) found[0].click();
+        }
+      });
+      // popover.js toggles the panel on the trigger click, before this listener runs.
+      trigger.addEventListener('click', function () {
+        if (trigger.getAttribute('aria-expanded') !== 'true') return;
+        search.value = '';
+        filter();
+        search.focus();
+      });
+    }
 
     update();
   }
@@ -1208,4 +1270,82 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-tooltip-trigger][aria-describedby]'), init);
 
   window.HopeTooltip = { SHOW_DELAY_MS: SHOW_DELAY_MS, HIDE_DELAY_MS: HIDE_DELAY_MS };
+})();
+
+/* ===== js/action-bar.js ===== */
+/* Hope DS: js/action-bar.js
+   Progressive behavior for css/components/action-bar.css. For each [data-action-bar] that is fixed, it publishes the space the
+   bar takes at the bottom of the viewport as --action-bar-height on <html> (height plus its distance from the edge), so
+   .action-bar-space can reserve it. A group with .action-bar__actions--scroll starts at its end, where the main action is.
+   Without this script the bar still works; only the reserved space is missing. */
+(function () {
+  'use strict';
+
+  var bar = document.querySelector('[data-action-bar]:not(.action-bar--static)');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-action-bar] .action-bar__actions--scroll'), function (group) {
+    group.scrollLeft = group.scrollWidth;
+  });
+  if (!bar) return;
+
+  function publish() {
+    var bottom = parseFloat(getComputedStyle(bar).bottom) || 0;
+    document.documentElement.style.setProperty('--action-bar-height', (bar.offsetHeight + bottom) + 'px');
+  }
+
+  publish();
+  if (window.ResizeObserver) new ResizeObserver(publish).observe(bar);
+  window.addEventListener('resize', publish);
+})();
+
+/* ===== js/line-chart.js ===== */
+/* Hope DS: js/line-chart.js
+   Draws the plot of css/components/line-chart.css from the data-value of each item of .line-chart__labels, for every
+   [data-line-chart]. The plot is decorative (aria-hidden); the list keeps the values readable without this script.
+   An item with no data-value is a period with no data: it has no dot and breaks the line. */
+(function () {
+  'use strict';
+
+  var NS = 'http://www.w3.org/2000/svg';
+
+  function el(name, attrs) {
+    var node = document.createElementNS(NS, name);
+    Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+    return node;
+  }
+
+  function init(root) {
+    var list = root.querySelector('.line-chart__labels');
+    if (!list || root.querySelector('.line-chart__plot')) return;
+    var items = list.children;
+    var plot = document.createElement('div');
+    plot.className = 'line-chart__plot';
+    plot.setAttribute('aria-hidden', 'true');
+    var svg = el('svg', { viewBox: '0 0 100 100', preserveAspectRatio: 'none' });
+    [0, 50, 100].forEach(function (y) { svg.appendChild(el('line', { 'class': 'line-chart__grid', x1: 0, x2: 100, y1: y, y2: y })); });
+    plot.appendChild(svg);
+
+    var segment = [];
+    function flush() {
+      if (segment.length > 1) svg.appendChild(el('polyline', { 'class': 'line-chart__line', points: segment.join(' ') }));
+      segment = [];
+    }
+
+    Array.prototype.forEach.call(items, function (item, i) {
+      var raw = item.getAttribute('data-value');
+      var value = raw === null || raw === '' ? NaN : Number(raw);
+      if (!isFinite(value)) { flush(); return; }
+      value = Math.max(0, Math.min(100, value));
+      var x = ((i + 0.5) / items.length) * 100;
+      segment.push(x + ',' + (100 - value));
+      var dot = document.createElement('span');
+      dot.className = 'line-chart__dot';
+      dot.style.left = x + '%';
+      dot.style.bottom = value + '%';
+      plot.appendChild(dot);
+    });
+    flush();
+    root.insertBefore(plot, list);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-line-chart]'), init);
 })();

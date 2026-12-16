@@ -30,7 +30,7 @@
   width: 100%;
   max-width: 640px;
   padding: calc(var(--space-6) - var(--border-width-normal)); /* D-23: the 1px border is inside the 640 and the content stays 592 wide, as in Figma */
-  border: var(--border-normal);
+  border: var(--border-width-normal) solid transparent; /* flat: no visible edge, same box (GOVERNANCE 12.8, Figma Chart) */
   border-radius: var(--radius-md);
   background-color: var(--color-bg);
   font-family: var(--font-body);
@@ -92,4 +92,10 @@
   line-height: var(--lh-160);
   letter-spacing: var(--ls-normal);
   color: var(--color-text-3);
+}
+
+@media (forced-colors: active) {
+  .chart {
+    border-color: CanvasText;
+  }
 }

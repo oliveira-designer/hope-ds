@@ -125,3 +125,10 @@
     border-bottom-color: GrayText;
   }
 }
+
+/* Touch screens: 44px (Size/control-md, WCAG 2.5.5); Figma draws 40. */
+@media (pointer: coarse) {
+  .tab {
+    height: var(--size-control-md);
+  }
+}

@@ -118,6 +118,7 @@
               <a class="docs-ds-nav__link" href="../components/pagination.html">Pagination</a>
               <a class="docs-ds-nav__link" href="../components/menu.html">Menu</a>
               <a class="docs-ds-nav__link" href="../components/sidebar.html">Sidebar</a>
+              <a class="docs-ds-nav__link" href="../components/action-bar.html">Action bar</a>
             </div>
             <div class="docs-ds-nav__group">
               <p class="docs-ds-nav__label text-label">Overlays and data</p>
@@ -130,6 +131,8 @@
               <a class="docs-ds-nav__link" href="../components/tag.html">Tag</a>
               <a class="docs-ds-nav__link" href="../components/accordion.html">Accordion</a>
               <a class="docs-ds-nav__link" href="../components/chart.html">Chart</a>
+              <a class="docs-ds-nav__link" href="../components/stat-card.html">Stat card</a>
+              <a class="docs-ds-nav__link" href="../components/settings-row.html">Settings row</a>
             </div>
             <div class="docs-ds-nav__group">
               <p class="docs-ds-nav__label text-label">Primitives</p>
@@ -155,6 +158,15 @@
               <div class="docs-ds-preview">
                 <!-- demo:start --><button type="button" class="btn btn--secondary" data-modal-open="modal-demo">Open modal</button>
                   <button type="button" class="btn btn--secondary" data-modal-open="modal-demo-destructive">Open destructive modal</button>
+                  <button type="button" class="btn btn--secondary" data-modal-open="modal-demo-large">Open large modal</button>
+                  <div class="modal modal--large" role="dialog" aria-modal="true" id="modal-demo-large" aria-labelledby="modal-demo-large-title" hidden>
+                    <div class="modal__header">
+                      <h2 class="modal__title" id="modal-demo-large-title">Choose topics</h2>
+                      <button type="button" class="modal__close" aria-label="Close" data-modal-close><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+                    </div>
+                    <div class="modal__body"><p>Long content, such as a filter tree.</p></div>
+                    <div class="modal__footer"><button type="button" class="btn btn--primary" data-modal-close>Apply</button></div>
+                  </div>
                   <div class="modal" role="dialog" aria-modal="true" id="modal-demo" aria-labelledby="modal-demo-title" aria-describedby="modal-demo-body" hidden>
                     <div class="modal__header">
                       <h2 class="modal__title" id="modal-demo-title">Publish changes?</h2>
@@ -187,6 +199,15 @@
               <summary>HTML</summary>
 <pre class="docs-ds-code__block">&lt;button type=&quot;button&quot; class=&quot;btn btn--secondary&quot; data-modal-open=&quot;modal-demo&quot;&gt;Open modal&lt;/button&gt;
 &lt;button type=&quot;button&quot; class=&quot;btn btn--secondary&quot; data-modal-open=&quot;modal-demo-destructive&quot;&gt;Open destructive modal&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn btn--secondary&quot; data-modal-open=&quot;modal-demo-large&quot;&gt;Open large modal&lt;/button&gt;
+&lt;div class=&quot;modal modal--large&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; id=&quot;modal-demo-large&quot; aria-labelledby=&quot;modal-demo-large-title&quot; hidden&gt;
+  &lt;div class=&quot;modal__header&quot;&gt;
+    &lt;h2 class=&quot;modal__title&quot; id=&quot;modal-demo-large-title&quot;&gt;Choose topics&lt;/h2&gt;
+    &lt;button type=&quot;button&quot; class=&quot;modal__close&quot; aria-label=&quot;Close&quot; data-modal-close&gt;&lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;modal__body&quot;&gt;&lt;p&gt;Long content, such as a filter tree.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;modal__footer&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn--primary&quot; data-modal-close&gt;Apply&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
 &lt;div class=&quot;modal&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; id=&quot;modal-demo&quot; aria-labelledby=&quot;modal-demo-title&quot; aria-describedby=&quot;modal-demo-body&quot; hidden&gt;
   &lt;div class=&quot;modal__header&quot;&gt;
     &lt;h2 class=&quot;modal__title&quot; id=&quot;modal-demo-title&quot;&gt;Publish changes?&lt;/h2&gt;
@@ -228,7 +249,7 @@
 
           <section class="docs-ds-section" id="anatomy" aria-labelledby="anatomy-title">
             <h2 class="text-body-xs-semibold text-tertiary" id="anatomy-title">Anatomy</h2>
-            <ul class="docs-ds-list"><li>Scrim: a full-screen layer behind the panel (--color-bg-scrim). A click on it does not close the Modal.</li><li>Panel: the dialog, 480 wide, centered, with a border, a radius of 16 and Shadow/lg.</li><li>Header: the title (Heading/H3) and the close button with a 20px X icon. The X follows the Icon Button Ghost behavior.</li><li>Body: the supporting text (Body/Regular/body-sm, Text/Default/Secondary).</li><li>Footer (optional): right aligned, a Secondary and a Primary (or Destructive) Button.</li></ul>
+            <ul class="docs-ds-list"><li>Scrim: a full-screen layer behind the panel (--color-bg-scrim). A click on it does not close the Modal.</li><li>Panel: the dialog, 480 wide, centered, with a border, a radius of 16 and Shadow/lg.</li><li>Header: the title (Heading/H3) and the close button with a 20px X icon. The X follows the Icon Button Ghost behavior.</li><li>Body: the supporting text (Body/Regular/body-sm, Text/Default/Secondary).</li><li>Footer (optional): right aligned, a Secondary and a Primary (or Destructive) Button.</li><li>Large (code only): .modal--large is 768 wide and as tall as the screen allows; the body scrolls.</li></ul>
           </section>
 
           <section class="docs-ds-section" id="states" aria-labelledby="states-title">
@@ -326,6 +347,11 @@
         <th scope="row" class="data-table__row-header"><code>.modal</code></th>
         <td class="data-table__cell">The dialog panel: 480 wide, border, radius, shadow, layer 200.</td>
         <td class="data-table__cell"><code>--z-modal</code> <code>--space-4</code> <code>--space-6</code> <code>--font-body</code> <code>--color-bg</code> <code>--border-width-normal</code> <code>--radius-lg</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.modal--large</code></th>
+        <td class="data-table__cell"></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
       </tr>
       <tr>
         <th scope="row" class="data-table__row-header"><code>.modal__header</code></th>

@@ -1,5 +1,5 @@
 ---
-version: v2.31.0
+version: v2.32.0
 name: Hope
 description: >
   Design system pessoal de Renan Moura. Tradução técnica do Brandbook V2.2
@@ -293,7 +293,7 @@ motion:
   ease-out: cubic-bezier(0.16, 1, 0.3, 1)
   ease-in: cubic-bezier(0.7, 0, 0.84, 0)
   ease-in-out: cubic-bezier(0.65, 0, 0.35, 1)
-  ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1)
+  ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1)  # obsoleto: não usar; sai na próxima MAJOR
 
   # --- Transition presets (combinações canônicas) ---
   transition-hover: color 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms cubic-bezier(0.16, 1, 0.3, 1)
@@ -567,18 +567,17 @@ A paleta é organizada em quatro famílias nomeadas. Cada cor tem papel — não
 - **Sombra (#3D3D45):** texto secundário, body
 - **Tinta (#0D0D0F):** texto principal, títulos
 
-**Funcionais** — as cinco senshi (referência camada a animes 90s).
+**Funcionais** — as senshi (referência camada a animes 90s).
 
 - **Folha Navalha (#4A9F6B):** sucesso, confirmação
 - **Choque do Trovão (#F5C842, igual ao Solar):** atenção, alerta. Desde 13/11/2026 a senshi de atenção é o Solar (antes #E89A3D, depois #C47A1F). O laranja #C47A1F segue só como primitivo `Functional/warning`, cor de status da marca, e não é mais a cor dos componentes Warning
 - **Marte (#B83434):** erro, crítico
 - **Saturno (#634590):** informação, contexto
-- **Lua (#F5A8C0):** celebração, marcos. Uso raro — quando aparece, significa algo
 
 ### Regras de aplicação
 
+- Aplicações de produto usam `--color-bg-alt` como fundo, com cards e campos em `--color-bg` por cima. Páginas de apresentação (portfólio, documentação) usam `--color-bg`.
 - Texto em corpo deve sempre garantir contraste WCAG AA mínimo (4.5:1)
-- **Lua nunca como cor de texto** — apenas fundo de badges ou destaques
 - Solar e Âncora coexistem mas não competem em uma mesma seção
 - Em dark mode, Solar substitui Âncora como cor de link (melhor contraste sobre Abismo)
 - **Uso do Solar** (decidido em 13/11/2026; substitui a regra "Solar só na marca/logo"): Solar é o acento da marca e do logo, e também pode aparecer em elementos Warning e no Solar Badge. Fora desses casos, Solar não vira cor de UI funcional: o preto segue como ação primária e o Âncora como estrutura
@@ -594,9 +593,9 @@ Algumas cores existem como **tokens de família, não de componente**. São mat�
 
 Essas cores aparecem no sistema mas não têm componente dedicado por design — são a paleta expandida que dá profundidade à marca sem dispersar a UI.
 
-### As cinco senshi — cores narrativas
+### As senshi — cores narrativas
 
-As cinco cores funcionais (**Folha Navalha**, **Choque do Trovão**, **Marte**, **Saturno**, **Lua**) são intencionalmente saturadas e claras. Elas funcionam como **tokens de identidade narrativa**, não como cores de texto sobre fundo claro.
+As cores funcionais (**Folha Navalha**, **Choque do Trovão**, **Marte**, **Saturno**) são intencionalmente saturadas e claras. Elas funcionam como **tokens de identidade narrativa**, não como cores de texto sobre fundo claro.
 
 **Uso correto**:
 - Ícones e indicadores visuais grandes (não-texto)
@@ -961,12 +960,11 @@ A regra central: **motion deve fazer a interface parecer mais clara, não mais s
 
 **Saída rápida, entrada generosa.** Quando algo aparece (modal, tooltip), use `duration-slow` (250ms) — dá tempo para o usuário registrar. Quando algo sai, use `duration-fast` (100ms) — não desperdice atenção em algo que está indo embora.
 
-**Curvas com personalidade, não acidente.** Cinco easings disponíveis:
+**Curvas com personalidade, não acidente.** Quatro easings disponíveis (o `--ease-bounce` está obsoleto desde 15/12/2026, não se usa em código novo e sai na próxima MAJOR):
 
 - **ease-out** (default para tudo): saída suave, decelera. Imita objetos do mundo real chegando ao destino. Use em hovers, entradas, transições de cor.
 - **ease-in**: aceleração. Use só em saídas — algo que está deixando a tela.
 - **ease-in-out**: simétrico. Use em loops e animações cíclicas (spinners, shimmers).
-- **ease-bounce** (**obsoleto desde 15/12/2026**): leve overshoot. O Hope não usa mola nem bounce; nenhum componente usa o token. Fica só por compatibilidade e sai na próxima MAJOR. Não use em código novo.
 - **ease-linear**: sem aceleração. Use apenas em progresso contínuo (barra de loading) ou animações cíclicas constantes.
 
 **Quanto mais íntima a interação, mais rápida a resposta.** Click em botão: 100ms. Hover em link: 150ms. Modal abrindo: 250ms. Transição de página: 400ms+. Background atmosférico aparecendo: 600ms.
@@ -1086,7 +1084,6 @@ Badges são pequenas, mas comunicam categoria, status ou métrica:
 - **Solar:** destaques especiais, "novo", "Hope Design System"
 - **Success/Error/Info:** status semânticos
 - **Warning:** alias do badge Solar (decidido em 18/11/2026). Usa os mesmos tokens do Solar, `Accent/Secondary` (`--color-bg-accent-secondary` e `--color-text-accent-secondary`), sem borda. Só existe na documentação: o CSS do site não tem `.badge--warning`, e as páginas usam `.badge--solar`
-- **Lua:** marcos raros — celebração de lançamento, conquista
 
 ### Card
 
@@ -1136,7 +1133,7 @@ Esta seção espelha o que mudou no Figma (Hope DS | Foundation e Core Component
 
 - **Warning na família Solar.** Light: fundo `solar` (#F5C842), soft `aurora` (#FEF8E0), texto `dusk` (#8B6914), borda `amber` (#C49A1F), texto sobre Warning `ink`. Dark: fundo `solar`, soft `night-aurora-soft` (#2A2618), texto `solar`, borda `amber`. O laranja #C47A1F fica só como primitivo `Functional/warning`. A borda Amber dá cerca de 2,5:1 sobre Aurora, abaixo de 3:1: trade-off aceito, a borda é decorativa.
 - **Scrim Strong.** `bg-scrim-strong` = #0D0D0F a 88% no light e **#000000 a 88% no dark** (valor do Figma), ao lado do `bg-scrim` (50% no light, 65% no dark). **Divergência conhecida, pendente:** o `tokens.css` ainda usa #0D0D0F a 88% nos dois temas, adiado de propósito (dark mode fora do escopo desta rodada). O Lightbox usa este token, no lugar de Tinta com 0,88 de opacidade. Era o único uso desse valor.
-- **Choque do Trovão = Solar.** A senshi de atenção deixou de ser laranja. Os nomes poéticos (Folha Navalha, Choque do Trovão, Marte, Saturno, Lua) são narrativa de marca, não nomes de token.
+- **Choque do Trovão = Solar.** A senshi de atenção deixou de ser laranja. Os nomes poéticos (Folha Navalha, Choque do Trovão, Marte, Saturno) são narrativa de marca, não nomes de token.
 - **Tipografia.** Os estilos de texto `Label/label-caps` e `Metric/metric` do Figma migraram de Geist para Plus Jakarta Sans (Display, H1, H2, H3 e body-sm já tinham migrado). O código já usava só Plus Jakarta Sans, então não houve mudança de CSS.
 - **Conferência de valores (sem mudança).** Rampa Night (800 a 300) e famílias Functional e derivadas (`success-deep`, `error-light`, `info-light`, `warning-deep`) já existiam em `tokens.css` com os mesmos valores do Figma.
 
@@ -1198,6 +1195,17 @@ Entram neste arquivo e em `css/components/` quando forem implementados no códig
 - **Card, Card interactive, Answer choice e Answer group (v2.31.0, vindos do `pending-hope` do Checkbox):** `card.css` (`.card`, `--alt` e `--gray` com o mesmo visual, `--sm`), `card-interactive.css` (`.card-interactive`, `--sm`, `--selected`; o card inteiro é um link ou um botão), `answer-choice.css` (`.answer-choice` com `__input`, `__marker`, `__body`, `__text`, `__label`, `__icon`; estados Correct, Incorrect e Revealed por modificador) e `answer-group.css` (`.answer-group`, `__list`). Tudo flat (GOVERNANCE 12.8): sem borda visível nem sombra; o anel de foco é um anel separado 4px fora. Tokens novos: `--size-marker-md` (28) e `--size-icon-result` (18). Na Answer choice a seleção usa o fundo Brand/Secondary e o marcador Brand; no escuro o marcador do Incorrect usa `--color-error-light`.
 - **Bar row e Chart (v2.23.0, ampliados na v2.24.0):** `bar-row.css` (`.bar-row`, `__label`, `__plot`, `__bar`, `__value`, com `.bar-row--fill-0` a `--fill-100`) e `chart.css` (`.chart`, `__header`, `__title`, `__badge`, `__description`, `__rows`, `__footer`). Barras horizontais de uma série. A linha tem 32 de altura (`min-height`), 12 entre as partes, rótulo de 200 em Body sm, trilho de 24 com raio `radius-xs` em `Border/Default/Default`, barra em `Anchor/anchor` e valor de 64 em Body sm Medium. O preenchimento é qualquer número de 0 a 100 na custom property `--bar-value` (padrão 0; sem degraus), na linha: `style="--bar-value: 37"`; as classes `--fill-*` só ajustam `--bar-value` para os onze valores do Figma. O Chart é um card de 640 no máximo (`width: 100%`, inferência para telas pequenas) com 24 de padding, 16 entre cabeçalho, linhas e rodapé, borda de 1px dentro da caixa (D-23), raio `radius-md`, sem sombra, título em Heading/H3, um Badge Small Neutral opcional no fim da linha do título (a classe `.chart__badge` só o posiciona; a ordem no DOM é título, badge, descrição), descrição e rodapé opcionais (o rodapé guarda uma nota ou a fonte, não o número de respondentes) e sem limite de linhas no CSS (o Figma expõe 8 linhas e o espécime mostra 5; a página do Cloud Cost usa 9). **Regra: o número sempre aparece em texto.** O trilho e a barra são decorativos e levam `aria-hidden="true"`; o valor é texto real ("4 of 10"; pode mostrar só o número se " of 10" ficar num `visually-hidden` logo depois). Sem `role="meter"` e sem `<progress>` (decisão do Renan, 2/12/2026). Lacuna conhecida e intencional: não há valor programático para tecnologia assistiva. Contraste, no Light: preenchimento sobre trilho 5,01:1, preenchimento sobre a página 6,46:1, trilho sobre a página 1,29:1 (cálculo a partir dos hex dos tokens). Inferência, não texto do WCAG nem do Figma: como o número está em texto, a barra não é necessária para entender o conteúdo, e o SC 1.4.11 (3:1 para objetos gráficos necessários) não se aplica ao trilho nem ao preenchimento. O rótulo é um texto de 200 com altura automática no Figma (lido pelo Claude em 2/12/2026): um rótulo longo quebra em mais linhas e a linha cresce, com o trilho e o valor centralizados na linha. **Layout empilhado (v2.24.0):** o modificador `.bar-row--stacked` espelha a propriedade `Layout=Stacked` do Figma (informada pelo chat de design, que leu o Figma; o agente de código não leu) e força o layout em qualquer largura; a mesma regra também liga sozinha, só no código, quando o contêiner das linhas do Chart (`.chart__rows`) tem menos de 420px (container query). Empilhado: o rótulo na primeira linha, em largura total e quebrando se for longo, e o trilho com o valor na segunda, com `space-3` entre eles, 4px entre as duas linhas, sem `min-height` e 16px entre as linhas do Chart (no lado a lado são 8). A caixa do valor passa a ter a largura do conteúdo, com mínimo de `2ch` e o texto alinhado ao fim; no lado a lado continua com 64 fixos e o texto no início. Os 420px, os 4px e os 16px não foram conferidos com o Figma e continuam registrados como divergência `pending` na página de docs. Figma não tem transição nem hover, então o CSS não tem nenhum dos dois. O Dark do preenchimento está adiado (`TODO dark mode` no front matter, ao lado de `anchor`). Os quatro gráficos de pesquisa do case Cloud Cost usam o Chart (v2.24.0), com o `h3` da seção como título, o parágrafo como descrição e o badge "10 respondents"; os valores são uma leitura em pixels dos PNGs originais (sem dados brutos), e os PNGs estão em `archive/cloud-cost-charts/`.
 
+### Segunda leva no código (v2.32.0)
+
+- **Action bar:** `action-bar.css` e `js/action-bar.js` (`.action-bar`, `__summary`, `__actions`). Cartão flutuante a partir de 1024px e colada na base abaixo disso, como no Figma. O carrossel no celular (`__actions--scroll`) é só código.
+- **Stat card e Settings row:** `stat-card.css` e `settings-row.css`. Superfícies sem borda nem sombra; a ação da Settings row é um Button Small, Secondary ou Destructive.
+- **Line chart:** `line-chart.css` e `js/line-chart.js`, dentro do `.chart`. A lista com valor e data é o conteúdo acessível; o desenho é decorativo e não anima.
+- **Alert:** sem borda (a cor de fundo separa), até duas ações em `.alert__actions` com os estados do "Alert action" do Figma.
+- **Multiselect com busca:** `data-multiselect-search` no campo de busca; as ações passam a valer só para os resultados.
+- **Só código, ainda sem variante no Figma:** `.modal--large` (768px, altura da tela) e `.bottom-sheet--full`.
+
+**Alvo de toque (divergência deliberada do Figma, 16/12/2026).** Em telas de toque (`@media (pointer: coarse)`), a linha de Checkbox, Radio e Switch tem no mínimo 44px e é clicável por inteiro, a Tab tem 44px (no Figma, 40px) e "Select all" e "Clear" do Multiselect ganham área de 44px. Com mouse, as medidas do Figma continuam. Impacto: em toque, listas de opções e barras de abas ficam mais altas; aplicações que já forçavam 44px com classe própria podem removê-la.
+
 ### Nomenclatura dos componentes no Figma
 
 `State=Active` virou `State=Focus` (Input, Textarea, Select); propriedade `Text` virou `Label` (Link, Header Link); `Description` virou `Helper text` (Input, Textarea, Select); `Input Field` virou `Input`. Regras completas na seção 12 do `GOVERNANCE.md`.
@@ -1240,7 +1248,6 @@ Convenções que o código segue hoje, verificadas em `css/`, `js/` e nos arquiv
 
 ### ✗ Don't
 
-- Não use Lua como cor de texto
 - Não combine Solar e Âncora competindo no mesmo elemento
 - Não use sombras decorativas, gradientes ou efeitos 3D
 - Não anime propriedades que causam reflow (width, height, padding, margin)
@@ -1254,4 +1261,4 @@ Convenções que o código segue hoje, verificadas em `css/`, `js/` e nos arquiv
 
 **Logos:** `logo-light-mode.svg`, `logo-dark-mode.svg`, `logo-icon.svg` — todos no diretório `/logos`.
 
-*Hope Design System · v2.31.0 · dezembro de 2026 · Renan Moura*
+*Hope Design System · v2.32.0 · dezembro de 2026 · Renan Moura*

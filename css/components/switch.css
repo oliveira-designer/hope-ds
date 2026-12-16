@@ -148,3 +148,41 @@
     background-color: GrayText;
   }
 }
+
+/* Touch screens (pointer: coarse): the row is at least 44px high (Size/control-md, WCAG 2.5.5) and all of it is the click
+   target. With a mouse the row keeps the Figma height. */
+@media (pointer: coarse) {
+  .switch {
+    position: relative;
+    align-content: center;
+    min-height: var(--size-control-md);
+  }
+
+  .switch__label::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .switch__input {
+    z-index: 1;
+  }
+}
+
+/* Motion: the thumb slides (above); the track gives while pressed. */
+.switch__input {
+  transition:
+    background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
+}
+
+.switch:active .switch__input:not(:disabled) {
+  scale: 0.96;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch:active .switch__input:not(:disabled) {
+    scale: 1;
+  }
+}

@@ -1666,8 +1666,8 @@
       "note": "The trigger is a button driven by js/multiselect.js on top of js/popover.js, so the review page does not render it."
     },
     "MultiselectPanel": {
-      "figmaVariants": 2,
-      "implemented": 2,
+      "figmaVariants": 5,
+      "implemented": 5,
       "base": ".multiselect__panel",
       "stateMechanisms": {
         "hover": "the option row takes Background/Alt (code only)",
@@ -1679,13 +1679,36 @@
           "scroll": "Off",
           "selector": ".multiselect__panel",
           "rule": ".multiselect__panel",
-          "mechanism": "panel: border, radius, shadow and layer 300; the list has its natural height"
+          "mechanism": "panel: border, radius, shadow and layer 300; the list has its natural height",
+          "search": "Off"
         },
         {
           "scroll": "On",
           "selector": ".multiselect__panel",
           "rule": ".multiselect__list",
-          "mechanism": "the list is 200px high at most and scrolls on the vertical axis"
+          "mechanism": "the list is 200px high at most and scrolls on the vertical axis",
+          "search": "Off"
+        },
+        {
+          "scroll": "Off",
+          "search": "On",
+          "selector": ".multiselect__search",
+          "rule": ".multiselect__search",
+          "mechanism": "Small search input above the actions; js/multiselect.js filters"
+        },
+        {
+          "scroll": "On",
+          "search": "On",
+          "selector": ".multiselect__search",
+          "rule": ".multiselect__search",
+          "mechanism": "search above a scrolling list"
+        },
+        {
+          "scroll": "Off",
+          "search": "NoResults",
+          "selector": ".multiselect__empty",
+          "rule": ".multiselect__empty",
+          "mechanism": "message in place of the rows; actions disabled"
         }
       ],
       "renderOnPage": "multiselect",
@@ -3108,8 +3131,8 @@
       "renderOnPage": "chart"
     },
     "Card": {
-      "figmaVariants": 6,
-      "implemented": 6,
+      "figmaVariants": 4,
+      "implemented": 4,
       "base": ".card",
       "stateMechanisms": {
         "hover": "not applicable",
@@ -3132,13 +3155,6 @@
           "mechanism": "modifier"
         },
         {
-          "variant": "Gray",
-          "size": "md",
-          "selector": ".card--gray",
-          "rule": ".card--alt, .card--gray",
-          "mechanism": "modifier"
-        },
-        {
           "variant": "Default",
           "size": "sm",
           "selector": ".card--sm",
@@ -3151,16 +3167,10 @@
           "selector": ".card--alt.card--sm",
           "rule": ".card--alt, .card--gray",
           "mechanism": "modifier"
-        },
-        {
-          "variant": "Gray",
-          "size": "sm",
-          "selector": ".card--gray.card--sm",
-          "rule": ".card--alt, .card--gray",
-          "mechanism": "modifier"
         }
       ],
-      "note": "Figma Alt and Gray look the same; both classes exist."
+      "note": ".card--gray is a synonym of .card--alt, kept in code; Figma removed the Gray variant on 2026-12-16.",
+      "renderOnPage": "card"
     },
     "CardInteractive": {
       "figmaVariants": 10,
@@ -3242,7 +3252,8 @@
           "rule": ".card-interactive:disabled",
           "mechanism": ":disabled or aria-disabled"
         }
-      ]
+      ],
+      "renderOnPage": "card-interactive"
     },
     "AnswerChoice": {
       "figmaVariants": 8,
@@ -3302,7 +3313,8 @@
           "rule": ".answer-choice--revealed",
           "mechanism": "modifier"
         }
-      ]
+      ],
+      "renderOnPage": "answer-choice"
     },
     "AnswerGroup": {
       "figmaVariants": 3,
@@ -3332,13 +3344,153 @@
           "rule": ".answer-group",
           "mechanism": "base rule; the state comes from the rows"
         }
-      ]
+      ],
+      "renderOnPage": "answer-group"
+    },
+    "ActionBar": {
+      "figmaVariants": 2,
+      "implemented": 2,
+      "base": ".action-bar",
+      "stateMechanisms": {
+        "hover": "not applicable",
+        "focus": "not applicable",
+        "disabled": "not applicable"
+      },
+      "variants": [
+        {
+          "layout": "Floating",
+          "selector": ".action-bar.action-bar--floating",
+          "rule": ".action-bar.action-bar--floating",
+          "mechanism": "default from 1024px; the modifier forces it"
+        },
+        {
+          "layout": "Attached",
+          "selector": ".action-bar.action-bar--attached",
+          "rule": ".action-bar.action-bar--attached",
+          "mechanism": "default under 1024px; the modifier forces it"
+        }
+      ],
+      "renderOnPage": "action-bar"
+    },
+    "StatCard": {
+      "figmaVariants": 1,
+      "implemented": 1,
+      "base": ".stat-card",
+      "stateMechanisms": {
+        "hover": "not applicable",
+        "focus": "not applicable",
+        "disabled": "not applicable"
+      },
+      "variants": [
+        {
+          "selector": ".stat-card",
+          "rule": ".stat-card",
+          "mechanism": "base rule"
+        }
+      ],
+      "renderOnPage": "stat-card"
+    },
+    "SettingsRow": {
+      "figmaVariants": 2,
+      "implemented": 2,
+      "base": ".settings-row",
+      "stateMechanisms": {
+        "hover": "not applicable",
+        "focus": "not applicable",
+        "disabled": "not applicable"
+      },
+      "variants": [
+        {
+          "tone": "Default",
+          "selector": ".settings-row",
+          "rule": ".settings-row",
+          "mechanism": "base rule; the action is a Secondary Small Button"
+        },
+        {
+          "tone": "Destructive",
+          "selector": ".settings-row",
+          "rule": ".settings-row",
+          "mechanism": "same row; the action is a Destructive Small Button"
+        }
+      ],
+      "renderOnPage": "settings-row"
+    },
+    "LineChart": {
+      "figmaVariants": 1,
+      "implemented": 1,
+      "base": ".line-chart",
+      "stateMechanisms": {
+        "hover": "not applicable",
+        "focus": "not applicable",
+        "disabled": "not applicable"
+      },
+      "variants": [
+        {
+          "selector": ".line-chart",
+          "rule": ".line-chart",
+          "mechanism": "plot and labels inside .chart"
+        }
+      ],
+      "renderOnPage": "chart"
+    },
+    "AlertAction": {
+      "figmaVariants": 4,
+      "implemented": 4,
+      "base": ".alert__action",
+      "stateMechanisms": {
+        "hover": ":hover",
+        "focus": ":focus-visible",
+        "disabled": "disabled attribute or aria-disabled"
+      },
+      "variants": [
+        {
+          "state": "Default",
+          "selector": ".alert__action",
+          "rule": ".alert__action",
+          "mechanism": "base rule"
+        },
+        {
+          "state": "Hover",
+          "selector": ".alert__action",
+          "rule": ".alert__action:hover:not(:disabled, [aria-disabled=\"true\"])",
+          "mechanism": "pseudo-class"
+        },
+        {
+          "state": "Focus",
+          "selector": ".alert__action",
+          "rule": ".alert__action:focus-visible",
+          "mechanism": "pseudo-class"
+        },
+        {
+          "state": "Disabled",
+          "selector": ".alert__action",
+          "rule": ".alert__action:disabled",
+          "mechanism": "pseudo-class"
+        }
+      ],
+      "renderOnPage": "alert"
     }
   },
   "codeOnly": [
     {
       "selector": ".btn--solar",
       "component": "Button"
+    },
+    {
+      "selector": ".card--gray",
+      "component": "Card"
+    },
+    {
+      "selector": ".modal.modal--large",
+      "component": "Modal"
+    },
+    {
+      "selector": ".bottom-sheet.bottom-sheet--full",
+      "component": "BottomSheet"
+    },
+    {
+      "selector": ".action-bar__actions--scroll",
+      "component": "ActionBar"
     }
   ]
 }

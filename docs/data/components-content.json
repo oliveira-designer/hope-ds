@@ -8,13 +8,30 @@
     "contrast": "Computed with the WCAG relative luminance formula from docs/data/figma-tokens.json. Translucent fills are composited over the page background (Background/Default/Default: #ffffff Light, #1a1a2e Dark). Components placed on other surfaces will measure differently.",
     "authored": "Usage guidance paraphrases the descriptions written in Figma. Nothing here is a design decision that Figma does not already state, except where an item is marked as inference."
   },
-  "statusKey": {"documented": "stated in Figma description or Info panel", "measured": "computed from token values", "inference": "reading of the data, needs owner confirmation", "unverified": "not checked yet"}
+  "statusKey": {
+    "documented": "stated in Figma description or Info panel",
+    "measured": "computed from token values",
+    "inference": "reading of the data, needs owner confirmation",
+    "unverified": "not checked yet"
+  }
 },
 "components": [
 {
   "slug": "button",
   "name": "Button",
-  "figma": {"pageId": "11:5", "sets": [{"name": "Button", "id": "11:105"}, {"name": "Icon Button", "id": "2016:307"}]},
+  "figma": {
+    "pageId": "11:5",
+    "sets": [
+      {
+        "name": "Button",
+        "id": "11:105"
+      },
+      {
+        "name": "Icon Button",
+        "id": "2016:307"
+      }
+    ]
+  },
   "summary": "Triggers actions and decisions. Six styles, two sizes, optional leading and trailing icon. Icon Button is a separate 44 by 44 component for icon-only actions.",
   "whenToUse": [
     "Primary: the main action on the screen.",
@@ -27,59 +44,308 @@
     "Navigation to another page or section: use Link."
   ],
   "properties": [
-    {"name": "Style", "type": "variant", "options": ["Primary", "Secondary", "Ghost", "Inverse", "Destructive"], "default": "Primary"},
-    {"name": "Size", "type": "variant", "options": ["Medium", "Small"], "default": "Medium", "note": "Small exists for every style: 5 styles x 5 states x 2 sizes = 50 variants. Medium is 44 high and Small 36 high (Size/control-md and Size/control-sm)."},
-    {"name": "State", "type": "variant", "options": ["Default", "Loading", "Hover", "Focus", "Disabled"], "default": "Default", "note": "Loading was added on 2026-12-01 (50 variants in total)."},
-    {"name": "Label", "type": "text", "default": "View case study"},
-    {"name": "Show icon L / Icon L", "type": "boolean + instance swap", "default": "true"},
-    {"name": "Show icon R / Icon R", "type": "boolean + instance swap", "default": "true"}
+    {
+      "name": "Style",
+      "type": "variant",
+      "options": [
+        "Primary",
+        "Secondary",
+        "Ghost",
+        "Inverse",
+        "Destructive"
+      ],
+      "default": "Primary"
+    },
+    {
+      "name": "Size",
+      "type": "variant",
+      "options": [
+        "Medium",
+        "Small"
+      ],
+      "default": "Medium",
+      "note": "Small exists for every style: 5 styles x 5 states x 2 sizes = 50 variants. Medium is 44 high and Small 36 high (Size/control-md and Size/control-sm)."
+    },
+    {
+      "name": "State",
+      "type": "variant",
+      "options": [
+        "Default",
+        "Loading",
+        "Hover",
+        "Focus",
+        "Disabled"
+      ],
+      "default": "Default",
+      "note": "Loading was added on 2026-12-01 (50 variants in total)."
+    },
+    {
+      "name": "Label",
+      "type": "text",
+      "default": "View case study"
+    },
+    {
+      "name": "Show icon L / Icon L",
+      "type": "boolean + instance swap",
+      "default": "true"
+    },
+    {
+      "name": "Show icon R / Icon R",
+      "type": "boolean + instance swap",
+      "default": "true"
+    }
   ],
   "layout": {
-    "Medium": {"height": 44, "radius": "Radius/radius-sm (8)", "padding": "Spacing/space-none vertical, Spacing/space-5 horizontal", "gap": "Spacing/space-2", "labelSize": 13},
-    "Small": {"height": 36, "radius": "Radius/radius-sm (8)", "padding": "Spacing/space-none vertical, Spacing/space-4 horizontal", "gap": "Spacing/space-2", "labelSize": 13},
-    "IconButton": {"size": "44 by 44 (Medium), 36 by 36 (Small)", "radius": "Radius/radius-pill", "styles": ["Primary", "Secondary", "Ghost", "Destructive"]}
+    "Medium": {
+      "height": 44,
+      "radius": "Radius/radius-sm (8)",
+      "padding": "Spacing/space-none vertical, Spacing/space-5 horizontal",
+      "gap": "Spacing/space-2",
+      "labelSize": 13
+    },
+    "Small": {
+      "height": 36,
+      "radius": "Radius/radius-sm (8)",
+      "padding": "Spacing/space-none vertical, Spacing/space-4 horizontal",
+      "gap": "Spacing/space-2",
+      "labelSize": 13
+    },
+    "IconButton": {
+      "size": "44 by 44 (Medium), 36 by 36 (Small)",
+      "radius": "Radius/radius-pill",
+      "styles": [
+        "Primary",
+        "Secondary",
+        "Ghost",
+        "Destructive"
+      ]
+    }
   },
   "stateTokens": {
-    "Primary": {"default": {"fill": "Background/Neutral/Default", "text": "Text/Neutral/Default"}, "hover": {"fill": "Background/Neutral/Hover", "text": "Text/Neutral/Default"}, "focus": "Default plus focus ring", "disabled": {"fill": "Background/Disabled/Default", "stroke": "Border/Disabled/Default", "text": "Text/Disabled/Inverse"}},
-    "Secondary": {"default": {"fill": "Background/Default/Alt", "text": "Text/Default/Default"}, "hover": {"fill": "Background/Neutral/Hover", "text": "Text/Neutral/Default"}, "focus": "Default (fill Background/Default/Alt, no stroke) plus focus ring", "disabled": {"fill": "Background/Disabled/Default", "stroke": "Border/Disabled/Default", "text": "Text/Disabled/Default"}},
-    "Ghost": {"default": {"fill": "none", "text": "Text/Default/Default"}, "hover": {"fill": "Background/Neutral/Hover", "text": "Text/Neutral/Default"}, "focus": "Default plus focus ring", "disabled": {"text": "Text/Disabled/Default"}},
-    "Inverse": {"default": {"fill": "Background/Neutral/Inverse", "text": "Text/Neutral/Inverse"}, "hover": {"fill": "Background/Neutral/Hover", "text": "Text/Neutral/Default"}, "focus": "Default plus focus ring", "disabled": {"fill": "Background/Disabled/Default", "stroke": "Border/Disabled/Default", "text": "Text/Disabled/Inverse"}},
-    "Destructive": {"default": {"fill": "Functional/error", "text": "Text/Danger/Inverse"}, "hover": {"fill": "Background/Danger/Hover", "stroke": "Background/Danger/Hover", "text": "Text/Danger/Inverse"}, "focus": "Default plus focus ring", "disabled": {"fill": "Background/Disabled/Default", "stroke": "Border/Disabled/Default", "text": "Text/Disabled/Inverse"}}
+    "Primary": {
+      "default": {
+        "fill": "Background/Neutral/Default",
+        "text": "Text/Neutral/Default"
+      },
+      "hover": {
+        "fill": "Background/Neutral/Hover",
+        "text": "Text/Neutral/Default"
+      },
+      "focus": "Default plus focus ring",
+      "disabled": {
+        "fill": "Background/Disabled/Default",
+        "stroke": "Border/Disabled/Default",
+        "text": "Text/Disabled/Inverse"
+      }
+    },
+    "Secondary": {
+      "default": {
+        "fill": "Background/Default/Alt",
+        "text": "Text/Default/Default"
+      },
+      "hover": {
+        "fill": "Background/Neutral/Hover",
+        "text": "Text/Neutral/Default"
+      },
+      "focus": "Default (fill Background/Default/Alt, no stroke) plus focus ring",
+      "disabled": {
+        "fill": "Background/Disabled/Default",
+        "stroke": "Border/Disabled/Default",
+        "text": "Text/Disabled/Default"
+      }
+    },
+    "Ghost": {
+      "default": {
+        "fill": "none",
+        "text": "Text/Default/Default"
+      },
+      "hover": {
+        "fill": "Background/Neutral/Hover",
+        "text": "Text/Neutral/Default"
+      },
+      "focus": "Default plus focus ring",
+      "disabled": {
+        "text": "Text/Disabled/Default"
+      }
+    },
+    "Inverse": {
+      "default": {
+        "fill": "Background/Neutral/Inverse",
+        "text": "Text/Neutral/Inverse"
+      },
+      "hover": {
+        "fill": "Background/Neutral/Hover",
+        "text": "Text/Neutral/Default"
+      },
+      "focus": "Default plus focus ring",
+      "disabled": {
+        "fill": "Background/Disabled/Default",
+        "stroke": "Border/Disabled/Default",
+        "text": "Text/Disabled/Inverse"
+      }
+    },
+    "Destructive": {
+      "default": {
+        "fill": "Functional/error",
+        "text": "Text/Danger/Inverse"
+      },
+      "hover": {
+        "fill": "Background/Danger/Hover",
+        "stroke": "Background/Danger/Hover",
+        "text": "Text/Danger/Inverse"
+      },
+      "focus": "Default plus focus ring",
+      "disabled": {
+        "fill": "Background/Disabled/Default",
+        "stroke": "Border/Disabled/Default",
+        "text": "Text/Disabled/Inverse"
+      }
+    }
   },
   "accessibility": {
     "contrastText": [
-      {"case": "Primary Default", "light": 19.42, "dark": 19.42},
-      {"case": "Primary Hover", "light": 10.76, "dark": 15.05},
-      {"case": "Secondary Default (text on its Background/Default/Alt fill)", "light": 18.15, "dark": 15.17},
-      {"case": "Secondary Hover", "light": 10.76, "dark": 15.05},
-      {"case": "Ghost Default (text on page)", "light": 19.42, "dark": 17.06},
-      {"case": "Ghost Hover (Medium and Small)", "light": 10.76, "dark": 15.05},
-      {"case": "Inverse Default (text on its own fill)", "light": 19.42, "dark": 19.42},
-      {"case": "Destructive Default and Focus", "light": 5.87, "dark": 5.87},
-      {"case": "Destructive Hover", "light": 10.22, "dark": 10.22},
-      {"case": "Disabled (exempt from 1.4.3 as inactive component)", "light": 2.41, "dark": 2.48}
+      {
+        "case": "Primary Default",
+        "light": 19.42,
+        "dark": 19.42
+      },
+      {
+        "case": "Primary Hover",
+        "light": 10.76,
+        "dark": 15.05
+      },
+      {
+        "case": "Secondary Default (text on its Background/Default/Alt fill)",
+        "light": 18.15,
+        "dark": 15.17
+      },
+      {
+        "case": "Secondary Hover",
+        "light": 10.76,
+        "dark": 15.05
+      },
+      {
+        "case": "Ghost Default (text on page)",
+        "light": 19.42,
+        "dark": 17.06
+      },
+      {
+        "case": "Ghost Hover (Medium and Small)",
+        "light": 10.76,
+        "dark": 15.05
+      },
+      {
+        "case": "Inverse Default (text on its own fill)",
+        "light": 19.42,
+        "dark": 19.42
+      },
+      {
+        "case": "Destructive Default and Focus",
+        "light": 5.87,
+        "dark": 5.87
+      },
+      {
+        "case": "Destructive Hover",
+        "light": 10.22,
+        "dark": 10.22
+      },
+      {
+        "case": "Disabled (exempt from 1.4.3 as inactive component)",
+        "light": 2.41,
+        "dark": 2.48
+      }
     ],
     "contrastNonText": [
-      {"case": "Secondary Default fill (Background/Default/Alt) vs page (only matters if the fill is the sole boundary; see button-secondary-no-border)", "light": 1.07, "dark": 1.12},
-      {"case": "Focus ring vs page (needs 3:1)", "light": 6.46, "dark": 10.74}
+      {
+        "case": "Secondary Default fill (Background/Default/Alt) vs page (only matters if the fill is the sole boundary; see button-secondary-no-border)",
+        "light": 1.07,
+        "dark": 1.12
+      },
+      {
+        "case": "Focus ring vs page (needs 3:1)",
+        "light": 6.46,
+        "dark": 10.74
+      }
     ],
     "targetSize": "Medium is 44 high and Icon Button Medium is 44 by 44, which meets 2.5.5 Target Size (Enhanced, AAA). Small is 36 high (Icon Button Small 36 by 36), which meets 2.5.8 Target Size (Minimum, AA, 24 by 24) but not 2.5.5.",
     "focus": "In Figma the ring is a separate layer: no fill, 2px inside stroke bound to Border/Utilities/Focus Ring and Stroke/focus, with a 2px transparent gap (Stroke/focus-gap); square where the component radius is 0. In code it is an outline of 2px (--focus-ring-width) with a 2px offset (--focus-ring-gap) on every style.",
     "naming": "Icon Button has no visible text. In code it needs an accessible name (aria-label), as the Figma description states.",
     "disabled": "Disabled uses the disabled tokens, not opacity."
   },
-  "example": {"element": "button", "attrs": {"type": "button"}, "labelProps": ["style", "size", "state"], "skipStates": ["Hover", "Focus"], "stateAttrs": {"Disabled": {"disabled": ""}, "Loading": {"aria-busy": "true"}}},
-  "essential": ["when", "variants", "accessibility"],
+  "example": {
+    "element": "button",
+    "attrs": {
+      "type": "button"
+    },
+    "labelProps": [
+      "style",
+      "size",
+      "state"
+    ],
+    "skipStates": [
+      "Hover",
+      "Focus"
+    ],
+    "stateAttrs": {
+      "Disabled": {
+        "disabled": ""
+      },
+      "Loading": {
+        "aria-busy": "true"
+      }
+    }
+  },
+  "essential": [
+    "when",
+    "variants",
+    "accessibility"
+  ],
   "knownGaps": [
-    {"id": "button-wcag-ref", "status": "documented", "text": "The Figma Info panel cites WCAG 2.4.7 and 2.4.12 for the focus ring. 2.4.12 is Focus Not Obscured (Enhanced, AAA). Ring appearance falls under 2.4.7 (AA) and 2.4.13 Focus Appearance (AAA). Source: TetraLogical, What's new in WCAG 2.2."},
-    {"id": "button-secondary-no-border", "status": "documented", "text": "Decision of the owner (2026-12-07): Button Secondary keeps the Figma look (read 2026-12-07, nodes 11:37, 11:43, 2634:1463, 2634:1483, 2683:391): Background/Default/Alt fill and no stroke at Default, Focus and Loading; Hover Background/Neutral/Hover; Disabled Background/Disabled/Default with a 1px Border/Disabled/Default stroke. Until 2.26.1 the stroke was Border/Default/Strong. The fill alone is 1.07:1 against the Light page and 1.12:1 against the Dark page, so the box edge is faint. It is not treated as a failure: WCAG 1.4.11 (Non-text Contrast) asks for 3:1 on the parts of a control needed to identify it, and the Understanding document says a visual boundary is not required when visible content such as text identifies the control. Here the label does that: Text/Default/Default is 18.15:1 on the fill in Light and 15.17:1 in Dark. The trade-off is affordance: the control reads as a button by its fill and its label, not by an outline, and on a surface with the same Background/Default/Alt fill it loses its shape. The focus indicator must stay visible: the ring (Border/Focus Ring, 2px, 2px gap) is 6.46:1 against the Light page and 10.74:1 against the Dark page, and 6.04:1 and 9.55:1 against the fill. Disabled is exempt as an inactive component: Text/Disabled/Default on Background/Disabled/Default is 2.41:1 in Light and 2.48:1 in Dark."},
-    {"id": "button-loading", "status": "documented", "text": "State=Loading (added 2026-12-01). The button keeps its Default fill, stroke, size and radius. The label and the icons stay in the layout and in the accessibility tree but turn transparent, and a 24px spinner is centered over them, so the width does not change and the accessible name stays. Arc color: Primary Text/Neutral/Default, Secondary and Ghost Text/Default/Default, Inverse Text/Neutral/Inverse, Destructive Text/Danger/Inverse; the track is the same color at 25%. In code the state is aria-busy=\"true\" on .btn, with cursor: progress and pointer-events off. There is no hover."},
-    {"id": "button-loading-a11y", "status": "inference", "text": "aria-busy=\"true\" says the control is busy. The control is not disabled, so it stays focusable and keeps its focus ring: Figma draws no Focus ring on Loading, but removing the ring from a focused button would leave a keyboard user without an indicator. CSS cannot stop Enter or Space, so the page must ignore activation while the control is busy. Under prefers-reduced-motion the rotation becomes the same opacity pulse as the Spinner."},
-    {"id": "button-loading-ghost-arc", "status": "documented", "text": "The Ghost Default label is Text/Default/Default in Figma (read 2026-12-01; it was Text/Default/Secondary until then, read 2026-11-20). The code follows it since v2.22.1, and the Loading arc uses the same token. Focus and Loading are Text/Default/Default too, Hover is Text/Neutral/Default and Disabled Text/Disabled/Default. The Ghost Icon Button did not change: its glyph stays Icon/Color Secondary at Default, Focus and Loading."},
-    {"id": "button-loading-danger-fill", "status": "documented", "text": "The Figma Loading table gives the Destructive fill as Background/Danger/Default and the stroke as Border/Danger/Default. Default uses the primitive Functional/error. In Light they are the same color; in Dark Background/Danger/Default is not Functional/error. The code keeps the Default paints in Loading. Figma binds Default and Loading to Background/Danger/Default and Border/Danger/Default: Light #B83434 for both (Functional/error), Dark #261616 for the fill (Night/error-soft) and #F28585 for the border (Functional/error-light). The code matches in Light and differs in Dark, where .btn--destructive still uses --color-error. Dark mode is not live (the toggle is hidden), so this stays as a known Dark divergence; it is also marked TODO dark mode in the DESIGN.md front matter."},
-    {"id": "button-small-all-styles", "status": "documented", "text": "Since 2026-11-29 Small exists for every style (it was Ghost only, 37 high with a pill radius). Both sizes use Radius/radius-sm and a fixed height bound to Size/control-md (44) and Size/control-sm (36). The code renders exactly 44 and 36; the 0.8px of D-23 is gone because the height is fixed instead of coming from the line height."},
-    {"id": "button-destructive-primitive", "status": "measured", "text": "Destructive Default and Focus bind the primitive Functional/error, not a semantic Danger token. Hover binds the semantic Background/Danger/Hover."},
-    {"id": "button-inverse-surface", "status": "inference", "text": "Inverse in Light is a white fill with no border. On the default white page it is not visible. It is meant for dark surfaces."}
+    {
+      "id": "button-wcag-ref",
+      "status": "documented",
+      "text": "The Figma Info panel cites WCAG 2.4.7 and 2.4.12 for the focus ring. 2.4.12 is Focus Not Obscured (Enhanced, AAA). Ring appearance falls under 2.4.7 (AA) and 2.4.13 Focus Appearance (AAA). Source: TetraLogical, What's new in WCAG 2.2."
+    },
+    {
+      "id": "button-secondary-no-border",
+      "status": "documented",
+      "text": "Decision of the owner (2026-12-07): Button Secondary keeps the Figma look (read 2026-12-07, nodes 11:37, 11:43, 2634:1463, 2634:1483, 2683:391): Background/Default/Alt fill and no stroke at Default, Focus and Loading; Hover Background/Neutral/Hover; Disabled Background/Disabled/Default with a 1px Border/Disabled/Default stroke. Until 2.26.1 the stroke was Border/Default/Strong. The fill alone is 1.07:1 against the Light page and 1.12:1 against the Dark page, so the box edge is faint. It is not treated as a failure: WCAG 1.4.11 (Non-text Contrast) asks for 3:1 on the parts of a control needed to identify it, and the Understanding document says a visual boundary is not required when visible content such as text identifies the control. Here the label does that: Text/Default/Default is 18.15:1 on the fill in Light and 15.17:1 in Dark. The trade-off is affordance: the control reads as a button by its fill and its label, not by an outline, and on a surface with the same Background/Default/Alt fill it loses its shape. The focus indicator must stay visible: the ring (Border/Focus Ring, 2px, 2px gap) is 6.46:1 against the Light page and 10.74:1 against the Dark page, and 6.04:1 and 9.55:1 against the fill. Disabled is exempt as an inactive component: Text/Disabled/Default on Background/Disabled/Default is 2.41:1 in Light and 2.48:1 in Dark."
+    },
+    {
+      "id": "button-loading",
+      "status": "documented",
+      "text": "State=Loading (added 2026-12-01). The button keeps its Default fill, stroke, size and radius. The label and the icons stay in the layout and in the accessibility tree but turn transparent, and a 24px spinner is centered over them, so the width does not change and the accessible name stays. Arc color: Primary Text/Neutral/Default, Secondary and Ghost Text/Default/Default, Inverse Text/Neutral/Inverse, Destructive Text/Danger/Inverse; the track is the same color at 25%. In code the state is aria-busy=\"true\" on .btn, with cursor: progress and pointer-events off. There is no hover."
+    },
+    {
+      "id": "button-loading-a11y",
+      "status": "inference",
+      "text": "aria-busy=\"true\" says the control is busy. The control is not disabled, so it stays focusable and keeps its focus ring: Figma draws no Focus ring on Loading, but removing the ring from a focused button would leave a keyboard user without an indicator. CSS cannot stop Enter or Space, so the page must ignore activation while the control is busy. Under prefers-reduced-motion the rotation becomes the same opacity pulse as the Spinner."
+    },
+    {
+      "id": "button-loading-ghost-arc",
+      "status": "documented",
+      "text": "The Ghost Default label is Text/Default/Default in Figma (read 2026-12-01; it was Text/Default/Secondary until then, read 2026-11-20). The code follows it since v2.22.1, and the Loading arc uses the same token. Focus and Loading are Text/Default/Default too, Hover is Text/Neutral/Default and Disabled Text/Disabled/Default. The Ghost Icon Button did not change: its glyph stays Icon/Color Secondary at Default, Focus and Loading."
+    },
+    {
+      "id": "button-loading-danger-fill",
+      "status": "documented",
+      "text": "The Figma Loading table gives the Destructive fill as Background/Danger/Default and the stroke as Border/Danger/Default. Default uses the primitive Functional/error. In Light they are the same color; in Dark Background/Danger/Default is not Functional/error. The code keeps the Default paints in Loading. Figma binds Default and Loading to Background/Danger/Default and Border/Danger/Default: Light #B83434 for both (Functional/error), Dark #261616 for the fill (Night/error-soft) and #F28585 for the border (Functional/error-light). The code matches in Light and differs in Dark, where .btn--destructive still uses --color-error. Dark mode is not live (the toggle is hidden), so this stays as a known Dark divergence; it is also marked TODO dark mode in the DESIGN.md front matter."
+    },
+    {
+      "id": "button-small-all-styles",
+      "status": "documented",
+      "text": "Since 2026-11-29 Small exists for every style (it was Ghost only, 37 high with a pill radius). Both sizes use Radius/radius-sm and a fixed height bound to Size/control-md (44) and Size/control-sm (36). The code renders exactly 44 and 36; the 0.8px of D-23 is gone because the height is fixed instead of coming from the line height."
+    },
+    {
+      "id": "button-destructive-primitive",
+      "status": "measured",
+      "text": "Destructive Default and Focus bind the primitive Functional/error, not a semantic Danger token. Hover binds the semantic Background/Danger/Hover."
+    },
+    {
+      "id": "button-inverse-surface",
+      "status": "inference",
+      "text": "Inverse in Light is a white fill with no border. On the default white page it is not visible. It is meant for dark surfaces."
+    }
   ],
   "unverified": [
     "Whether stroke weights are bound to Stroke variables (the check used a field key that may not apply).",
@@ -90,7 +356,15 @@
 {
   "slug": "badge",
   "name": "Badge",
-  "figma": {"pageId": "11:6", "sets": [{"name": "Badge", "id": "12:12"}]},
+  "figma": {
+    "pageId": "11:6",
+    "sets": [
+      {
+        "name": "Badge",
+        "id": "12:12"
+      }
+    ]
+  },
   "summary": "Compact, non-interactive label for themes, status and highlights. Brand styles (Ancora, Solar), semantic styles (Success, Danger) and Neutral.",
   "whenToUse": [
     "Ancora: technical categories.",
@@ -103,42 +377,130 @@
     "Anything interactive: use a Tag."
   ],
   "properties": [
-    {"name": "Style", "type": "variant", "options": ["Neutral", "Ancora", "Solar", "Success", "Danger"], "default": "Neutral"},
-    {"name": "Size", "type": "variant", "options": ["Medium", "Small"], "default": "Medium", "note": "Size was added on 2026-12-01 (10 variants)."},
-    {"name": "Label", "type": "text", "default": "Product Strategy"}
+    {
+      "name": "Style",
+      "type": "variant",
+      "options": [
+        "Neutral",
+        "Ancora",
+        "Solar",
+        "Success",
+        "Danger"
+      ],
+      "default": "Neutral"
+    },
+    {
+      "name": "Size",
+      "type": "variant",
+      "options": [
+        "Medium",
+        "Small"
+      ],
+      "default": "Medium",
+      "note": "Size was added on 2026-12-01 (10 variants)."
+    },
+    {
+      "name": "Label",
+      "type": "text",
+      "default": "Product Strategy"
+    }
   ],
   "layout": {
-    "Medium": {"height": 29, "radius": "Radius/radius-pill", "padding": "Spacing/space-1 vertical, Spacing/space-3 horizontal", "text": "Body/Medium/body-sm medium, Plus Jakarta Sans Medium, 13, original case"},
-    "Small": {"height": 26, "radius": "Radius/radius-pill", "padding": "Spacing/space-1 vertical, Spacing/space-2 horizontal", "text": "Body/Medium/body-xs medium, Plus Jakarta Sans Medium, 11, original case"}
+    "Medium": {
+      "height": 29,
+      "radius": "Radius/radius-pill",
+      "padding": "Spacing/space-1 vertical, Spacing/space-3 horizontal",
+      "text": "Body/Medium/body-sm medium, Plus Jakarta Sans Medium, 13, original case"
+    },
+    "Small": {
+      "height": 26,
+      "radius": "Radius/radius-pill",
+      "padding": "Spacing/space-1 vertical, Spacing/space-2 horizontal",
+      "text": "Body/Medium/body-xs medium, Plus Jakarta Sans Medium, 11, original case"
+    }
   },
   "stateTokens": {
-    "Neutral": {"fill": "Background/Default/Secondary", "stroke": "Border/Default/Default (0.5)", "text": "Text/Default/Secondary"},
-    "Ancora": {"fill": "Background/Brand/Secondary", "text": "Text/Brand/Secondary"},
-    "Solar": {"fill": "Background/Accent/Secondary", "text": "Text/Accent/Default"},
-    "Success": {"fill": "Background/Positive/Secondary (12% in Light, solid in Dark)", "text": "Text/Positive/Default"},
-    "Danger": {"fill": "Background/Danger/Secondary (10% in Light, solid in Dark)", "text": "Text/Danger/Default"}
+    "Neutral": {
+      "fill": "Background/Default/Secondary",
+      "stroke": "Border/Default/Default (0.5)",
+      "text": "Text/Default/Secondary"
+    },
+    "Ancora": {
+      "fill": "Background/Brand/Secondary",
+      "text": "Text/Brand/Secondary"
+    },
+    "Solar": {
+      "fill": "Background/Accent/Secondary",
+      "text": "Text/Accent/Default"
+    },
+    "Success": {
+      "fill": "Background/Positive/Secondary (12% in Light, solid in Dark)",
+      "text": "Text/Positive/Default"
+    },
+    "Danger": {
+      "fill": "Background/Danger/Secondary (10% in Light, solid in Dark)",
+      "text": "Text/Danger/Default"
+    }
   },
   "accessibility": {
     "contrastText": [
-      {"case": "Neutral", "light": 10.06, "dark": 7.44},
-      {"case": "Ancora", "light": 8.78, "dark": 6.77},
-      {"case": "Solar", "light": 4.78, "dark": 7.68},
-      {"case": "Success", "light": 5.08, "dark": 4.97},
-      {"case": "Danger", "light": 5.02, "dark": 7.01}
+      {
+        "case": "Neutral",
+        "light": 10.06,
+        "dark": 7.44
+      },
+      {
+        "case": "Ancora",
+        "light": 8.78,
+        "dark": 6.77
+      },
+      {
+        "case": "Solar",
+        "light": 4.78,
+        "dark": 7.68
+      },
+      {
+        "case": "Success",
+        "light": 5.08,
+        "dark": 4.97
+      },
+      {
+        "case": "Danger",
+        "light": 5.02,
+        "dark": 7.01
+      }
     ],
     "contrastNonText": [],
     "note": "All five styles meet 4.5:1 in both modes on the default page background. The tightest is Solar in Light (4.78). Badges on other surfaces must be re-measured.",
     "meaning": "Colour alone must not carry the meaning: the label text states the status."
   },
-  "example": {"element": "span", "labelProps": ["style", "size"]},
-  "essential": ["when", "variants", "accessibility"],
+  "example": {
+    "element": "span",
+    "labelProps": [
+      "style",
+      "size"
+    ]
+  },
+  "essential": [
+    "when",
+    "variants",
+    "accessibility"
+  ],
   "knownGaps": [],
   "unverified": []
 },
 {
   "slug": "link",
   "name": "Link",
-  "figma": {"pageId": "2016:305", "sets": [{"name": "Link", "id": "2016:163"}]},
+  "figma": {
+    "pageId": "2016:305",
+    "sets": [
+      {
+        "name": "Link",
+        "id": "2016:163"
+      }
+    ]
+  },
   "summary": "Text link for navigation and low emphasis actions. Two sizes and four states. Distinguished from surrounding text by underline.",
   "whenToUse": [
     "Navigation to another page, section or resource.",
@@ -149,43 +511,135 @@
     "Triggering actions that change data: use Button."
   ],
   "properties": [
-    {"name": "Size", "type": "variant", "options": ["Medium", "Small"], "default": "Medium"},
-    {"name": "State", "type": "variant", "options": ["Default", "Hover", "Focus", "Disabled"], "default": "Default"},
-    {"name": "Label", "type": "text", "default": "Link"}
+    {
+      "name": "Size",
+      "type": "variant",
+      "options": [
+        "Medium",
+        "Small"
+      ],
+      "default": "Medium"
+    },
+    {
+      "name": "State",
+      "type": "variant",
+      "options": [
+        "Default",
+        "Hover",
+        "Focus",
+        "Disabled"
+      ],
+      "default": "Default"
+    },
+    {
+      "name": "Label",
+      "type": "text",
+      "default": "Link"
+    }
   ],
   "layout": {
-    "Medium": {"height": 21, "textSize": 13, "decoration": "underline"},
-    "Small": {"height": 18, "textSize": 11, "decoration": "underline"}
+    "Medium": {
+      "height": 21,
+      "textSize": 13,
+      "decoration": "underline"
+    },
+    "Small": {
+      "height": 18,
+      "textSize": 11,
+      "decoration": "underline"
+    }
   },
   "stateTokens": {
-    "Default": {"text": "Text/Default/Default"},
-    "Hover": {"text": "Text/Default/Default", "note": "bold (700) instead of regular (400), same colour; the text is about 1px wider"},
-    "Focus": {"text": "Text/Default/Default", "note": "bold like Hover, plus a square focus ring: 2px (Stroke/focus), 2px gap (Stroke/focus-gap), Border/Utilities/Focus Ring"},
-    "Disabled": {"text": "Text/Disabled/Default", "note": "regular (400) at both sizes"}
+    "Default": {
+      "text": "Text/Default/Default"
+    },
+    "Hover": {
+      "text": "Text/Default/Default",
+      "note": "bold (700) instead of regular (400), same colour; the text is about 1px wider"
+    },
+    "Focus": {
+      "text": "Text/Default/Default",
+      "note": "bold like Hover, plus a square focus ring: 2px (Stroke/focus), 2px gap (Stroke/focus-gap), Border/Utilities/Focus Ring"
+    },
+    "Disabled": {
+      "text": "Text/Disabled/Default",
+      "note": "regular (400) at both sizes"
+    }
   },
   "accessibility": {
     "contrastText": [
-      {"case": "Default", "light": 19.42, "dark": 17.06},
-      {"case": "Disabled (exempt from 1.4.3 as inactive component)", "light": 3.12, "dark": 3.19}
+      {
+        "case": "Default",
+        "light": 19.42,
+        "dark": 17.06
+      },
+      {
+        "case": "Disabled (exempt from 1.4.3 as inactive component)",
+        "light": 3.12,
+        "dark": 3.19
+      }
     ],
     "contrastNonText": [],
     "distinguishable": "The link colour is the body text colour, so the underline is what separates a link from plain text.",
     "targetSize": "Medium is 21 high and Small is 18 high, below the 24 by 24 of 2.5.8 Target Size (Minimum, AA). Inline links inside a sentence are covered by the inline exception. Stand-alone links need spacing to meet it.",
     "naming": "Every link needs a clear destination in its own text."
   },
-  "example": {"element": "a", "attrs": {"href": "#example"}, "text": "Link", "labelProps": ["size", "state"], "skipStates": ["Hover", "Focus"], "stateAttrs": {"Disabled": {"aria-disabled": "true"}}, "dropAttrs": {"Disabled": ["href"]}},
-  "essential": ["when", "variants", "accessibility"],
+  "example": {
+    "element": "a",
+    "attrs": {
+      "href": "#example"
+    },
+    "text": "Link",
+    "labelProps": [
+      "size",
+      "state"
+    ],
+    "skipStates": [
+      "Hover",
+      "Focus"
+    ],
+    "stateAttrs": {
+      "Disabled": {
+        "aria-disabled": "true"
+      }
+    },
+    "dropAttrs": {
+      "Disabled": [
+        "href"
+      ]
+    }
+  },
+  "essential": [
+    "when",
+    "variants",
+    "accessibility"
+  ],
   "knownGaps": [
-    {"id": "link-hover-shift", "status": "measured", "text": "Hover and Focus switch from regular to bold, which widens the text by about 1px (Medium 25 to 26, Small 21 to 22), so neighbouring content shifts slightly. Accepted by the owner (D-32)."},
-    {"id": "link-standalone-target", "status": "inference", "text": "Stand-alone Small links (18 high) depend on surrounding spacing to meet 2.5.8."}
+    {
+      "id": "link-hover-shift",
+      "status": "measured",
+      "text": "Hover and Focus switch from regular to bold, which widens the text by about 1px (Medium 25 to 26, Small 21 to 22), so neighbouring content shifts slightly. Accepted by the owner (D-32)."
+    },
+    {
+      "id": "link-standalone-target",
+      "status": "inference",
+      "text": "Stand-alone Small links (18 high) depend on surrounding spacing to meet 2.5.8."
+    }
   ],
   "unverified": []
-}
-,
+},
 {
   "slug": "separator",
   "name": "Separator",
-  "figma": {"pageId": "2096:1916", "sets": [{"name": "Separator", "id": "2096:1918"}]},
+  "figma": {
+    "pageId": "2096:1916",
+    "sets": [
+      {
+        "name": "Separator",
+        "id": "2096:1918"
+      }
+    ]
+  },
   "summary": "Decorative horizontal rule that separates blocks of content. One variant, no states, no navigation function.",
   "whenToUse": [
     "Dividing groups of content inside a card, list or section when spacing alone is not enough."
@@ -196,10 +650,16 @@
   ],
   "properties": [],
   "layout": {
-    "all": {"height": 1, "width": "100 in the Figma specimen, full container width in CSS", "border": "Border/Default/Default"}
+    "all": {
+      "height": 1,
+      "width": "100 in the Figma specimen, full container width in CSS",
+      "border": "Border/Default/Default"
+    }
   },
   "stateTokens": {
-    "Default": {"text": "Border/Default/Default"}
+    "Default": {
+      "text": "Border/Default/Default"
+    }
   },
   "accessibility": {
     "contrastText": [],
@@ -207,8 +667,18 @@
     "meaning": "The line is decorative and carries no meaning, so it is hidden from assistive technology: <hr class=\"separator\" aria-hidden=\"true\">. It is exempt from the 3:1 non-text contrast of 1.4.11 because nothing depends on seeing it.",
     "specimenNote": "The Figma specimen is 100 wide only to show the line. The CSS line fills its container."
   },
-  "example": {"element": "hr", "void": true, "attrs": {"aria-hidden": "true"}},
-  "essential": ["when", "variants", "accessibility"],
+  "example": {
+    "element": "hr",
+    "void": true,
+    "attrs": {
+      "aria-hidden": "true"
+    }
+  },
+  "essential": [
+    "when",
+    "variants",
+    "accessibility"
+  ],
   "knownGaps": [],
   "unverified": []
 },
@@ -294,7 +764,23 @@
   "slug": "table",
   "name": "Table",
   "navGroup": "Overlays and data",
-  "figma": {"pageId": "2525:2", "sets": [{"name": "Table", "id": "2526:67"}, {"name": "Table Header Cell", "id": "2525:15"}, {"name": "Table Cell", "id": "2525:16"}]},
+  "figma": {
+    "pageId": "2525:2",
+    "sets": [
+      {
+        "name": "Table",
+        "id": "2526:67"
+      },
+      {
+        "name": "Table Header Cell",
+        "id": "2525:15"
+      },
+      {
+        "name": "Table Cell",
+        "id": "2525:16"
+      }
+    ]
+  },
   "summary": "Data table for comparing records across a few columns. A bordered wrapper with an optional caption, header cells, row headers and data cells. No sorting, selection, row hover or sticky header in this version.",
   "whenToUse": [
     "Comparing several records across the same attributes, such as components and their variant counts.",
@@ -306,17 +792,61 @@
     "Merged cells: rowspan and colspan are not supported."
   ],
   "properties": [
-    {"name": "State", "type": "variant", "options": ["Default", "Focus"], "default": "Default", "note": "Table. Focus is the ring on the focusable wrapper."},
-    {"name": "Caption", "type": "boolean", "default": "true", "note": "Table. Shown by default."},
-    {"name": "Align", "type": "variant", "options": ["Left", "Right"], "default": "Left", "note": "Table Header Cell and Table Cell. Right is for numeric columns."},
-    {"name": "Type", "type": "variant", "options": ["Data", "Row header"], "default": "Data", "note": "Table Cell."}
+    {
+      "name": "State",
+      "type": "variant",
+      "options": [
+        "Default",
+        "Focus"
+      ],
+      "default": "Default",
+      "note": "Table. Focus is the ring on the focusable wrapper."
+    },
+    {
+      "name": "Caption",
+      "type": "boolean",
+      "default": "true",
+      "note": "Table. Shown by default."
+    },
+    {
+      "name": "Align",
+      "type": "variant",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "default": "Left",
+      "note": "Table Header Cell and Table Cell. Right is for numeric columns."
+    },
+    {
+      "name": "Type",
+      "type": "variant",
+      "options": [
+        "Data",
+        "Row header"
+      ],
+      "default": "Data",
+      "note": "Table Cell."
+    }
   ],
   "layout": {
-    "all": {"width": 640, "height": 231, "radius": "Radius/radius-md", "padding": "Spacing/space-3 vertical, Spacing/space-4 horizontal (cells and caption)", "text": "Body/Regular/body-sm 13, headers Body/Medium/body-sm medium"}
+    "all": {
+      "width": 640,
+      "height": 231,
+      "radius": "Radius/radius-md",
+      "padding": "Spacing/space-3 vertical, Spacing/space-4 horizontal (cells and caption)",
+      "text": "Body/Regular/body-sm 13, headers Body/Medium/body-sm medium"
+    }
   },
   "stateTokens": {
-    "Default": {"text": "Text/Default/Default", "note": "wrapper Background/Default/Default, Border/Default/Default at Stroke/thin; header cell Background/Default/Secondary; caption Text/Default/Secondary"},
-    "Focus": {"text": "Text/Default/Default", "note": "Default plus the focus ring: Stroke/focus, Stroke/focus-gap, Border/Utilities/Focus Ring, Radius/radius-lg"}
+    "Default": {
+      "text": "Text/Default/Default",
+      "note": "wrapper Background/Default/Default, Border/Default/Default at Stroke/thin; header cell Background/Default/Secondary; caption Text/Default/Secondary"
+    },
+    "Focus": {
+      "text": "Text/Default/Default",
+      "note": "Default plus the focus ring: Stroke/focus, Stroke/focus-gap, Border/Utilities/Focus Ring, Radius/radius-lg"
+    }
   },
   "accessibility": {
     "contrastText": [],
@@ -344,9 +874,20 @@
     "Do not hide the caption with display or visibility. Use the hidden caption modifier instead.",
     "Interactive elements inside cells need their own unique accessible names."
   ],
-  "example": {"markup": "<div class=\"data-table\" role=\"region\" aria-labelledby=\"table-example-caption\" tabindex=\"0\">\n  <table class=\"data-table__grid\">\n    <caption class=\"data-table__caption\" id=\"table-example-caption\">Components documented so far and their variants</caption>\n    <thead>\n      <tr>\n        <th scope=\"col\" class=\"data-table__head-cell\">Component</th>\n        <th scope=\"col\" class=\"data-table__head-cell data-table__head-cell--end\">Variants</th>\n        <th scope=\"col\" class=\"data-table__head-cell\">Status</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <th scope=\"row\" class=\"data-table__row-header\">Button</th>\n        <td class=\"data-table__cell data-table__cell--end\">28</td>\n        <td class=\"data-table__cell\">Complete</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"data-table__row-header\">Badge</th>\n        <td class=\"data-table__cell data-table__cell--end\">5</td>\n        <td class=\"data-table__cell\">Complete</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"data-table__row-header\">Link</th>\n        <td class=\"data-table__cell data-table__cell--end\">8</td>\n        <td class=\"data-table__cell\">Complete</td>\n      </tr>\n    </tbody>\n  </table>\n</div>"},
-  "mapKeys": ["Table", "TableHeaderCell", "TableCell"],
-  "essential": ["when", "variants", "contract", "accessibility"],
+  "example": {
+    "markup": "<div class=\"data-table\" role=\"region\" aria-labelledby=\"table-example-caption\" tabindex=\"0\">\n  <table class=\"data-table__grid\">\n    <caption class=\"data-table__caption\" id=\"table-example-caption\">Components documented so far and their variants</caption>\n    <thead>\n      <tr>\n        <th scope=\"col\" class=\"data-table__head-cell\">Component</th>\n        <th scope=\"col\" class=\"data-table__head-cell data-table__head-cell--end\">Variants</th>\n        <th scope=\"col\" class=\"data-table__head-cell\">Status</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <th scope=\"row\" class=\"data-table__row-header\">Button</th>\n        <td class=\"data-table__cell data-table__cell--end\">28</td>\n        <td class=\"data-table__cell\">Complete</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"data-table__row-header\">Badge</th>\n        <td class=\"data-table__cell data-table__cell--end\">5</td>\n        <td class=\"data-table__cell\">Complete</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"data-table__row-header\">Link</th>\n        <td class=\"data-table__cell data-table__cell--end\">8</td>\n        <td class=\"data-table__cell\">Complete</td>\n      </tr>\n    </tbody>\n  </table>\n</div>"
+  },
+  "mapKeys": [
+    "Table",
+    "TableHeaderCell",
+    "TableCell"
+  ],
+  "essential": [
+    "when",
+    "variants",
+    "contract",
+    "accessibility"
+  ],
   "knownGaps": [],
   "unverified": []
 },
@@ -452,7 +993,11 @@
   "stateTokens": {},
   "accessibility": {
     "contrastText": [
-      {"case": "Placeholder (empty value) on the field fill, .input and .textarea (Text/Default/Tertiary)", "light": 6.27, "dark": 5.48}
+      {
+        "case": "Placeholder (empty value) on the field fill, .input and .textarea (Text/Default/Tertiary)",
+        "light": 6.27,
+        "dark": 5.48
+      }
     ],
     "contrastNonText": [],
     "note": "Every field needs a visible label tied with for and id, and the helper text is linked with aria-describedby.",
@@ -938,7 +1483,7 @@
     "meaning": "The summary text is the visible state of the field, so the state never relies on color alone."
   },
   "example": {
-    "markup": "<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-empty-label\">Topics</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-empty-trigger\" data-popover-trigger data-empty aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-empty-panel\" aria-labelledby=\"ms-empty-label ms-empty-value\" aria-describedby=\"ms-empty-help\">\n      <span class=\"multiselect__value\" id=\"ms-empty-value\">Select options</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-empty-panel\" role=\"dialog\" aria-labelledby=\"ms-empty-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-empty-1\" name=\"ms-empty\" value=\"option-1\">\n            <label class=\"checkbox__label\" for=\"ms-empty-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-empty-2\" name=\"ms-empty\" value=\"option-2\">\n            <label class=\"checkbox__label\" for=\"ms-empty-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-empty-3\" name=\"ms-empty\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-empty-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-empty-help\">Helper text</p>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-filled-label\">Topics</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-filled-trigger\" data-popover-trigger aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-filled-panel\" aria-labelledby=\"ms-filled-label ms-filled-value\" aria-describedby=\"ms-filled-help\">\n      <span class=\"multiselect__value\" id=\"ms-filled-value\">2 selected</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-filled-panel\" role=\"dialog\" aria-labelledby=\"ms-filled-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-filled-1\" name=\"ms-filled\" value=\"option-1\" checked>\n            <label class=\"checkbox__label\" for=\"ms-filled-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-filled-2\" name=\"ms-filled\" value=\"option-2\">\n            <label class=\"checkbox__label\" for=\"ms-filled-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-filled-3\" name=\"ms-filled\" value=\"option-3\" checked>\n            <label class=\"checkbox__label\" for=\"ms-filled-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-filled-help\">Helper text</p>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-error-label\">Topics</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-error-trigger\" data-popover-trigger data-empty aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-error-panel\" aria-labelledby=\"ms-error-label ms-error-value\" aria-invalid=\"true\" aria-describedby=\"ms-error-help\">\n      <span class=\"multiselect__value\" id=\"ms-error-value\">Select options</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-error-panel\" role=\"dialog\" aria-labelledby=\"ms-error-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-error-1\" name=\"ms-error\" value=\"option-1\">\n            <label class=\"checkbox__label\" for=\"ms-error-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-error-2\" name=\"ms-error\" value=\"option-2\">\n            <label class=\"checkbox__label\" for=\"ms-error-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-error-3\" name=\"ms-error\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-error-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-error-help\">Choose at least one topic.</p>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-disabled-label\">Topics</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-disabled-trigger\" data-popover-trigger data-empty aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-disabled-panel\" aria-labelledby=\"ms-disabled-label ms-disabled-value\" aria-describedby=\"ms-disabled-help\" disabled>\n      <span class=\"multiselect__value\" id=\"ms-disabled-value\">Select options</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-disabled-panel\" role=\"dialog\" aria-labelledby=\"ms-disabled-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-disabled-1\" name=\"ms-disabled\" value=\"option-1\">\n            <label class=\"checkbox__label\" for=\"ms-disabled-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-disabled-2\" name=\"ms-disabled\" value=\"option-2\">\n            <label class=\"checkbox__label\" for=\"ms-disabled-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-disabled-3\" name=\"ms-disabled\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-disabled-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-disabled-help\">Helper text</p>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-small-label\">Topics</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger multiselect__trigger--sm\" id=\"ms-small-trigger\" data-popover-trigger aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-small-panel\" aria-labelledby=\"ms-small-label ms-small-value\" aria-describedby=\"ms-small-help\">\n      <span class=\"multiselect__value\" id=\"ms-small-value\">Option 2</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-small-panel\" role=\"dialog\" aria-labelledby=\"ms-small-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-small-1\" name=\"ms-small\" value=\"option-1\">\n            <label class=\"checkbox__label\" for=\"ms-small-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-small-2\" name=\"ms-small\" value=\"option-2\" checked>\n            <label class=\"checkbox__label\" for=\"ms-small-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-small-3\" name=\"ms-small\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-small-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-small-help\">Helper text</p>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-bare-trigger\" data-popover-trigger data-empty aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-bare-panel\" aria-label=\"Topics\">\n      <span class=\"multiselect__value\" id=\"ms-bare-value\">Select options</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-bare-panel\" role=\"dialog\" aria-label=\"Topics\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-bare-1\" name=\"ms-bare\" value=\"option-1\">\n            <label class=\"checkbox__label\" for=\"ms-bare-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-bare-2\" name=\"ms-bare\" value=\"option-2\">\n            <label class=\"checkbox__label\" for=\"ms-bare-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-bare-3\" name=\"ms-bare\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-bare-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-scroll-label\">Topics (12 options)</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-scroll-trigger\" data-popover-trigger aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-scroll-panel\" aria-labelledby=\"ms-scroll-label ms-scroll-value\" aria-describedby=\"ms-scroll-help\">\n      <span class=\"multiselect__value\" id=\"ms-scroll-value\">3 selected</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-scroll-panel\" role=\"dialog\" aria-labelledby=\"ms-scroll-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics (12 options)</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-1\" name=\"ms-scroll\" value=\"option-1\" checked>\n            <label class=\"checkbox__label\" for=\"ms-scroll-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-2\" name=\"ms-scroll\" value=\"option-2\" checked>\n            <label class=\"checkbox__label\" for=\"ms-scroll-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-3\" name=\"ms-scroll\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-3\">Option 3</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-4\" name=\"ms-scroll\" value=\"option-4\" checked>\n            <label class=\"checkbox__label\" for=\"ms-scroll-4\">Option 4</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-5\" name=\"ms-scroll\" value=\"option-5\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-5\">Option 5</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-6\" name=\"ms-scroll\" value=\"option-6\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-6\">Option 6</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-7\" name=\"ms-scroll\" value=\"option-7\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-7\">Option 7</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-8\" name=\"ms-scroll\" value=\"option-8\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-8\">Option 8</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-9\" name=\"ms-scroll\" value=\"option-9\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-9\">Option 9</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-10\" name=\"ms-scroll\" value=\"option-10\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-10\">Option 10</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-11\" name=\"ms-scroll\" value=\"option-11\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-11\">Option 11</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-12\" name=\"ms-scroll\" value=\"option-12\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-12\">Option 12</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-scroll-help\">The list scrolls after 200px.</p>\n</div>"
+    "markup": "<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-empty-label\">Topics</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-empty-trigger\" data-popover-trigger data-empty aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-empty-panel\" aria-labelledby=\"ms-empty-label ms-empty-value\" aria-describedby=\"ms-empty-help\">\n      <span class=\"multiselect__value\" id=\"ms-empty-value\">Select options</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-empty-panel\" role=\"dialog\" aria-labelledby=\"ms-empty-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-empty-1\" name=\"ms-empty\" value=\"option-1\">\n            <label class=\"checkbox__label\" for=\"ms-empty-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-empty-2\" name=\"ms-empty\" value=\"option-2\">\n            <label class=\"checkbox__label\" for=\"ms-empty-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-empty-3\" name=\"ms-empty\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-empty-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-empty-help\">Helper text</p>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-filled-label\">Topics</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-filled-trigger\" data-popover-trigger aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-filled-panel\" aria-labelledby=\"ms-filled-label ms-filled-value\" aria-describedby=\"ms-filled-help\">\n      <span class=\"multiselect__value\" id=\"ms-filled-value\">2 selected</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-filled-panel\" role=\"dialog\" aria-labelledby=\"ms-filled-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-filled-1\" name=\"ms-filled\" value=\"option-1\" checked>\n            <label class=\"checkbox__label\" for=\"ms-filled-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-filled-2\" name=\"ms-filled\" value=\"option-2\">\n            <label class=\"checkbox__label\" for=\"ms-filled-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-filled-3\" name=\"ms-filled\" value=\"option-3\" checked>\n            <label class=\"checkbox__label\" for=\"ms-filled-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-filled-help\">Helper text</p>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-error-label\">Topics</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-error-trigger\" data-popover-trigger data-empty aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-error-panel\" aria-labelledby=\"ms-error-label ms-error-value\" aria-invalid=\"true\" aria-describedby=\"ms-error-help\">\n      <span class=\"multiselect__value\" id=\"ms-error-value\">Select options</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-error-panel\" role=\"dialog\" aria-labelledby=\"ms-error-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-error-1\" name=\"ms-error\" value=\"option-1\">\n            <label class=\"checkbox__label\" for=\"ms-error-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-error-2\" name=\"ms-error\" value=\"option-2\">\n            <label class=\"checkbox__label\" for=\"ms-error-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-error-3\" name=\"ms-error\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-error-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-error-help\">Choose at least one topic.</p>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-disabled-label\">Topics</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-disabled-trigger\" data-popover-trigger data-empty aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-disabled-panel\" aria-labelledby=\"ms-disabled-label ms-disabled-value\" aria-describedby=\"ms-disabled-help\" disabled>\n      <span class=\"multiselect__value\" id=\"ms-disabled-value\">Select options</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-disabled-panel\" role=\"dialog\" aria-labelledby=\"ms-disabled-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-disabled-1\" name=\"ms-disabled\" value=\"option-1\">\n            <label class=\"checkbox__label\" for=\"ms-disabled-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-disabled-2\" name=\"ms-disabled\" value=\"option-2\">\n            <label class=\"checkbox__label\" for=\"ms-disabled-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-disabled-3\" name=\"ms-disabled\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-disabled-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-disabled-help\">Helper text</p>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-small-label\">Topics</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger multiselect__trigger--sm\" id=\"ms-small-trigger\" data-popover-trigger aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-small-panel\" aria-labelledby=\"ms-small-label ms-small-value\" aria-describedby=\"ms-small-help\">\n      <span class=\"multiselect__value\" id=\"ms-small-value\">Option 2</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-small-panel\" role=\"dialog\" aria-labelledby=\"ms-small-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-small-1\" name=\"ms-small\" value=\"option-1\">\n            <label class=\"checkbox__label\" for=\"ms-small-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-small-2\" name=\"ms-small\" value=\"option-2\" checked>\n            <label class=\"checkbox__label\" for=\"ms-small-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-small-3\" name=\"ms-small\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-small-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-small-help\">Helper text</p>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-bare-trigger\" data-popover-trigger data-empty aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-bare-panel\" aria-label=\"Topics\">\n      <span class=\"multiselect__value\" id=\"ms-bare-value\">Select options</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-bare-panel\" role=\"dialog\" aria-label=\"Topics\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-bare-1\" name=\"ms-bare\" value=\"option-1\">\n            <label class=\"checkbox__label\" for=\"ms-bare-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-bare-2\" name=\"ms-bare\" value=\"option-2\">\n            <label class=\"checkbox__label\" for=\"ms-bare-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-bare-3\" name=\"ms-bare\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-bare-3\">Option 3</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-scroll-label\">Topics (12 options)</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-scroll-trigger\" data-popover-trigger aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-scroll-panel\" aria-labelledby=\"ms-scroll-label ms-scroll-value\" aria-describedby=\"ms-scroll-help\">\n      <span class=\"multiselect__value\" id=\"ms-scroll-value\">3 selected</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-scroll-panel\" role=\"dialog\" aria-labelledby=\"ms-scroll-label\" hidden>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Topics (12 options)</legend>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-1\" name=\"ms-scroll\" value=\"option-1\" checked>\n            <label class=\"checkbox__label\" for=\"ms-scroll-1\">Option 1</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-2\" name=\"ms-scroll\" value=\"option-2\" checked>\n            <label class=\"checkbox__label\" for=\"ms-scroll-2\">Option 2</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-3\" name=\"ms-scroll\" value=\"option-3\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-3\">Option 3</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-4\" name=\"ms-scroll\" value=\"option-4\" checked>\n            <label class=\"checkbox__label\" for=\"ms-scroll-4\">Option 4</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-5\" name=\"ms-scroll\" value=\"option-5\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-5\">Option 5</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-6\" name=\"ms-scroll\" value=\"option-6\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-6\">Option 6</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-7\" name=\"ms-scroll\" value=\"option-7\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-7\">Option 7</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-8\" name=\"ms-scroll\" value=\"option-8\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-8\">Option 8</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-9\" name=\"ms-scroll\" value=\"option-9\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-9\">Option 9</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-10\" name=\"ms-scroll\" value=\"option-10\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-10\">Option 10</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-11\" name=\"ms-scroll\" value=\"option-11\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-11\">Option 11</label>\n          </div>\n        </div>\n        <div class=\"multiselect__option\">\n          <div class=\"checkbox\">\n            <input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-scroll-12\" name=\"ms-scroll\" value=\"option-12\">\n            <label class=\"checkbox__label\" for=\"ms-scroll-12\">Option 12</label>\n          </div>\n        </div>\n      </fieldset>\n    </div>\n  </div>\n  <p class=\"field__help\" id=\"ms-scroll-help\">The list scrolls after 200px.</p>\n</div>\n<div class=\"field multiselect\" data-multiselect>\n  <span class=\"field__label\" id=\"ms-search-label\">Exam</span>\n  <div class=\"field__control\">\n    <button type=\"button\" class=\"multiselect__trigger\" id=\"ms-search-trigger\" data-popover-trigger data-empty aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"ms-search-panel\" aria-labelledby=\"ms-search-label ms-search-value\">\n      <span class=\"multiselect__value\" id=\"ms-search-value\">Select options</span>\n    </button>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n    <div class=\"multiselect__panel\" id=\"ms-search-panel\" role=\"dialog\" aria-labelledby=\"ms-search-label\" hidden>\n      <div class=\"multiselect__search field__control\">\n        <input type=\"search\" class=\"input input--sm\" data-multiselect-search aria-label=\"Search exams\" placeholder=\"Search\">\n      </div>\n      <div class=\"multiselect__actions\">\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"all\">Select all</button>\n        <button type=\"button\" class=\"link\" data-multiselect-action=\"clear\">Clear</button>\n      </div>\n      <fieldset class=\"multiselect__list\">\n        <legend class=\"visually-hidden\">Exam</legend>\n        <div class=\"multiselect__option\"><div class=\"checkbox\"><input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-search-0\" name=\"exam\" value=\"0\"><label class=\"checkbox__label\" for=\"ms-search-0\">Português 2024</label></div></div>\n        <div class=\"multiselect__option\"><div class=\"checkbox\"><input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-search-1\" name=\"exam\" value=\"1\"><label class=\"checkbox__label\" for=\"ms-search-1\">Matemática 2024</label></div></div>\n        <div class=\"multiselect__option\"><div class=\"checkbox\"><input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-search-2\" name=\"exam\" value=\"2\"><label class=\"checkbox__label\" for=\"ms-search-2\">Português 2025</label></div></div>\n        <div class=\"multiselect__option\"><div class=\"checkbox\"><input type=\"checkbox\" class=\"checkbox__input\" id=\"ms-search-3\" name=\"exam\" value=\"3\"><label class=\"checkbox__label\" for=\"ms-search-3\">Informática 2025</label></div></div>\n      </fieldset>\n      <p class=\"multiselect__empty\" role=\"status\" hidden>No results found.</p>\n    </div>\n  </div>\n</div>"
   },
   "essential": [
     "when",
@@ -960,7 +1505,8 @@
     "The panel holds .multiselect__actions (two .link buttons with data-multiselect-action=\"all\" and \"clear\") and a fieldset.multiselect__list with a visually hidden legend.",
     "Each option is .multiselect__option > .checkbox with a real input (type=\"checkbox\", name, value, a unique id) and its .checkbox__label (for). Options with the same name submit as several values.",
     "Small: add .multiselect__trigger--sm. Error: aria-invalid=\"true\" on the trigger. Disabled: the disabled attribute on the trigger. Empty: data-empty on the trigger (the script keeps it).",
-    "Load js/position.js, js/popover.js and js/multiselect.js, in that order. Without the scripts the panel can be shown by removing hidden, and the CSS places it below the trigger."
+    "Load js/position.js, js/popover.js and js/multiselect.js, in that order. Without the scripts the panel can be shown by removing hidden, and the CSS places it below the trigger.",
+    "Search (optional): .multiselect__search with input[data-multiselect-search] as the first child of the panel, and .multiselect__empty (hidden) after the list."
   ],
   "positioning": [
     "The panel is inside .field__control, which is positioned, so its width is the trigger width in CSS alone.",
@@ -1421,7 +1967,7 @@
     "meaning": "The dismiss button needs an accessible name, and the type never relies on color alone: the glyph and the text say it too. Live-region roles (alert, status) announce content that is inserted into the page. An Alert already present when the page loads needs no role to be read: apply the role when you inject the message. MDN: developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role and .../status_role."
   },
   "example": {
-    "markup": "<div class=\"alert alert--info\" role=\"status\">\n  <span class=\"alert__icon\" aria-hidden=\"true\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z\"/></svg></span>\n  <div class=\"alert__content\">\n    <p class=\"alert__title\">Title</p>\n    <p class=\"alert__description\">Description of the message goes here.</p>\n    <a class=\"alert__action\" href=\"#example\">Action</a>\n  </div>\n  <button type=\"button\" class=\"alert__dismiss\" aria-label=\"Dismiss\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg></button>\n</div>\n<div class=\"alert alert--success\" role=\"status\">\n  <span class=\"alert__icon\" aria-hidden=\"true\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z\"/></svg></span>\n  <div class=\"alert__content\">\n    <p class=\"alert__title\">Title</p>\n    <p class=\"alert__description\">Description of the message goes here.</p>\n    <a class=\"alert__action\" href=\"#example\">Action</a>\n  </div>\n  <button type=\"button\" class=\"alert__dismiss\" aria-label=\"Dismiss\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg></button>\n</div>\n<div class=\"alert alert--warning\" role=\"status\">\n  <span class=\"alert__icon\" aria-hidden=\"true\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z\"/></svg></span>\n  <div class=\"alert__content\">\n    <p class=\"alert__title\">Title</p>\n    <p class=\"alert__description\">Description of the message goes here.</p>\n    <a class=\"alert__action\" href=\"#example\">Action</a>\n  </div>\n  <button type=\"button\" class=\"alert__dismiss\" aria-label=\"Dismiss\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg></button>\n</div>\n<div class=\"alert alert--error\" role=\"alert\">\n  <span class=\"alert__icon\" aria-hidden=\"true\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z\"/></svg></span>\n  <div class=\"alert__content\">\n    <p class=\"alert__title\">Title</p>\n    <p class=\"alert__description\">Description of the message goes here.</p>\n    <a class=\"alert__action\" href=\"#example\">Action</a>\n  </div>\n  <button type=\"button\" class=\"alert__dismiss\" aria-label=\"Dismiss\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg></button>\n</div>"
+    "markup": "<div class=\"alert alert--info\" role=\"status\">\n  <span class=\"alert__icon\" aria-hidden=\"true\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z\"/></svg></span>\n  <div class=\"alert__content\">\n    <p class=\"alert__title\">Title</p>\n    <p class=\"alert__description\">Description of the message goes here.</p>\n    <a class=\"alert__action\" href=\"#example\">Action</a>\n  </div>\n  <button type=\"button\" class=\"alert__dismiss\" aria-label=\"Dismiss\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg></button>\n</div>\n<div class=\"alert alert--success\" role=\"status\">\n  <span class=\"alert__icon\" aria-hidden=\"true\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z\"/></svg></span>\n  <div class=\"alert__content\">\n    <p class=\"alert__title\">Title</p>\n    <p class=\"alert__description\">Description of the message goes here.</p>\n    <a class=\"alert__action\" href=\"#example\">Action</a>\n  </div>\n  <button type=\"button\" class=\"alert__dismiss\" aria-label=\"Dismiss\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg></button>\n</div>\n<div class=\"alert alert--warning\" role=\"status\">\n  <span class=\"alert__icon\" aria-hidden=\"true\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z\"/></svg></span>\n  <div class=\"alert__content\">\n    <p class=\"alert__title\">Title</p>\n    <p class=\"alert__description\">Description of the message goes here.</p>\n    <a class=\"alert__action\" href=\"#example\">Action</a>\n  </div>\n  <button type=\"button\" class=\"alert__dismiss\" aria-label=\"Dismiss\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg></button>\n</div>\n<div class=\"alert alert--error\" role=\"alert\">\n  <span class=\"alert__icon\" aria-hidden=\"true\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z\"/></svg></span>\n  <div class=\"alert__content\">\n    <p class=\"alert__title\">Title</p>\n    <p class=\"alert__description\">Description of the message goes here.</p>\n    <a class=\"alert__action\" href=\"#example\">Action</a>\n  </div>\n  <button type=\"button\" class=\"alert__dismiss\" aria-label=\"Dismiss\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg></button>\n</div>\n<div class=\"alert alert--info\" role=\"status\">\n  <span class=\"alert__icon\" aria-hidden=\"true\"><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z\"/></svg></span>\n  <div class=\"alert__content\">\n    <p class=\"alert__title\">Session in progress</p>\n    <p class=\"alert__description\">You stopped at question 12.</p>\n    <div class=\"alert__actions\"><button type=\"button\" class=\"alert__action\">Continue</button><button type=\"button\" class=\"alert__action\">Discard</button></div>\n  </div>\n</div>"
   },
   "essential": [
     "when",
@@ -1450,7 +1996,11 @@
       "text": "The 1px border against the page background (1.4.11, 3:1): Info 7.54:1 Light and 2.26:1 Dark, Success 3.25 and 5.25, Warning 2.63 and 6.49, Error 5.87 and 6.88. Failures: Info in Dark (2.26) and Warning in Light (2.63); Success against its own fill is 2.86 in Light. The type is also carried by the glyph, the fill and the text, and the status icon passes 3:1 in every type (4.78 to 9.52)."
     }
   ],
-  "unverified": []
+  "unverified": [],
+  "mapKeys": [
+    "Alert",
+    "AlertAction"
+  ]
 },
 {
   "slug": "toast",
@@ -1570,8 +2120,16 @@
       "status": "measured",
       "text": "The Toast border (Border/Default/Default) is 1.29:1 on the page background in Light and 1.28:1 in Dark, under the 3:1 of WCAG 1.4.11. The shadow (Shadow/lg) does not count as a boundary for that criterion. The text and icons pass."
     },
-    {"id": "toast-over-overlay-screen-reader", "status": "unverified", "text": "Whether a screen reader announces a Toast shown over an open Modal or Bottom Sheet was not tested. Verified in the browser: the Toast stays visible above the scrim (layer 500 over 200), a pointer can reach it, and Tab does not."},
-    {"id": "toast-dismiss-target-size", "status": "measured", "text": "The dismiss button is 16 by 16 as in Figma. A transparent ::after grows the hit area to 24 by 24 (WCAG 2.5.8). The action sits about 12px from the dismiss, so the grown area (4px beyond the button) does not overlap the action."}
+    {
+      "id": "toast-over-overlay-screen-reader",
+      "status": "unverified",
+      "text": "Whether a screen reader announces a Toast shown over an open Modal or Bottom Sheet was not tested. Verified in the browser: the Toast stays visible above the scrim (layer 500 over 200), a pointer can reach it, and Tab does not."
+    },
+    {
+      "id": "toast-dismiss-target-size",
+      "status": "measured",
+      "text": "The dismiss button is 16 by 16 as in Figma. A transparent ::after grows the hit area to 24 by 24 (WCAG 2.5.8). The action sits about 12px from the dismiss, so the grown area (4px beyond the button) does not overlap the action."
+    }
   ],
   "unverified": []
 },
@@ -1820,7 +2378,15 @@
 {
   "slug": "progress",
   "name": "Progress",
-  "figma": {"pageId": "2409:141", "sets": [{"name": "Progress", "id": "2409:172"}]},
+  "figma": {
+    "pageId": "2409:141",
+    "sets": [
+      {
+        "name": "Progress",
+        "id": "2409:172"
+      }
+    ]
+  },
   "summary": "Determinate progress: an 8px track with a fill, an optional label and an optional value. Figma shows five values (0, 25, 50, 75, 100); in code the fill is any percentage.",
   "whenToUse": [
     "An operation whose progress is known, such as an upload or a step count."
@@ -1829,46 +2395,119 @@
     "A wait with no known percentage: use Spinner."
   ],
   "properties": [
-    {"name": "Value", "type": "variant", "options": ["0", "25", "50", "75", "100"], "default": "0"},
-    {"name": "Label", "type": "text", "default": "Label"},
-    {"name": "Show label", "type": "boolean", "default": "true"},
-    {"name": "Show value", "type": "boolean", "default": "true"}
+    {
+      "name": "Value",
+      "type": "variant",
+      "options": [
+        "0",
+        "25",
+        "50",
+        "75",
+        "100"
+      ],
+      "default": "0"
+    },
+    {
+      "name": "Label",
+      "type": "text",
+      "default": "Label"
+    },
+    {
+      "name": "Show label",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "Show value",
+      "type": "boolean",
+      "default": "true"
+    }
   ],
   "layout": {
-    "all": {"height": "37 with the label and the value", "track": "8 high, Radius/radius-pill", "gap": "Spacing/space-2 between the label row and the track"}
+    "all": {
+      "height": "37 with the label and the value",
+      "track": "8 high, Radius/radius-pill",
+      "gap": "Spacing/space-2 between the label row and the track"
+    }
   },
   "stateTokens": {},
   "accessibility": {
     "contrastText": [
-      {"case": "Label on the page", "light": 19.42, "dark": 17.06},
-      {"case": "Value on the page", "light": 10.76, "dark": 8.37}
+      {
+        "case": "Label on the page",
+        "light": 19.42,
+        "dark": 17.06
+      },
+      {
+        "case": "Value on the page",
+        "light": 10.76,
+        "dark": 8.37
+      }
     ],
     "contrastNonText": [
-      {"case": "Fill vs track (needs 3:1)", "light": 6.23, "dark": 5.35},
-      {"case": "Fill vs page", "light": 19.42, "dark": 17.06},
-      {"case": "Track vs page (Border/Utilities/Input, needs 3:1)", "light": 3.12, "dark": 3.19}
+      {
+        "case": "Fill vs track (needs 3:1)",
+        "light": 6.23,
+        "dark": 5.35
+      },
+      {
+        "case": "Fill vs page",
+        "light": 19.42,
+        "dark": 17.06
+      },
+      {
+        "case": "Track vs page (Border/Utilities/Input, needs 3:1)",
+        "light": 3.12,
+        "dark": 3.19
+      }
     ],
     "note": "A div with role=\"progressbar\", aria-valuemin, aria-valuemax and aria-valuenow, named by the label (aria-labelledby) or by aria-label.",
     "meaning": "The visible value is hidden from assistive technology because the progressbar already reports it. The five Figma values have modifier classes (.progress__bar--0 to --100). Any other percentage is set with the --progress-value custom property on the bar, and the author keeps aria-valuenow in sync with it: CSS cannot read the ARIA attribute."
   },
-  "example": {"markup": "<div class=\"progress\">\n  <div class=\"progress__header\">\n    <span class=\"progress__label\" id=\"up25-label\">Uploading</span>\n    <span class=\"progress__value\" aria-hidden=\"true\">25%</span>\n  </div>\n  <div class=\"progress__bar progress__bar--25\" role=\"progressbar\" aria-labelledby=\"up25-label\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"25\">\n    <span class=\"progress__fill\"></span>\n  </div>\n</div>\n<div class=\"progress\">\n  <div class=\"progress__header\">\n    <span class=\"progress__label\" id=\"up75-label\">Uploading</span>\n    <span class=\"progress__value\" aria-hidden=\"true\">75%</span>\n  </div>\n  <div class=\"progress__bar progress__bar--75\" role=\"progressbar\" aria-labelledby=\"up75-label\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"75\">\n    <span class=\"progress__fill\"></span>\n  </div>\n</div>"},
+  "example": {
+    "markup": "<div class=\"progress\">\n  <div class=\"progress__header\">\n    <span class=\"progress__label\" id=\"up25-label\">Uploading</span>\n    <span class=\"progress__value\" aria-hidden=\"true\">25%</span>\n  </div>\n  <div class=\"progress__bar progress__bar--25\" role=\"progressbar\" aria-labelledby=\"up25-label\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"25\">\n    <span class=\"progress__fill\"></span>\n  </div>\n</div>\n<div class=\"progress\">\n  <div class=\"progress__header\">\n    <span class=\"progress__label\" id=\"up75-label\">Uploading</span>\n    <span class=\"progress__value\" aria-hidden=\"true\">75%</span>\n  </div>\n  <div class=\"progress__bar progress__bar--75\" role=\"progressbar\" aria-labelledby=\"up75-label\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"75\">\n    <span class=\"progress__fill\"></span>\n  </div>\n</div>"
+  },
   "essential": [
     "when",
     "variants",
     "accessibility"
   ],
   "knownGaps": [
-    {"id": "progress-native-element", "status": "measured", "text": "The native <progress> matched the geometry in Chromium, Firefox and WebKit, but Firefox draws the fill (::-moz-progress-bar) without honoring transitions: the fill jumped, while Chromium and WebKit animated. The component is therefore a div with role=\"progressbar\". Decision for the owner to confirm."},
-    {"id": "progress-indeterminate-not-designed", "status": "documented", "text": "Figma has no indeterminate Progress. For a wait with no known percentage use Spinner."},
-    {"id": "progress-motion", "status": "inference", "text": "Figma defines no fill motion. The fill animates its width with the base duration and ease-in-out; the global reduced-motion rule removes it."},
-    {"id": "progress-height-rounding", "status": "measured", "text": "The block measures 36.8 with the 13px label at line-height 1.6 and the 8px track plus Spacing/space-2; Figma shows 37."}
+    {
+      "id": "progress-native-element",
+      "status": "measured",
+      "text": "The native <progress> matched the geometry in Chromium, Firefox and WebKit, but Firefox draws the fill (::-moz-progress-bar) without honoring transitions: the fill jumped, while Chromium and WebKit animated. The component is therefore a div with role=\"progressbar\". Decision for the owner to confirm."
+    },
+    {
+      "id": "progress-indeterminate-not-designed",
+      "status": "documented",
+      "text": "Figma has no indeterminate Progress. For a wait with no known percentage use Spinner."
+    },
+    {
+      "id": "progress-motion",
+      "status": "inference",
+      "text": "Figma defines no fill motion. The fill animates its width with the base duration and ease-in-out; the global reduced-motion rule removes it."
+    },
+    {
+      "id": "progress-height-rounding",
+      "status": "measured",
+      "text": "The block measures 36.8 with the 13px label at line-height 1.6 and the 8px track plus Spacing/space-2; Figma shows 37."
+    }
   ],
   "unverified": []
 },
 {
   "slug": "spinner",
   "name": "Spinner",
-  "figma": {"pageId": "2409:231", "sets": [{"name": "Spinner", "id": "2409:232"}]},
+  "figma": {
+    "pageId": "2409:231",
+    "sets": [
+      {
+        "name": "Spinner",
+        "id": "2409:232"
+      }
+    ]
+  },
   "summary": "A 24 by 24 ring with an arc of about 99 degrees that turns once per second in a linear rotation, for a wait with no known duration. One size.",
   "whenToUse": [
     "A short wait with no known percentage, such as loading a list."
@@ -1879,35 +2518,69 @@
   ],
   "properties": [],
   "layout": {
-    "all": {"size": "24 by 24", "ring": "2.4 thick (Stroke/thick)", "arc": "about 99 degrees from 12 o'clock"}
+    "all": {
+      "size": "24 by 24",
+      "ring": "2.4 thick (Stroke/thick)",
+      "arc": "about 99 degrees from 12 o'clock"
+    }
   },
   "stateTokens": {},
   "accessibility": {
     "contrastText": [],
     "contrastNonText": [
-      {"case": "Arc vs page (needs 3:1)", "light": 19.42, "dark": 17.06},
-      {"case": "Ring track vs page", "light": 1.29, "dark": 1.28}
+      {
+        "case": "Arc vs page (needs 3:1)",
+        "light": 19.42,
+        "dark": 17.06
+      },
+      {
+        "case": "Ring track vs page",
+        "light": 1.29,
+        "dark": 1.28
+      }
     ],
     "note": "A container with role=\"status\" and visually hidden text, written by the author in the language of the page; the ring is aria-hidden.",
     "meaning": "The spinner only says that something is busy. It has no value, so it is not an indeterminate progressbar. Under prefers-reduced-motion the rotation becomes an opacity pulse."
   },
-  "example": {"markup": "<div class=\"spinner\" role=\"status\">\n  <span class=\"spinner__ring\" aria-hidden=\"true\"></span>\n  <span class=\"visually-hidden\">Loading</span>\n</div>"},
+  "example": {
+    "markup": "<div class=\"spinner\" role=\"status\">\n  <span class=\"spinner__ring\" aria-hidden=\"true\"></span>\n  <span class=\"visually-hidden\">Loading</span>\n</div>"
+  },
   "essential": [
     "when",
     "variants",
     "accessibility"
   ],
   "knownGaps": [
-    {"id": "spinner-easing-observation", "status": "documented", "text": "The rotation is linear, one turn per second (Figma Core, decided in v2.12.0). With ease-in-out over a full turn the arc nearly stopped at 12 o'clock once per turn, so the curve was changed. ease-in-out stays only on the pulses: the Spinner reduced-motion pulse and the Skeleton pulse."},
-    {"id": "spinner-reduced-motion", "status": "inference", "text": "Under prefers-reduced-motion the ring pulses its opacity between 1 and 0.3 over 1.6s instead of turning. Figma does not name the replacement; the CSS overrides the global reduced-motion rule for this one animation, with !important, because a stopped spinner would look frozen."},
-    {"id": "spinner-track-contrast", "status": "measured", "text": "The ring track is 1.29:1 on the page in Light and 1.28:1 in Dark. The track is a guide: the arc carries the state and the busy state is announced through role=status. The arc passes (19.42 and 17.06)."}
+    {
+      "id": "spinner-easing-observation",
+      "status": "documented",
+      "text": "The rotation is linear, one turn per second (Figma Core, decided in v2.12.0). With ease-in-out over a full turn the arc nearly stopped at 12 o'clock once per turn, so the curve was changed. ease-in-out stays only on the pulses: the Spinner reduced-motion pulse and the Skeleton pulse."
+    },
+    {
+      "id": "spinner-reduced-motion",
+      "status": "inference",
+      "text": "Under prefers-reduced-motion the ring pulses its opacity between 1 and 0.3 over 1.6s instead of turning. Figma does not name the replacement; the CSS overrides the global reduced-motion rule for this one animation, with !important, because a stopped spinner would look frozen."
+    },
+    {
+      "id": "spinner-track-contrast",
+      "status": "measured",
+      "text": "The ring track is 1.29:1 on the page in Light and 1.28:1 in Dark. The track is a guide: the arc carries the state and the busy state is announced through role=status. The arc passes (19.42 and 17.06)."
+    }
   ],
   "unverified": []
 },
 {
   "slug": "skeleton",
   "name": "Skeleton",
-  "figma": {"pageId": "2409:295", "sets": [{"name": "Skeleton", "id": "2409:300"}]},
+  "figma": {
+    "pageId": "2409:295",
+    "sets": [
+      {
+        "name": "Skeleton",
+        "id": "2409:300"
+      }
+    ]
+  },
   "summary": "A placeholder that imitates the shape of content while it loads: Text (12 high), Title (20), Avatar (40 circle) and Block (120). The width is fluid; Figma shows 240 for Text and Block and 160 for Title.",
   "whenToUse": [
     "A load of the page layout that takes more than about 300ms, so the page does not jump when the content arrives."
@@ -1917,37 +2590,79 @@
     "A single control waiting for a result: use Spinner."
   ],
   "properties": [
-    {"name": "Shape", "type": "variant", "options": ["Text", "Title", "Avatar", "Block"], "default": "Text"}
+    {
+      "name": "Shape",
+      "type": "variant",
+      "options": [
+        "Text",
+        "Title",
+        "Avatar",
+        "Block"
+      ],
+      "default": "Text"
+    }
   ],
   "layout": {
-    "all": {"text": "12 high, Radius/radius-sm", "title": "20 high, Radius/radius-sm", "avatar": "40 by 40, Radius/radius-pill", "block": "120 high, Radius/radius-md", "fill": "Border/Default/Default, no stroke"}
+    "all": {
+      "text": "12 high, Radius/radius-sm",
+      "title": "20 high, Radius/radius-sm",
+      "avatar": "40 by 40, Radius/radius-pill",
+      "block": "120 high, Radius/radius-md",
+      "fill": "Border/Default/Default, no stroke"
+    }
   },
   "stateTokens": {},
   "accessibility": {
     "contrastText": [],
     "contrastNonText": [
-      {"case": "Fill vs page (decorative, no 3:1 requirement)", "light": 1.29, "dark": 1.28}
+      {
+        "case": "Fill vs page (decorative, no 3:1 requirement)",
+        "light": 1.29,
+        "dark": 1.28
+      }
     ],
     "note": "The container carries aria-busy=\"true\" and the pieces are aria-hidden.",
     "meaning": "The pieces are decorative. aria-busy tells assistive technology the region is still loading; when the real content arrives, remove it. The pulse stops under prefers-reduced-motion."
   },
-  "example": {"markup": "<div aria-busy=\"true\">\n  <span class=\"skeleton skeleton--title\" aria-hidden=\"true\"></span>\n  <span class=\"skeleton skeleton--text\" aria-hidden=\"true\"></span>\n  <span class=\"skeleton skeleton--text\" aria-hidden=\"true\"></span>\n</div>\n<span class=\"skeleton skeleton--avatar\" aria-hidden=\"true\"></span>\n<span class=\"skeleton skeleton--block\" aria-hidden=\"true\"></span>"},
+  "example": {
+    "markup": "<div aria-busy=\"true\">\n  <span class=\"skeleton skeleton--title\" aria-hidden=\"true\"></span>\n  <span class=\"skeleton skeleton--text\" aria-hidden=\"true\"></span>\n  <span class=\"skeleton skeleton--text\" aria-hidden=\"true\"></span>\n</div>\n<span class=\"skeleton skeleton--avatar\" aria-hidden=\"true\"></span>\n<span class=\"skeleton skeleton--block\" aria-hidden=\"true\"></span>"
+  },
   "essential": [
     "when",
     "variants",
     "accessibility"
   ],
   "knownGaps": [
-    {"id": "skeleton-duration", "status": "inference", "text": "Figma describes a soft pulse in ease-in-out but gives no duration. The CSS uses two periods of --duration-deliberate for a full cycle (opacity 1 to 0.5 and back). This is a reading of the data; the owner confirms or gives the value."},
-    {"id": "skeleton-width", "status": "documented", "text": "Figma shows fixed widths (240, 160). The CSS is fluid: the width belongs to the layout, set on the piece or its container."},
-    {"id": "skeleton-contrast", "status": "measured", "text": "The fill is 1.29:1 on the page in Light and 1.28:1 in Dark. The pieces are decorative placeholders; whether 1.4.11 applies to them is contested in the literature and there is no normative text, so it stays a documented gap."}
+    {
+      "id": "skeleton-duration",
+      "status": "inference",
+      "text": "Figma describes a soft pulse in ease-in-out but gives no duration. The CSS uses two periods of --duration-deliberate for a full cycle (opacity 1 to 0.5 and back). This is a reading of the data; the owner confirms or gives the value."
+    },
+    {
+      "id": "skeleton-width",
+      "status": "documented",
+      "text": "Figma shows fixed widths (240, 160). The CSS is fluid: the width belongs to the layout, set on the piece or its container."
+    },
+    {
+      "id": "skeleton-contrast",
+      "status": "measured",
+      "text": "The fill is 1.29:1 on the page in Light and 1.28:1 in Dark. The pieces are decorative placeholders; whether 1.4.11 applies to them is contested in the literature and there is no normative text, so it stays a documented gap."
+    }
   ],
   "unverified": []
 },
 {
   "slug": "icon-button",
   "name": "Icon Button",
-  "figma": {"pageId": "11:5", "sets": [{"name": "Icon Button", "id": "2016:307"}]},
+  "figma": {
+    "pageId": "11:5",
+    "sets": [
+      {
+        "name": "Icon Button",
+        "id": "2016:307"
+      }
+    ]
+  },
   "summary": "A round button with one 24px icon, 44 by 44 (Medium) or 36 by 36 (Small), in Primary, Secondary, Ghost and Destructive, with Default, Loading, Hover, Focus and Disabled. It has no visible text, so it needs an accessible name.",
   "whenToUse": [
     "A compact action whose icon is well known, such as add or close.",
@@ -1958,38 +2673,184 @@
     "The dismiss of an Alert or Toast: they have their own 16px control."
   ],
   "properties": [
-    {"name": "Style", "type": "variant", "options": ["Primary", "Secondary", "Ghost", "Destructive"], "default": "Primary"},
-    {"name": "Size", "type": "variant", "options": ["Medium", "Small"], "default": "Medium"},
-    {"name": "State", "type": "variant", "options": ["Default", "Loading", "Hover", "Focus", "Disabled"], "default": "Default", "note": "Loading was added on 2026-12-01 (40 variants in total)."},
-    {"name": "Icon", "type": "instance swap", "default": "Plus"}
+    {
+      "name": "Style",
+      "type": "variant",
+      "options": [
+        "Primary",
+        "Secondary",
+        "Ghost",
+        "Destructive"
+      ],
+      "default": "Primary"
+    },
+    {
+      "name": "Size",
+      "type": "variant",
+      "options": [
+        "Medium",
+        "Small"
+      ],
+      "default": "Medium"
+    },
+    {
+      "name": "State",
+      "type": "variant",
+      "options": [
+        "Default",
+        "Loading",
+        "Hover",
+        "Focus",
+        "Disabled"
+      ],
+      "default": "Default",
+      "note": "Loading was added on 2026-12-01 (40 variants in total)."
+    },
+    {
+      "name": "Icon",
+      "type": "instance swap",
+      "default": "Plus"
+    }
   ],
   "layout": {
-    "all": {"size": "Medium 44 by 44 (Size/control-md, WCAG 2.5.5), Small 36 by 36 (Size/control-sm, above WCAG 2.5.8)", "radius": "Radius/radius-pill", "icon": "24 by 24 in both sizes", "focusRing": "52 by 52 around Medium and 44 by 44 around Small (size plus 2 x (2 ring + 2 gap))"}
+    "all": {
+      "size": "Medium 44 by 44 (Size/control-md, WCAG 2.5.5), Small 36 by 36 (Size/control-sm, above WCAG 2.5.8)",
+      "radius": "Radius/radius-pill",
+      "icon": "24 by 24 in both sizes",
+      "focusRing": "52 by 52 around Medium and 44 by 44 around Small (size plus 2 x (2 ring + 2 gap))"
+    }
   },
   "stateTokens": {
-    "Primary": {"default": {"fill": "Background/Neutral/Default"}, "hover": {"fill": "Background/Neutral/Hover"}, "focus": "Default plus focus ring", "disabled": {"fill": "Background/Disabled/Default", "stroke": "Border/Disabled/Default"}},
-    "Secondary": {"default": {"fill": "Background/Default/Alt"}, "hover": {"fill": "Background/Neutral/Hover"}, "focus": "Default (fill Background/Default/Alt, no stroke) plus focus ring", "disabled": {"fill": "Background/Disabled/Default", "stroke": "Border/Disabled/Default"}},
-    "Ghost": {"default": {"fill": "none"}, "hover": {"fill": "Background/Neutral/Hover"}, "focus": "Default plus focus ring", "disabled": {"fill": "none"}},
-    "Destructive": {"default": {"fill": "Functional/error"}, "hover": {"fill": "Background/Danger/Hover"}, "focus": "Default plus focus ring", "disabled": {"fill": "Background/Disabled/Default", "stroke": "Border/Disabled/Default"}}
+    "Primary": {
+      "default": {
+        "fill": "Background/Neutral/Default"
+      },
+      "hover": {
+        "fill": "Background/Neutral/Hover"
+      },
+      "focus": "Default plus focus ring",
+      "disabled": {
+        "fill": "Background/Disabled/Default",
+        "stroke": "Border/Disabled/Default"
+      }
+    },
+    "Secondary": {
+      "default": {
+        "fill": "Background/Default/Alt"
+      },
+      "hover": {
+        "fill": "Background/Neutral/Hover"
+      },
+      "focus": "Default (fill Background/Default/Alt, no stroke) plus focus ring",
+      "disabled": {
+        "fill": "Background/Disabled/Default",
+        "stroke": "Border/Disabled/Default"
+      }
+    },
+    "Ghost": {
+      "default": {
+        "fill": "none"
+      },
+      "hover": {
+        "fill": "Background/Neutral/Hover"
+      },
+      "focus": "Default plus focus ring",
+      "disabled": {
+        "fill": "none"
+      }
+    },
+    "Destructive": {
+      "default": {
+        "fill": "Functional/error"
+      },
+      "hover": {
+        "fill": "Background/Danger/Hover"
+      },
+      "focus": "Default plus focus ring",
+      "disabled": {
+        "fill": "Background/Disabled/Default",
+        "stroke": "Border/Disabled/Default"
+      }
+    }
   },
   "accessibility": {
     "contrastText": [],
     "contrastNonText": [
-      {"case": "Primary icon on its fill (needs 3:1)", "light": 19.42, "dark": 19.42},
-      {"case": "Primary Hover icon on its fill", "light": 10.76, "dark": 15.05},
-      {"case": "Primary fill vs page", "light": 19.42, "dark": 17.06},
-      {"case": "Ghost icon on the page (needs 3:1)", "light": 10.76, "dark": 8.37},
-      {"case": "Ghost Hover icon on its fill (same pair as Button Ghost Hover)", "light": 10.76, "dark": 15.05},
-      {"case": "Secondary icon on its Background/Default/Alt fill (needs 3:1)", "light": 18.15, "dark": 15.17},
-      {"case": "Secondary Hover icon on its fill (same pair as Primary Hover)", "light": 10.76, "dark": 15.05},
-      {"case": "Secondary fill vs page (only matters if the fill is the sole boundary; see icon-button-secondary-no-border)", "light": 1.07, "dark": 1.12},
-      {"case": "Focus ring vs the Secondary fill", "light": 6.04, "dark": 9.55},
-      {"case": "Destructive icon on its fill (same pair as Button Destructive)", "light": 5.87, "dark": 5.87},
-      {"case": "Destructive Hover icon on its fill", "light": 10.22, "dark": 10.22},
-      {"case": "Disabled Primary icon on its fill (exempt, inactive)", "light": 2.41, "dark": 2.48},
-      {"case": "Disabled Secondary icon on its fill (exempt, inactive)", "light": 2.41, "dark": 2.48},
-      {"case": "Disabled Ghost icon on the page (exempt, inactive)", "light": 3.12, "dark": 3.19},
-      {"case": "Focus ring vs page (needs 3:1)", "light": 6.46, "dark": 10.74}
+      {
+        "case": "Primary icon on its fill (needs 3:1)",
+        "light": 19.42,
+        "dark": 19.42
+      },
+      {
+        "case": "Primary Hover icon on its fill",
+        "light": 10.76,
+        "dark": 15.05
+      },
+      {
+        "case": "Primary fill vs page",
+        "light": 19.42,
+        "dark": 17.06
+      },
+      {
+        "case": "Ghost icon on the page (needs 3:1)",
+        "light": 10.76,
+        "dark": 8.37
+      },
+      {
+        "case": "Ghost Hover icon on its fill (same pair as Button Ghost Hover)",
+        "light": 10.76,
+        "dark": 15.05
+      },
+      {
+        "case": "Secondary icon on its Background/Default/Alt fill (needs 3:1)",
+        "light": 18.15,
+        "dark": 15.17
+      },
+      {
+        "case": "Secondary Hover icon on its fill (same pair as Primary Hover)",
+        "light": 10.76,
+        "dark": 15.05
+      },
+      {
+        "case": "Secondary fill vs page (only matters if the fill is the sole boundary; see icon-button-secondary-no-border)",
+        "light": 1.07,
+        "dark": 1.12
+      },
+      {
+        "case": "Focus ring vs the Secondary fill",
+        "light": 6.04,
+        "dark": 9.55
+      },
+      {
+        "case": "Destructive icon on its fill (same pair as Button Destructive)",
+        "light": 5.87,
+        "dark": 5.87
+      },
+      {
+        "case": "Destructive Hover icon on its fill",
+        "light": 10.22,
+        "dark": 10.22
+      },
+      {
+        "case": "Disabled Primary icon on its fill (exempt, inactive)",
+        "light": 2.41,
+        "dark": 2.48
+      },
+      {
+        "case": "Disabled Secondary icon on its fill (exempt, inactive)",
+        "light": 2.41,
+        "dark": 2.48
+      },
+      {
+        "case": "Disabled Ghost icon on the page (exempt, inactive)",
+        "light": 3.12,
+        "dark": 3.19
+      },
+      {
+        "case": "Focus ring vs page (needs 3:1)",
+        "light": 6.46,
+        "dark": 10.74
+      }
     ],
     "targetSize": "Medium, 44 by 44, meets 2.5.5 Target Size (Enhanced, AAA). Small, 36 by 36, meets 2.5.8 Target Size (Minimum, AA, 24 by 24) but not 2.5.5.",
     "focus": "An outline of 2px (--focus-ring-width) with a 2px offset (--focus-ring-gap) follows the pill, giving the 52 by 52 ring of Figma around Medium and 44 by 44 around Small.",
@@ -1998,19 +2859,45 @@
     "note": "A native button: Tab reaches it, Enter and Space activate it. The icon is aria-hidden and the name comes from aria-label.",
     "meaning": "The icon is decorative. The accessible name says what the button does (\"Add item\"), never the name of the icon."
   },
-  "example": {"markup": "<button type=\"button\" class=\"icon-btn icon-btn--primary\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--ghost\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--primary\" disabled aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--ghost\" disabled aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--secondary\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--destructive\" aria-label=\"Delete item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--primary icon-btn--sm\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--secondary icon-btn--sm\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--ghost icon-btn--sm\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--destructive icon-btn--sm\" aria-label=\"Delete item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--primary\" aria-busy=\"true\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--secondary\" aria-busy=\"true\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--ghost\" aria-busy=\"true\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--destructive\" aria-busy=\"true\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--primary icon-btn--sm\" aria-busy=\"true\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--secondary icon-btn--sm\" aria-busy=\"true\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--ghost icon-btn--sm\" aria-busy=\"true\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--destructive icon-btn--sm\" aria-busy=\"true\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>"},
+  "example": {
+    "markup": "<button type=\"button\" class=\"icon-btn icon-btn--primary\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--ghost\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--primary\" disabled aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--ghost\" disabled aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--secondary\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--destructive\" aria-label=\"Delete item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--primary icon-btn--sm\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--secondary icon-btn--sm\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--ghost icon-btn--sm\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--destructive icon-btn--sm\" aria-label=\"Delete item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--primary\" aria-busy=\"true\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--secondary\" aria-busy=\"true\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--ghost\" aria-busy=\"true\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--destructive\" aria-busy=\"true\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--primary icon-btn--sm\" aria-busy=\"true\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--secondary icon-btn--sm\" aria-busy=\"true\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--ghost icon-btn--sm\" aria-busy=\"true\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--destructive icon-btn--sm\" aria-busy=\"true\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>"
+  },
   "essential": [
     "when",
     "variants",
     "accessibility"
   ],
   "knownGaps": [
-    {"id": "icon-button-loading", "status": "documented", "text": "State=Loading (added 2026-12-01) removes the glyph and shows the same 24px spinner as the Button, centered, with the same Default fill and stroke and the same size (44 by 44 or 36 by 36). Arc: Primary Text/Neutral/Default, Secondary and Ghost Text/Default/Default, Destructive Text/Danger/Inverse; track the same color at 25%. In code: aria-busy=\"true\" on .icon-btn. The accessible name (aria-label) stays, the control is not disabled and keeps its focus ring, and the page must ignore activation while it is busy. The Ghost arc follows the Figma table (see the Button)."},
-    {"id": "icon-button-class-name", "status": "inference", "text": "The class is .icon-btn with .icon-btn--primary, --secondary, --ghost or --destructive and the size modifier .icon-btn--sm, not a .btn modifier. .btn brings a padding, a gap and a full width under 768px that a round button would have to cancel one by one."},
-    {"id": "icon-button-icon-color", "status": "documented", "text": "In Figma the icon color is the Icon/Color variable with a mode set per variant: Primary Default, Hover and Focus use Neutral (called On Neutral in Core until the library update), Primary Disabled uses Disabled, Ghost Default and Focus use Secondary, Ghost Hover uses Neutral (since 2026-11-29, like Button Ghost Hover: the Neutral/Hover fill with a white icon), Ghost Disabled uses Disabled; Secondary uses Default and Neutral on hover, Destructive uses the Danger inverse text color. The CSS applies exactly these --icon-color-* roles, checked in the browser for every state, including hover on a disabled button."},
-    {"id": "icon-button-secondary-no-border", "status": "documented", "text": "Decision of the owner (2026-12-07): Icon Button Secondary keeps the Figma look of Button Secondary (nodes 2635:340, 2635:344, 2635:348, 2635:353, 2672:463 and the Small set, read 2026-12-07): Background/Default/Alt fill and no stroke at Default, Focus and Loading; Hover Background/Neutral/Hover; Disabled Background/Disabled/Default with a 1px Border/Disabled/Default stroke. The fill alone is 1.07:1 against the Light page and 1.12:1 against the Dark page, so the edge of the circle is faint. It is not treated as a failure: WCAG 1.4.11 (Non-text Contrast) asks for 3:1 on the parts of a control needed to identify it, and the Understanding document says a visual boundary is not required when visible content identifies the control. Here the icon does that: it is 18.15:1 on the fill in Light and 15.17:1 in Dark, and it is the only identifier because there is no label. The trade-off is affordance: the control reads as a button by its shape and fill more than by an outline, and on a surface with the same Background/Default/Alt fill it loses its shape. The focus indicator must stay visible: the 2px ring (Border/Focus Ring) is 6.46:1 against the Light page and 10.74:1 against the Dark page, and 6.04:1 and 9.55:1 against the fill. The glyph needs an accessible name (aria-label), as for every Icon Button."},
-    {"id": "icon-button-disabled-contrast", "status": "measured", "text": "Disabled icons measure 2.41:1 (Primary and Secondary, Light; 2.48:1 in Dark) and 3.12:1 (Ghost, Light; 3.19:1 in Dark). Inactive components are exempt from 1.4.3 and 1.4.11."},
-    {"id": "icon-button-forced-colors", "status": "documented", "text": "Under forced colors the button gets a 1px ButtonText border (GrayText when disabled) so the Ghost button stays visible."}
+    {
+      "id": "icon-button-loading",
+      "status": "documented",
+      "text": "State=Loading (added 2026-12-01) removes the glyph and shows the same 24px spinner as the Button, centered, with the same Default fill and stroke and the same size (44 by 44 or 36 by 36). Arc: Primary Text/Neutral/Default, Secondary and Ghost Text/Default/Default, Destructive Text/Danger/Inverse; track the same color at 25%. In code: aria-busy=\"true\" on .icon-btn. The accessible name (aria-label) stays, the control is not disabled and keeps its focus ring, and the page must ignore activation while it is busy. The Ghost arc follows the Figma table (see the Button)."
+    },
+    {
+      "id": "icon-button-class-name",
+      "status": "inference",
+      "text": "The class is .icon-btn with .icon-btn--primary, --secondary, --ghost or --destructive and the size modifier .icon-btn--sm, not a .btn modifier. .btn brings a padding, a gap and a full width under 768px that a round button would have to cancel one by one."
+    },
+    {
+      "id": "icon-button-icon-color",
+      "status": "documented",
+      "text": "In Figma the icon color is the Icon/Color variable with a mode set per variant: Primary Default, Hover and Focus use Neutral (called On Neutral in Core until the library update), Primary Disabled uses Disabled, Ghost Default and Focus use Secondary, Ghost Hover uses Neutral (since 2026-11-29, like Button Ghost Hover: the Neutral/Hover fill with a white icon), Ghost Disabled uses Disabled; Secondary uses Default and Neutral on hover, Destructive uses the Danger inverse text color. The CSS applies exactly these --icon-color-* roles, checked in the browser for every state, including hover on a disabled button."
+    },
+    {
+      "id": "icon-button-secondary-no-border",
+      "status": "documented",
+      "text": "Decision of the owner (2026-12-07): Icon Button Secondary keeps the Figma look of Button Secondary (nodes 2635:340, 2635:344, 2635:348, 2635:353, 2672:463 and the Small set, read 2026-12-07): Background/Default/Alt fill and no stroke at Default, Focus and Loading; Hover Background/Neutral/Hover; Disabled Background/Disabled/Default with a 1px Border/Disabled/Default stroke. The fill alone is 1.07:1 against the Light page and 1.12:1 against the Dark page, so the edge of the circle is faint. It is not treated as a failure: WCAG 1.4.11 (Non-text Contrast) asks for 3:1 on the parts of a control needed to identify it, and the Understanding document says a visual boundary is not required when visible content identifies the control. Here the icon does that: it is 18.15:1 on the fill in Light and 15.17:1 in Dark, and it is the only identifier because there is no label. The trade-off is affordance: the control reads as a button by its shape and fill more than by an outline, and on a surface with the same Background/Default/Alt fill it loses its shape. The focus indicator must stay visible: the 2px ring (Border/Focus Ring) is 6.46:1 against the Light page and 10.74:1 against the Dark page, and 6.04:1 and 9.55:1 against the fill. The glyph needs an accessible name (aria-label), as for every Icon Button."
+    },
+    {
+      "id": "icon-button-disabled-contrast",
+      "status": "measured",
+      "text": "Disabled icons measure 2.41:1 (Primary and Secondary, Light; 2.48:1 in Dark) and 3.12:1 (Ghost, Light; 3.19:1 in Dark). Inactive components are exempt from 1.4.3 and 1.4.11."
+    },
+    {
+      "id": "icon-button-forced-colors",
+      "status": "documented",
+      "text": "Under forced colors the button gets a 1px ButtonText border (GrayText when disabled) so the Ghost button stays visible."
+    }
   ],
   "unverified": [],
   "mapKeys": [
@@ -2024,7 +2911,19 @@
   "scripts": [
     "tabs.js"
   ],
-  "figma": {"pageId": "2412:3", "sets": [{"name": "Tab", "id": "2412:20"}, {"name": "Tab group", "id": "2648:1494"}]},
+  "figma": {
+    "pageId": "2412:3",
+    "sets": [
+      {
+        "name": "Tab",
+        "id": "2412:20"
+      },
+      {
+        "name": "Tab group",
+        "id": "2648:1494"
+      }
+    ]
+  },
   "summary": "A row of tab items that switches between panels of related content on the same page. Each item is 40px high; the selected one has a 1.5px bottom line and a stronger text color, and the whole list sits on a 1px baseline.",
   "whenToUse": [
     "Two to six panels of related content that share one page, each with a short label.",
@@ -2035,47 +2934,152 @@
     "More than six items or long labels: use a Menu or rethink the structure."
   ],
   "properties": [
-    {"name": "Selected", "type": "variant", "options": ["false", "true"], "default": "false"},
-    {"name": "State", "type": "variant", "options": ["Default", "Hover", "Focus", "Disabled"], "default": "Default"},
-    {"name": "Label", "type": "text", "default": "Tab label"}
+    {
+      "name": "Selected",
+      "type": "variant",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    {
+      "name": "State",
+      "type": "variant",
+      "options": [
+        "Default",
+        "Hover",
+        "Focus",
+        "Disabled"
+      ],
+      "default": "Default"
+    },
+    {
+      "name": "Label",
+      "type": "text",
+      "default": "Tab label"
+    }
   ],
   "layout": {
-    "all": {"height": "40, with the 1.5px bottom line included (strokesIncludedInLayout true)", "padding": "0 vertical, Spacing/space-4 horizontal", "gap": "0", "width": "follows the label (80 in Figma is the specimen)", "baseline": "1px Border/Default/Default under the whole list (the list is 41 high)", "focusRing": "88 by 48 around an 80 by 40 item, square corners"}
+    "all": {
+      "height": "40, with the 1.5px bottom line included (strokesIncludedInLayout true)",
+      "padding": "0 vertical, Spacing/space-4 horizontal",
+      "gap": "0",
+      "width": "follows the label (80 in Figma is the specimen)",
+      "baseline": "1px Border/Default/Default under the whole list (the list is 41 high)",
+      "focusRing": "88 by 48 around an 80 by 40 item, square corners"
+    }
   },
   "stateTokens": {
-    "NotSelected": {"default": {"text": "Text/Default/Secondary"}, "hover": {"text": "Text/Default/Default"}, "focus": "Default plus focus ring", "disabled": {"text": "Text/Disabled/Default"}},
-    "Selected": {"default": {"text": "Text/Default/Default", "stroke": "Background/Neutral/Default 1.5px bottom"}, "hover": "same as Default", "focus": "Default plus focus ring", "disabled": {"text": "Text/Disabled/Default", "stroke": "Text/Disabled/Default 1.5px bottom"}}
+    "NotSelected": {
+      "default": {
+        "text": "Text/Default/Secondary"
+      },
+      "hover": {
+        "text": "Text/Default/Default"
+      },
+      "focus": "Default plus focus ring",
+      "disabled": {
+        "text": "Text/Disabled/Default"
+      }
+    },
+    "Selected": {
+      "default": {
+        "text": "Text/Default/Default",
+        "stroke": "Background/Neutral/Default 1.5px bottom"
+      },
+      "hover": "same as Default",
+      "focus": "Default plus focus ring",
+      "disabled": {
+        "text": "Text/Disabled/Default",
+        "stroke": "Text/Disabled/Default 1.5px bottom"
+      }
+    }
   },
   "accessibility": {
     "contrastText": [
-      {"case": "Not selected, Default (Text/Default/Secondary on the page)", "light": 10.76, "dark": 8.37},
-      {"case": "Hover and Selected (Text/Default/Default on the page)", "light": 19.42, "dark": 17.06},
-      {"case": "Disabled (exempt, inactive)", "light": 3.12, "dark": 3.19}
+      {
+        "case": "Not selected, Default (Text/Default/Secondary on the page)",
+        "light": 10.76,
+        "dark": 8.37
+      },
+      {
+        "case": "Hover and Selected (Text/Default/Default on the page)",
+        "light": 19.42,
+        "dark": 17.06
+      },
+      {
+        "case": "Disabled (exempt, inactive)",
+        "light": 3.12,
+        "dark": 3.19
+      }
     ],
     "contrastNonText": [
-      {"case": "Selected line vs page (needs 3:1)", "light": 19.42, "dark": 17.06},
-      {"case": "Baseline (Border/Default/Default) vs page", "light": 1.29, "dark": 1.28},
-      {"case": "Focus ring vs page (needs 3:1)", "light": 6.46, "dark": 10.74}
+      {
+        "case": "Selected line vs page (needs 3:1)",
+        "light": 19.42,
+        "dark": 17.06
+      },
+      {
+        "case": "Baseline (Border/Default/Default) vs page",
+        "light": 1.29,
+        "dark": 1.28
+      },
+      {
+        "case": "Focus ring vs page (needs 3:1)",
+        "light": 6.46,
+        "dark": 10.74
+      }
     ],
     "targetSize": "40 high with a label wider than 24px: above 2.5.8 (24 by 24). Under 2.5.5 (44 by 44, AAA) in height.",
     "focus": "An outline of 2px (--focus-ring-width) with a 2px offset (--focus-ring-gap) around the whole item, square: 88 by 48 around an 80 by 40 item.",
     "note": "role=\"tablist\" with role=\"tab\" items (aria-selected, aria-controls) and role=\"tabpanel\" (aria-labelledby). Roving tabindex: only the selected tab is in the tab order. Left and Right move and activate (automatic activation, wrapping), Home and End jump to the first and last, disabled tabs (aria-disabled=\"true\") are skipped. Tab then moves into the panel.",
     "meaning": "The selected tab is marked by a 1.5px bottom line and the text color (Text/Default/Default instead of Text/Default/Secondary); the weight does not change, so the label keeps the same width. Tabs, Pagination and Menu mark the current item in three different ways on purpose: Tabs with a bottom line and text color, Pagination with a dark fill, Menu with a light fill, SemiBold text and a check. The panel is a tab stop (tabindex=\"0\") only when it has no focusable content. Without JavaScript the first panel is visible and the others stay hidden."
   },
-  "example": {"markup": "<div class=\"tabs\">\n  <div class=\"tabs__list\" role=\"tablist\" aria-label=\"Project sections\">\n    <button type=\"button\" class=\"tab\" role=\"tab\" id=\"tab-overview\" aria-selected=\"true\" aria-controls=\"panel-overview\" tabindex=\"0\">Overview</button>\n    <button type=\"button\" class=\"tab\" role=\"tab\" id=\"tab-activity\" aria-selected=\"false\" aria-controls=\"panel-activity\" tabindex=\"-1\">Activity</button>\n    <button type=\"button\" class=\"tab\" role=\"tab\" id=\"tab-settings\" aria-selected=\"false\" aria-controls=\"panel-settings\" tabindex=\"-1\">Settings</button>\n    <button type=\"button\" class=\"tab\" role=\"tab\" id=\"tab-archived\" aria-selected=\"false\" aria-disabled=\"true\" aria-controls=\"panel-archived\" tabindex=\"-1\">Archived</button>\n  </div>\n  <div class=\"tabs__panel\" role=\"tabpanel\" id=\"panel-overview\" aria-labelledby=\"tab-overview\">\n    <p>Project summary: goal, deadline and owners.</p>\n  </div>\n  <div class=\"tabs__panel\" role=\"tabpanel\" id=\"panel-activity\" aria-labelledby=\"tab-activity\" hidden>\n    <p>History of the latest changes.</p>\n  </div>\n  <div class=\"tabs__panel\" role=\"tabpanel\" id=\"panel-settings\" aria-labelledby=\"tab-settings\" hidden>\n    <p>Project preferences and permissions.</p>\n  </div>\n  <div class=\"tabs__panel\" role=\"tabpanel\" id=\"panel-archived\" aria-labelledby=\"tab-archived\" hidden>\n    <p>Archived items.</p>\n  </div>\n</div>"},
+  "example": {
+    "markup": "<div class=\"tabs\">\n  <div class=\"tabs__list\" role=\"tablist\" aria-label=\"Project sections\">\n    <button type=\"button\" class=\"tab\" role=\"tab\" id=\"tab-overview\" aria-selected=\"true\" aria-controls=\"panel-overview\" tabindex=\"0\">Overview</button>\n    <button type=\"button\" class=\"tab\" role=\"tab\" id=\"tab-activity\" aria-selected=\"false\" aria-controls=\"panel-activity\" tabindex=\"-1\">Activity</button>\n    <button type=\"button\" class=\"tab\" role=\"tab\" id=\"tab-settings\" aria-selected=\"false\" aria-controls=\"panel-settings\" tabindex=\"-1\">Settings</button>\n    <button type=\"button\" class=\"tab\" role=\"tab\" id=\"tab-archived\" aria-selected=\"false\" aria-disabled=\"true\" aria-controls=\"panel-archived\" tabindex=\"-1\">Archived</button>\n  </div>\n  <div class=\"tabs__panel\" role=\"tabpanel\" id=\"panel-overview\" aria-labelledby=\"tab-overview\">\n    <p>Project summary: goal, deadline and owners.</p>\n  </div>\n  <div class=\"tabs__panel\" role=\"tabpanel\" id=\"panel-activity\" aria-labelledby=\"tab-activity\" hidden>\n    <p>History of the latest changes.</p>\n  </div>\n  <div class=\"tabs__panel\" role=\"tabpanel\" id=\"panel-settings\" aria-labelledby=\"tab-settings\" hidden>\n    <p>Project preferences and permissions.</p>\n  </div>\n  <div class=\"tabs__panel\" role=\"tabpanel\" id=\"panel-archived\" aria-labelledby=\"tab-archived\" hidden>\n    <p>Archived items.</p>\n  </div>\n</div>"
+  },
   "essential": [
     "when",
     "variants",
     "accessibility"
   ],
   "knownGaps": [
-    {"id": "tab-group", "status": "documented", "text": "Tab group (Figma set 2648:1494, 2026-12-01) is the list: 560 by 41 in the specimen (seven 80 by 40 tabs, no gap, padding 16) with a 1px Border/Default/Default line under all of them; the selected tab has a 1.5px bottom stroke in Background/Neutral/Default. .tabs__list has the same line, tab height, padding, gap and indicator. The 560 and the 80 are specimen sizes: the code list is fluid and each tab hugs its label."},
-    {"id": "tabs-label-width-shift", "status": "resolved", "text": "Resolved in v2.13.0 (decision of 24/11/2026, option A): the four Selected variants in Figma now use Body/Medium/body-sm medium like the unselected ones, so a tab does not change width when it is selected. Measured in the browser: the label is the same width selected and unselected."},
-    {"id": "tabs-overflow", "status": "documented", "text": "Figma defines no behavior for more tabs than fit the width. The guidance is two to six short labels; the list does not scroll, because a scroll container would clip the 4px focus ring."},
-    {"id": "tabs-focus-state-selected-disabled", "status": "documented", "text": "A disabled tab has no focus variant in Figma. In code it is not focusable by arrow keys and keeps tabindex -1."},
-    {"id": "tabs-baseline-contrast", "status": "measured", "text": "The 1px baseline under the list (Border/Default/Default) is 1.29:1 on the page in Light and 1.28:1 in Dark. The selected tab line passes (19.42 and 17.06) and the selected tab also changes text color, so the baseline alone does not carry the information."},
-    {"id": "tabs-line-1x", "status": "inference", "text": "On a 1x screen the browser draws the 1.5px bottom line as 1px. The height stays 40 because the border is part of the box, so nothing moves."},
-    {"id": "tabs-forced-colors", "status": "measured", "text": "Under forced colors the transparent bottom border would be drawn in a system color, so every border is set on purpose: Canvas when not selected, Highlight when selected, GrayText when disabled."}
+    {
+      "id": "tab-group",
+      "status": "documented",
+      "text": "Tab group (Figma set 2648:1494, 2026-12-01) is the list: 560 by 41 in the specimen (seven 80 by 40 tabs, no gap, padding 16) with a 1px Border/Default/Default line under all of them; the selected tab has a 1.5px bottom stroke in Background/Neutral/Default. .tabs__list has the same line, tab height, padding, gap and indicator. The 560 and the 80 are specimen sizes: the code list is fluid and each tab hugs its label."
+    },
+    {
+      "id": "tabs-label-width-shift",
+      "status": "resolved",
+      "text": "Resolved in v2.13.0 (decision of 24/11/2026, option A): the four Selected variants in Figma now use Body/Medium/body-sm medium like the unselected ones, so a tab does not change width when it is selected. Measured in the browser: the label is the same width selected and unselected."
+    },
+    {
+      "id": "tabs-overflow",
+      "status": "documented",
+      "text": "Figma defines no behavior for more tabs than fit the width. The guidance is two to six short labels; the list does not scroll, because a scroll container would clip the 4px focus ring."
+    },
+    {
+      "id": "tabs-focus-state-selected-disabled",
+      "status": "documented",
+      "text": "A disabled tab has no focus variant in Figma. In code it is not focusable by arrow keys and keeps tabindex -1."
+    },
+    {
+      "id": "tabs-baseline-contrast",
+      "status": "measured",
+      "text": "The 1px baseline under the list (Border/Default/Default) is 1.29:1 on the page in Light and 1.28:1 in Dark. The selected tab line passes (19.42 and 17.06) and the selected tab also changes text color, so the baseline alone does not carry the information."
+    },
+    {
+      "id": "tabs-line-1x",
+      "status": "inference",
+      "text": "On a 1x screen the browser draws the 1.5px bottom line as 1px. The height stays 40 because the border is part of the box, so nothing moves."
+    },
+    {
+      "id": "tabs-forced-colors",
+      "status": "measured",
+      "text": "Under forced colors the transparent bottom border would be drawn in a system color, so every border is set on purpose: Canvas when not selected, Highlight when selected, GrayText when disabled."
+    }
   ],
   "unverified": [],
   "mapKeys": [
@@ -2349,7 +3353,19 @@
   "slug": "pagination",
   "name": "Pagination",
   "navGroup": "Navigation",
-  "figma": {"pageId": "2413:220", "sets": [{"name": "Pagination item", "id": "2413:261"}, {"name": "Pagination", "id": "2648:1549"}]},
+  "figma": {
+    "pageId": "2413:220",
+    "sets": [
+      {
+        "name": "Pagination item",
+        "id": "2413:261"
+      },
+      {
+        "name": "Pagination",
+        "id": "2648:1549"
+      }
+    ]
+  },
   "summary": "Page numbers, Previous and Next as 36 by 36 items with radius 12, and a non-interactive ellipsis for long sequences. The current page is a dark fill.",
   "whenToUse": [
     "A long list split into pages, with the number of pages known.",
@@ -2360,44 +3376,143 @@
     "Steps of a process: use a stepper."
   ],
   "properties": [
-    {"name": "Type", "type": "variant", "options": ["Number", "Prev", "Next", "Ellipsis"], "default": "Number"},
-    {"name": "State", "type": "variant", "options": ["Default", "Hover", "Focus", "Current", "Disabled"], "default": "Default"},
-    {"name": "Number", "type": "text", "default": "1"}
+    {
+      "name": "Type",
+      "type": "variant",
+      "options": [
+        "Number",
+        "Prev",
+        "Next",
+        "Ellipsis"
+      ],
+      "default": "Number"
+    },
+    {
+      "name": "State",
+      "type": "variant",
+      "options": [
+        "Default",
+        "Hover",
+        "Focus",
+        "Current",
+        "Disabled"
+      ],
+      "default": "Default"
+    },
+    {
+      "name": "Number",
+      "type": "text",
+      "default": "1"
+    }
   ],
   "layout": {
-    "all": {"size": "36 by 36", "radius": "Radius/radius-md", "gap": "Spacing/space-1 between items (4)", "icon": "20 by 20", "focusRing": "44 by 44, outer radius 16 (Radius/radius-lg)"}
+    "all": {
+      "size": "36 by 36",
+      "radius": "Radius/radius-md",
+      "gap": "Spacing/space-1 between items (4)",
+      "icon": "20 by 20",
+      "focusRing": "44 by 44, outer radius 16 (Radius/radius-lg)"
+    }
   },
   "stateTokens": {
-    "Number": {"default": {"text": "Text/Default/Default"}, "hover": {"fill": "Background/Default/Secondary"}, "focus": "Default plus focus ring", "current": {"fill": "Background/Neutral/Default", "text": "Text/Neutral/Default"}, "disabled": {"text": "Text/Disabled/Default"}},
-    "PrevNext": {"default": {"icon": "Icon/Color Default"}, "hover": {"fill": "Background/Default/Secondary"}, "focus": "Default plus focus ring", "disabled": {"icon": "Icon/Color Disabled"}}
+    "Number": {
+      "default": {
+        "text": "Text/Default/Default"
+      },
+      "hover": {
+        "fill": "Background/Default/Secondary"
+      },
+      "focus": "Default plus focus ring",
+      "current": {
+        "fill": "Background/Neutral/Default",
+        "text": "Text/Neutral/Default"
+      },
+      "disabled": {
+        "text": "Text/Disabled/Default"
+      }
+    },
+    "PrevNext": {
+      "default": {
+        "icon": "Icon/Color Default"
+      },
+      "hover": {
+        "fill": "Background/Default/Secondary"
+      },
+      "focus": "Default plus focus ring",
+      "disabled": {
+        "icon": "Icon/Color Disabled"
+      }
+    }
   },
   "accessibility": {
     "contrastText": [
-      {"case": "Number (Text/Default/Default on the page)", "light": 19.42, "dark": 17.06},
-      {"case": "Current (Text/Neutral/Default on its fill)", "light": 19.42, "dark": 19.42},
-      {"case": "Disabled (exempt, inactive)", "light": 3.12, "dark": 3.19}
+      {
+        "case": "Number (Text/Default/Default on the page)",
+        "light": 19.42,
+        "dark": 17.06
+      },
+      {
+        "case": "Current (Text/Neutral/Default on its fill)",
+        "light": 19.42,
+        "dark": 19.42
+      },
+      {
+        "case": "Disabled (exempt, inactive)",
+        "light": 3.12,
+        "dark": 3.19
+      }
     ],
     "contrastNonText": [
-      {"case": "Current fill vs page (needs 3:1)", "light": 19.42, "dark": 17.06},
-      {"case": "Focus ring vs page (needs 3:1)", "light": 6.46, "dark": 10.74}
+      {
+        "case": "Current fill vs page (needs 3:1)",
+        "light": 19.42,
+        "dark": 17.06
+      },
+      {
+        "case": "Focus ring vs page (needs 3:1)",
+        "light": 6.46,
+        "dark": 10.74
+      }
     ],
     "targetSize": "36 by 36 meets 2.5.8 (24 by 24, AA) and is under 2.5.5 (44 by 44, AAA). The items are 4px apart.",
     "focus": "An outline of 2px with a 2px offset following the radius: 44 by 44 with an outer radius of 16.",
     "note": "A nav with aria-label=\"Pagination\" containing a ul of li. The current number has aria-current=\"page\". Number links may carry aria-label=\"Page 3\". Icon-only Previous and Next need aria-label (\"Previous page\", \"Next page\").",
     "meaning": "Disabled Previous on the first page and Next on the last: a link with aria-disabled=\"true\" and no href, so it is not focusable and cannot be activated (the same approach as the Hope Link). The Ellipsis is a decorative span with aria-hidden, not focusable. Tabs, Pagination and Menu mark the current item in three different ways on purpose: Tabs with a bottom line and text color, Pagination with a dark fill, Menu with a light fill, SemiBold text and a check."
   },
-  "example": {"markup": "<nav class=\"pagination\" aria-label=\"Pagination\">\n  <ul class=\"pagination__list\">\n    <li><a class=\"pagination__item\" aria-disabled=\"true\" aria-label=\"Previous page\"><svg aria-hidden=\"true\" class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z\"/></svg></a></li>\n    <li><a class=\"pagination__item\" href=\"#page-1\" aria-label=\"Page 1\">1</a></li>\n    <li><span class=\"pagination__item pagination__item--ellipsis\" aria-hidden=\"true\"><svg aria-hidden=\"true\" class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z\"/></svg></span></li>\n    <li><a class=\"pagination__item\" href=\"#page-4\" aria-label=\"Page 4\">4</a></li>\n    <li><a class=\"pagination__item\" href=\"#page-5\" aria-label=\"Page 5\" aria-current=\"page\">5</a></li>\n    <li><a class=\"pagination__item\" href=\"#page-6\" aria-label=\"Page 6\">6</a></li>\n    <li><span class=\"pagination__item pagination__item--ellipsis\" aria-hidden=\"true\"><svg aria-hidden=\"true\" class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z\"/></svg></span></li>\n    <li><a class=\"pagination__item\" href=\"#page-20\" aria-label=\"Page 20\">20</a></li>\n    <li><a class=\"pagination__item\" href=\"#page-6\" aria-label=\"Next page\"><svg aria-hidden=\"true\" class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z\"/></svg></a></li>\n  </ul>\n</nav>"},
+  "example": {
+    "markup": "<nav class=\"pagination\" aria-label=\"Pagination\">\n  <ul class=\"pagination__list\">\n    <li><a class=\"pagination__item\" aria-disabled=\"true\" aria-label=\"Previous page\"><svg aria-hidden=\"true\" class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z\"/></svg></a></li>\n    <li><a class=\"pagination__item\" href=\"#page-1\" aria-label=\"Page 1\">1</a></li>\n    <li><span class=\"pagination__item pagination__item--ellipsis\" aria-hidden=\"true\"><svg aria-hidden=\"true\" class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z\"/></svg></span></li>\n    <li><a class=\"pagination__item\" href=\"#page-4\" aria-label=\"Page 4\">4</a></li>\n    <li><a class=\"pagination__item\" href=\"#page-5\" aria-label=\"Page 5\" aria-current=\"page\">5</a></li>\n    <li><a class=\"pagination__item\" href=\"#page-6\" aria-label=\"Page 6\">6</a></li>\n    <li><span class=\"pagination__item pagination__item--ellipsis\" aria-hidden=\"true\"><svg aria-hidden=\"true\" class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z\"/></svg></span></li>\n    <li><a class=\"pagination__item\" href=\"#page-20\" aria-label=\"Page 20\">20</a></li>\n    <li><a class=\"pagination__item\" href=\"#page-6\" aria-label=\"Next page\"><svg aria-hidden=\"true\" class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z\"/></svg></a></li>\n  </ul>\n</nav>"
+  },
   "essential": [
     "when",
     "variants",
     "accessibility"
   ],
   "knownGaps": [
-    {"id": "pagination-group", "status": "documented", "text": "Pagination (Figma set 2648:1549, 2026-12-01) is the list: 276 by 36 in the specimen (Prev disabled, Number, Number Current, Number, Ellipsis, Number, Next), items 36 by 36, gap 4, no padding. .pagination__list has the same gap and no padding, and .pagination__item is 36 by 36. The 276 is the width of the specimen: the code list wraps."},
-    {"id": "pagination-disabled-mechanism", "status": "documented", "text": "Disabled Prev and Next use aria-disabled=\"true\" without href on a link. If the items are built from buttons, use the disabled attribute instead and keep one choice per page."},
-    {"id": "pagination-figma-fixes", "status": "documented", "text": "Figma fixes made on 2026-11-24 by the owner: the Prev and Next Focus variants did not exist and now do (12 variants became 14), and the Disabled icon now uses the Icon/Color Disabled mode."},
-    {"id": "pagination-current-hover", "status": "inference", "text": "Figma has no hover for Current. The CSS keeps the dark fill on hover."},
-    {"id": "pagination-number-disabled", "status": "documented", "text": "Number has a Disabled variant in Figma (text Text/Disabled/Default). The CSS covers it with aria-disabled=\"true\"."}
+    {
+      "id": "pagination-group",
+      "status": "documented",
+      "text": "Pagination (Figma set 2648:1549, 2026-12-01) is the list: 276 by 36 in the specimen (Prev disabled, Number, Number Current, Number, Ellipsis, Number, Next), items 36 by 36, gap 4, no padding. .pagination__list has the same gap and no padding, and .pagination__item is 36 by 36. The 276 is the width of the specimen: the code list wraps."
+    },
+    {
+      "id": "pagination-disabled-mechanism",
+      "status": "documented",
+      "text": "Disabled Prev and Next use aria-disabled=\"true\" without href on a link. If the items are built from buttons, use the disabled attribute instead and keep one choice per page."
+    },
+    {
+      "id": "pagination-figma-fixes",
+      "status": "documented",
+      "text": "Figma fixes made on 2026-11-24 by the owner: the Prev and Next Focus variants did not exist and now do (12 variants became 14), and the Disabled icon now uses the Icon/Color Disabled mode."
+    },
+    {
+      "id": "pagination-current-hover",
+      "status": "inference",
+      "text": "Figma has no hover for Current. The CSS keeps the dark fill on hover."
+    },
+    {
+      "id": "pagination-number-disabled",
+      "status": "documented",
+      "text": "Number has a Disabled variant in Figma (text Text/Disabled/Default). The CSS covers it with aria-disabled=\"true\"."
+    }
   ],
   "unverified": [],
   "mapKeys": [
@@ -3008,7 +4123,8 @@
     "Panel: the dialog, 480 wide, centered, with a border, a radius of 16 and Shadow/lg.",
     "Header: the title (Heading/H3) and the close button with a 20px X icon. The X follows the Icon Button Ghost behavior.",
     "Body: the supporting text (Body/Regular/body-sm, Text/Default/Secondary).",
-    "Footer (optional): right aligned, a Secondary and a Primary (or Destructive) Button."
+    "Footer (optional): right aligned, a Secondary and a Primary (or Destructive) Button.",
+    "Large (code only): .modal--large is 768 wide and as tall as the screen allows; the body scrolls."
   ],
   "states": [
     [
@@ -3100,7 +4216,7 @@
     "meaning": "A Modal interrupts the person on purpose, so it has to be answered: Escape and the close button are the ways out, not a click outside. The destructive action is carried by the destructive Button and its label, not by color alone."
   },
   "example": {
-    "markup": "<button type=\"button\" class=\"btn btn--secondary\" data-modal-open=\"modal-demo\">Open modal</button>\n<button type=\"button\" class=\"btn btn--secondary\" data-modal-open=\"modal-demo-destructive\">Open destructive modal</button>\n<div class=\"modal\" role=\"dialog\" aria-modal=\"true\" id=\"modal-demo\" aria-labelledby=\"modal-demo-title\" aria-describedby=\"modal-demo-body\" hidden>\n  <div class=\"modal__header\">\n    <h2 class=\"modal__title\" id=\"modal-demo-title\">Publish changes?</h2>\n    <button type=\"button\" class=\"modal__close\" aria-label=\"Close\" data-modal-close>\n      <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg>\n    </button>\n  </div>\n  <p class=\"modal__body\" id=\"modal-demo-body\">The changes become visible to the whole team. You can undo the publication later.</p>\n  <div class=\"modal__footer\">\n    <button type=\"button\" class=\"btn btn--secondary\" data-modal-close>Cancel</button>\n    <button type=\"button\" class=\"btn btn--primary\" data-modal-close>Publish</button>\n  </div>\n</div>\n<div class=\"modal\" role=\"dialog\" aria-modal=\"true\" id=\"modal-demo-destructive\" aria-labelledby=\"modal-demo-destructive-title\" aria-describedby=\"modal-demo-destructive-body\" hidden>\n  <div class=\"modal__header\">\n    <h2 class=\"modal__title\" id=\"modal-demo-destructive-title\">Delete project?</h2>\n    <button type=\"button\" class=\"modal__close\" aria-label=\"Close\" data-modal-close>\n      <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg>\n    </button>\n  </div>\n  <p class=\"modal__body\" id=\"modal-demo-destructive-body\">The project and all its files will be deleted. This action cannot be undone.</p>\n  <div class=\"modal__footer\">\n    <button type=\"button\" class=\"btn btn--secondary\" data-modal-close>Cancel</button>\n    <button type=\"button\" class=\"btn btn--destructive\" data-modal-close>Delete</button>\n  </div>\n</div>"
+    "markup": "<button type=\"button\" class=\"btn btn--secondary\" data-modal-open=\"modal-demo\">Open modal</button>\n<button type=\"button\" class=\"btn btn--secondary\" data-modal-open=\"modal-demo-destructive\">Open destructive modal</button>\n<button type=\"button\" class=\"btn btn--secondary\" data-modal-open=\"modal-demo-large\">Open large modal</button>\n<div class=\"modal modal--large\" role=\"dialog\" aria-modal=\"true\" id=\"modal-demo-large\" aria-labelledby=\"modal-demo-large-title\" hidden>\n  <div class=\"modal__header\">\n    <h2 class=\"modal__title\" id=\"modal-demo-large-title\">Choose topics</h2>\n    <button type=\"button\" class=\"modal__close\" aria-label=\"Close\" data-modal-close><svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg></button>\n  </div>\n  <div class=\"modal__body\"><p>Long content, such as a filter tree.</p></div>\n  <div class=\"modal__footer\"><button type=\"button\" class=\"btn btn--primary\" data-modal-close>Apply</button></div>\n</div>\n<div class=\"modal\" role=\"dialog\" aria-modal=\"true\" id=\"modal-demo\" aria-labelledby=\"modal-demo-title\" aria-describedby=\"modal-demo-body\" hidden>\n  <div class=\"modal__header\">\n    <h2 class=\"modal__title\" id=\"modal-demo-title\">Publish changes?</h2>\n    <button type=\"button\" class=\"modal__close\" aria-label=\"Close\" data-modal-close>\n      <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg>\n    </button>\n  </div>\n  <p class=\"modal__body\" id=\"modal-demo-body\">The changes become visible to the whole team. You can undo the publication later.</p>\n  <div class=\"modal__footer\">\n    <button type=\"button\" class=\"btn btn--secondary\" data-modal-close>Cancel</button>\n    <button type=\"button\" class=\"btn btn--primary\" data-modal-close>Publish</button>\n  </div>\n</div>\n<div class=\"modal\" role=\"dialog\" aria-modal=\"true\" id=\"modal-demo-destructive\" aria-labelledby=\"modal-demo-destructive-title\" aria-describedby=\"modal-demo-destructive-body\" hidden>\n  <div class=\"modal__header\">\n    <h2 class=\"modal__title\" id=\"modal-demo-destructive-title\">Delete project?</h2>\n    <button type=\"button\" class=\"modal__close\" aria-label=\"Close\" data-modal-close>\n      <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg>\n    </button>\n  </div>\n  <p class=\"modal__body\" id=\"modal-demo-destructive-body\">The project and all its files will be deleted. This action cannot be undone.</p>\n  <div class=\"modal__footer\">\n    <button type=\"button\" class=\"btn btn--secondary\" data-modal-close>Cancel</button>\n    <button type=\"button\" class=\"btn btn--destructive\" data-modal-close>Delete</button>\n  </div>\n</div>"
   },
   "essential": [
     "when",
@@ -3275,7 +4391,8 @@
     "Panel: the dialog, as wide as the screen and anchored to its bottom edge, with a border on three sides, a radius of 16 on the top corners and Shadow/lg.",
     "Grabber row: a 32 by 4 bar in Border/Utilities/Input. It is decorative (aria-hidden), not focusable and not a button.",
     "Content: the title (Heading/H2) and the supporting text (Body/Regular/body-sm, Text/Default/Secondary). There is no close X.",
-    "Footer (required): the primary Button on top and the secondary Button below, both at full width."
+    "Footer (required): the primary Button on top and the secondary Button below, both at full width.",
+    "Full (code only): .bottom-sheet--full is as tall as the maximum height."
   ],
   "states": [
     [
@@ -4571,6 +5688,10 @@
       {
         "name": "Chart",
         "id": "2686:2"
+      },
+      {
+        "name": "Line chart",
+        "id": "2789:937"
       }
     ]
   },
@@ -4738,7 +5859,7 @@
     "meaning": "The plot and the bar are aria-hidden=\"true\". The row is plain text: label and value, for example \"Category A\" and \"4 of 10\". There is no role=\"meter\" and no <progress>, by decision of 2/12/2026. Rule: the number must always be in text. Known gap: there is no programmatic value (aria-valuenow or similar) for assistive technology, by design. A page that sets --bar-value must write the same number in the value text. The value may show only the number if the unit is repeated in a .visually-hidden span right after it (for example \"8\" followed by a hidden \" of 10\"), so assistive technology still reads \"8 of 10\". A Chart with no title needs another accessible name on the page (aria-labelledby on the figure). The optional Badge is read right after the title (its DOM position) although it is drawn at the end of the title row."
   },
   "example": {
-    "markup": "<div class=\"chart\">\n  <div class=\"chart__header\">\n    <h3 class=\"chart__title\">Chart title</h3>\n    <span class=\"badge badge--neutral badge--sm chart__badge\">10 respondents</span>\n    <p class=\"chart__description\">Short description of what the chart shows</p>\n  </div>\n  <div class=\"chart__rows\">\n    <div class=\"bar-row bar-row--fill-40\">\n      <span class=\"bar-row__label\">Category A</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">4 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-30\">\n      <span class=\"bar-row__label\">Category B</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">3 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-20\">\n      <span class=\"bar-row__label\">Category C</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">2 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-10\">\n      <span class=\"bar-row__label\">Category D</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">1 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-0\">\n      <span class=\"bar-row__label\">Category E</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">0 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-60\">\n      <span class=\"bar-row__label\">A longer label that wraps onto more than one line</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">6 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--stacked bar-row--fill-30\">\n      <span class=\"bar-row__label\">A row forced to the stacked layout</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">3<span class=\"visually-hidden\"> of 10</span></span>\n    </div>\n    <div class=\"bar-row bar-row--stacked bar-row--fill-100\">\n      <span class=\"bar-row__label\">A row with a two digit value</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">10<span class=\"visually-hidden\"> of 10</span></span>\n    </div>\n  </div>\n  <p class=\"chart__footer\">Note or source, for example: Source: user survey.</p>\n</div>"
+    "markup": "<div class=\"chart\">\n  <div class=\"chart__header\">\n    <h3 class=\"chart__title\">Chart title</h3>\n    <span class=\"badge badge--neutral badge--sm chart__badge\">10 respondents</span>\n    <p class=\"chart__description\">Short description of what the chart shows</p>\n  </div>\n  <div class=\"chart__rows\">\n    <div class=\"bar-row bar-row--fill-40\">\n      <span class=\"bar-row__label\">Category A</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">4 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-30\">\n      <span class=\"bar-row__label\">Category B</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">3 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-20\">\n      <span class=\"bar-row__label\">Category C</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">2 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-10\">\n      <span class=\"bar-row__label\">Category D</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">1 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-0\">\n      <span class=\"bar-row__label\">Category E</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">0 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-60\">\n      <span class=\"bar-row__label\">A longer label that wraps onto more than one line</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">6 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--stacked bar-row--fill-30\">\n      <span class=\"bar-row__label\">A row forced to the stacked layout</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">3<span class=\"visually-hidden\"> of 10</span></span>\n    </div>\n    <div class=\"bar-row bar-row--stacked bar-row--fill-100\">\n      <span class=\"bar-row__label\">A row with a two digit value</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">10<span class=\"visually-hidden\"> of 10</span></span>\n    </div>\n  </div>\n  <p class=\"chart__footer\">Note or source, for example: Source: user survey.</p>\n</div>\n<div class=\"chart\">\n  <div class=\"chart__header\">\n    <h3 class=\"chart__title\">Accuracy by week</h3>\n    <p class=\"chart__description\">Share of right answers each week.</p>\n  </div>\n  <div class=\"line-chart\" data-line-chart>\n    <ol class=\"line-chart__labels\">\n      <li data-value=\"48\"><span>48%</span><span>03/11</span></li>\n      <li data-value=\"55\"><span>55%</span><span>10/11</span></li>\n      <li data-value=\"52\"><span>52%</span><span>17/11</span></li>\n      <li data-value=\"63\"><span>63%</span><span>24/11</span></li>\n      <li data-value=\"71\"><span>71%</span><span>01/12</span></li>\n    </ol>\n  </div>\n  <p class=\"chart__footer\">The percentage and the date are always written under each week.</p>\n</div>"
   },
   "essential": [
     "when",
@@ -4831,7 +5952,11 @@
   "unverified": [],
   "mapKeys": [
     "BarRow",
-    "Chart"
+    "Chart",
+    "LineChart"
+  ],
+  "scripts": [
+    "line-chart.js"
   ]
 },
 {
@@ -4864,8 +5989,7 @@
       "type": "variant",
       "options": [
         "Default",
-        "Alt",
-        "Gray"
+        "Alt"
       ],
       "default": "Default"
     },
@@ -4897,13 +6021,13 @@
     "Default": {
       "fill": "Background/Default/Default"
     },
-    "Alt, Gray": {
+    "Alt": {
       "fill": "Background/Default/Secondary"
     }
   },
   "anatomy": [
     "Surface: padding Spacing/space-6 (md) or space-4 (sm), radius-lg (md) or radius-md (sm), gap Spacing/gap-element between children.",
-    "Fill: Background/Default/Default (Default), Background/Default/Secondary (Alt and Gray)."
+    "Fill: Background/Default/Default (Default), Background/Default/Secondary (Alt)."
   ],
   "states": [
     [
@@ -4912,8 +6036,8 @@
       "--color-bg"
     ],
     [
-      "Alt and Gray",
-      "Gray surface (Background/Default/Secondary), no edge.",
+      "Alt",
+      "Gray surface (Background/Default/Secondary), no edge. .card--gray is a synonym.",
       "--color-bg-alt"
     ]
   ],
@@ -4937,7 +6061,7 @@
     "accessibility"
   ],
   "knownGaps": [
-    "Figma has both Alt and Gray with the same look (Background/Default/Secondary); Gray uses a raw #F7F7F9 instead of the variable, and the component description still lists Elevated. Decide which to keep: the CSS accepts card--alt and card--gray."
+    "Figma removed the Gray variant on 2026-12-16 (same look as Alt, with a raw color). The CSS keeps .card--gray as a synonym of .card--alt."
   ],
   "unverified": [
     "Contrast ratios of the states were not computed for this entry."
@@ -5339,6 +6463,156 @@
   "unverified": [
     "Contrast ratios of the states were not computed for this entry."
   ]
+},
+{
+  "whenNotToUse": [
+    "Page navigation between sections: use Sidebar or Tabs."
+  ],
+  "properties": [],
+  "stateTokens": {},
+  "keyboard": [],
+  "aria": [],
+  "knownGaps": [],
+  "unverified": [
+    "Contrast ratios of the states were not computed for this entry."
+  ],
+  "essential": [
+    "when",
+    "anatomy",
+    "accessibility"
+  ],
+  "slug": "action-bar",
+  "name": "Action bar",
+  "mapKeys": [
+    "ActionBar"
+  ],
+  "navGroup": "Navigation",
+  "figma": {
+    "pageId": "2775:536",
+    "sets": [
+      {
+        "name": "Action bar",
+        "id": "2775:563"
+      }
+    ]
+  },
+  "summary": "The bottom bar of a screen: a summary on the left and the actions on the right. A floating card from 1024px, attached to the bottom below that.",
+  "whenToUse": [
+    "The main actions of a long screen that must stay in reach: start, previous and next, save."
+  ],
+  "anatomy": [
+    "Bar: .action-bar, fixed to the bottom (--z-sticky).",
+    "Summary: .action-bar__summary, usually a Badge.",
+    "Actions: .action-bar__actions, Hope Buttons. Add .action-bar__actions--scroll for a carousel on phones (code only).",
+    "Page space: .action-bar-space on the content, with js/action-bar.js."
+  ],
+  "accessibility": {
+    "note": "Give the bar role=\"group\" (or use nav when it navigates) and an aria-label.",
+    "meaning": "Reserve its space in the page so it never covers the focused element (WCAG 2.4.11)."
+  },
+  "example": {
+    "markup": "<div class=\"action-bar action-bar--static action-bar--floating\" role=\"group\" aria-label=\"Start example\">\n  <div class=\"action-bar__summary\"><span class=\"badge badge--anchor\">180 questions</span></div>\n  <div class=\"action-bar__actions\"><button type=\"button\" class=\"btn btn--primary\">Start</button></div>\n</div>\n<div class=\"action-bar action-bar--static action-bar--attached\" role=\"group\" aria-label=\"Session example\">\n  <div class=\"action-bar__actions\"><button type=\"button\" class=\"btn btn--secondary\">Previous</button><button type=\"button\" class=\"btn btn--primary\">Next</button></div>\n</div>"
+  },
+  "scripts": [
+    "action-bar.js"
+  ]
+},
+{
+  "whenNotToUse": [
+    "A series over time or a comparison: use Chart.",
+    "Something the person can click: use Card interactive."
+  ],
+  "properties": [],
+  "stateTokens": {},
+  "keyboard": [],
+  "aria": [],
+  "knownGaps": [],
+  "unverified": [
+    "Contrast ratios of the states were not computed for this entry."
+  ],
+  "essential": [
+    "when",
+    "anatomy",
+    "accessibility"
+  ],
+  "slug": "stat-card",
+  "name": "Stat card",
+  "mapKeys": [
+    "StatCard"
+  ],
+  "navGroup": "Overlays and data",
+  "figma": {
+    "pageId": "2789:874",
+    "sets": [
+      {
+        "name": "Stat card",
+        "id": "2789:875"
+      }
+    ]
+  },
+  "summary": "One indicator: a label with an icon, a large value and a hint.",
+  "whenToUse": [
+    "A few key numbers at the top of a dashboard."
+  ],
+  "anatomy": [
+    "Label: Body/Regular/body-sm, Text/Default/Secondary, with an optional 24px icon.",
+    "Value: Heading/H2.",
+    "Hint: Body/Regular/body-xs, Text/Default/Tertiary."
+  ],
+  "accessibility": {
+    "note": "The label is read before the value; the icon is decorative (aria-hidden)."
+  },
+  "example": {
+    "markup": "<div class=\"stat-card\">\n  <p class=\"stat-card__label\">Accuracy</p>\n  <p class=\"stat-card__value\">72%</p>\n  <p class=\"stat-card__hint\">Last 30 days</p>\n</div>\n<div class=\"stat-card\">\n  <p class=\"stat-card__label\">Questions answered<svg class=\"icon stat-card__icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/></svg></p>\n  <p class=\"stat-card__value\">180</p>\n  <p class=\"stat-card__hint\">12 this week</p>\n</div>"
+  }
+},
+{
+  "whenNotToUse": [
+    "A setting that is on or off right away: use Switch."
+  ],
+  "properties": [],
+  "stateTokens": {},
+  "keyboard": [],
+  "aria": [],
+  "knownGaps": [],
+  "unverified": [
+    "Contrast ratios of the states were not computed for this entry."
+  ],
+  "essential": [
+    "when",
+    "anatomy",
+    "accessibility"
+  ],
+  "slug": "settings-row",
+  "name": "Settings row",
+  "mapKeys": [
+    "SettingsRow"
+  ],
+  "navGroup": "Overlays and data",
+  "figma": {
+    "pageId": "2789:901",
+    "sets": [
+      {
+        "name": "Settings row",
+        "id": "2789:936"
+      }
+    ]
+  },
+  "summary": "A row of a settings screen: title and description on the left, one action on the right.",
+  "whenToUse": [
+    "One setting or data action per row: export, sync, erase."
+  ],
+  "anatomy": [
+    "Surface: padding space-6, radius-lg, no border.",
+    "Text: .settings-row__title (Heading/H3) and .settings-row__description (body-sm).",
+    "Action: one Small Button, Secondary or Destructive."
+  ],
+  "accessibility": {
+    "note": "Use a heading level that fits the page outline; when two actions read the same, make each button name specific."
+  },
+  "example": {
+    "markup": "<div class=\"settings-row\">\n  <div class=\"settings-row__text\">\n    <h3 class=\"settings-row__title\">Export data</h3>\n    <p class=\"settings-row__description\">Downloads your answers as a file.</p>\n  </div>\n  <button type=\"button\" class=\"btn btn--secondary btn--sm\">Export</button>\n</div>\n<div class=\"settings-row\">\n  <div class=\"settings-row__text\">\n    <h3 class=\"settings-row__title\">Answers</h3>\n    <p class=\"settings-row__description\">Erases the answer history. This cannot be undone.</p>\n  </div>\n  <button type=\"button\" class=\"btn btn--destructive btn--sm\">Erase</button>\n</div>"
+  }
 }
 ]
 }

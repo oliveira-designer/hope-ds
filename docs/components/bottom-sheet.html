@@ -118,6 +118,7 @@
               <a class="docs-ds-nav__link" href="../components/pagination.html">Pagination</a>
               <a class="docs-ds-nav__link" href="../components/menu.html">Menu</a>
               <a class="docs-ds-nav__link" href="../components/sidebar.html">Sidebar</a>
+              <a class="docs-ds-nav__link" href="../components/action-bar.html">Action bar</a>
             </div>
             <div class="docs-ds-nav__group">
               <p class="docs-ds-nav__label text-label">Overlays and data</p>
@@ -130,6 +131,8 @@
               <a class="docs-ds-nav__link" href="../components/tag.html">Tag</a>
               <a class="docs-ds-nav__link" href="../components/accordion.html">Accordion</a>
               <a class="docs-ds-nav__link" href="../components/chart.html">Chart</a>
+              <a class="docs-ds-nav__link" href="../components/stat-card.html">Stat card</a>
+              <a class="docs-ds-nav__link" href="../components/settings-row.html">Settings row</a>
             </div>
             <div class="docs-ds-nav__group">
               <p class="docs-ds-nav__label text-label">Primitives</p>
@@ -228,7 +231,7 @@
 
           <section class="docs-ds-section" id="anatomy" aria-labelledby="anatomy-title">
             <h2 class="text-body-xs-semibold text-tertiary" id="anatomy-title">Anatomy</h2>
-            <ul class="docs-ds-list"><li>Scrim: a full-screen layer behind the panel (--color-bg-scrim), the same as the Modal. A click on it does not close the sheet.</li><li>Panel: the dialog, as wide as the screen and anchored to its bottom edge, with a border on three sides, a radius of 16 on the top corners and Shadow/lg.</li><li>Grabber row: a 32 by 4 bar in Border/Utilities/Input. It is decorative (aria-hidden), not focusable and not a button.</li><li>Content: the title (Heading/H2) and the supporting text (Body/Regular/body-sm, Text/Default/Secondary). There is no close X.</li><li>Footer (required): the primary Button on top and the secondary Button below, both at full width.</li></ul>
+            <ul class="docs-ds-list"><li>Scrim: a full-screen layer behind the panel (--color-bg-scrim), the same as the Modal. A click on it does not close the sheet.</li><li>Panel: the dialog, as wide as the screen and anchored to its bottom edge, with a border on three sides, a radius of 16 on the top corners and Shadow/lg.</li><li>Grabber row: a 32 by 4 bar in Border/Utilities/Input. It is decorative (aria-hidden), not focusable and not a button.</li><li>Content: the title (Heading/H2) and the supporting text (Body/Regular/body-sm, Text/Default/Secondary). There is no close X.</li><li>Footer (required): the primary Button on top and the secondary Button below, both at full width.</li><li>Full (code only): .bottom-sheet--full is as tall as the maximum height.</li></ul>
           </section>
 
           <section class="docs-ds-section" id="states" aria-labelledby="states-title">
@@ -325,6 +328,11 @@
         <th scope="row" class="data-table__row-header"><code>.bottom-sheet</code></th>
         <td class="data-table__cell">The dialog panel: full width, anchored to the bottom, border on three sides, radius on the top corners, shadow, layer 200.</td>
         <td class="data-table__cell"><code>--z-modal</code> <code>--space-5</code> <code>--space-4</code> <code>--space-2</code> <code>--space-6</code> <code>--font-body</code> <code>--color-bg</code> <code>--border-width-normal</code> <code>--radius-lg</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.bottom-sheet--full</code></th>
+        <td class="data-table__cell"></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
       </tr>
       <tr>
         <th scope="row" class="data-table__row-header"><code>.bottom-sheet__handle</code></th>

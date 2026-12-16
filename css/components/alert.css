@@ -9,28 +9,26 @@
          <p class="alert__title">Title</p>
          <p class="alert__description">Description</p>
          <a class="alert__action" href="#">Action</a>            (or a <button type="button">)
+         (two actions: <div class="alert__actions"> with two .alert__action inside)
        </div>
        <button type="button" class="alert__dismiss" aria-label="Dismiss"><svg class="icon" ...>...</svg></button>
      </div>
    Error uses role="alert", Warning, Info and Success use role="status". The width is fluid (Figma shows 480).
-   Figma defines no hover, no underline and no focus for the action: it uses the Hope focus ring. */
+   Action states follow the Figma "Alert action" component: Default, Hover (bold, underline), Focus and Disabled. */
 
 /* ----------------------------------------------------------
    ALERT
-   The border is NOT discounted from the padding here. Figma property strokesIncludedInLayout is true on this node
-   (DESIGN.md, Shapes, "Borda dentro da caixa"), so the box is content + padding + border, as in CSS; the frame
-   is 105 high with three lines (3 x 20.8 + 8 + 32 + 2). Fill, border and icon color come from the type.
+   No border (Figma, GOVERNANCE 12.8): the status fill separates the box. Forced colors add one. Fill and icon color come
+   from the type.
    ---------------------------------------------------------- */
 .alert {
   --alert-bg: var(--color-bg-info-secondary);
-  --alert-border: var(--color-border-info-default);
   --alert-icon: var(--icon-color-info);
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
   padding: var(--space-4);
   background-color: var(--alert-bg);
-  border: var(--border-width-normal) solid var(--alert-border);
   border-radius: var(--radius-md);
   font-family: var(--font-body);
   font-size: var(--fs-body-sm);
@@ -39,25 +37,21 @@
 
 .alert--info {
   --alert-bg: var(--color-bg-info-secondary);
-  --alert-border: var(--color-border-info-default);
   --alert-icon: var(--icon-color-info);
 }
 
 .alert--success {
   --alert-bg: var(--color-bg-positive-secondary);
-  --alert-border: var(--color-border-positive-default);
   --alert-icon: var(--icon-color-positive);
 }
 
 .alert--warning {
   --alert-bg: var(--color-bg-warning-secondary);
-  --alert-border: var(--color-border-warning-default);
   --alert-icon: var(--icon-color-warning);
 }
 
 .alert--error {
   --alert-bg: var(--color-bg-danger-secondary);
-  --alert-border: var(--color-border-danger-default);
   --alert-icon: var(--icon-color-danger);
 }
 
@@ -103,15 +97,38 @@
   font: inherit;
   font-weight: var(--fw-semibold);
   color: var(--color-text-1);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: transparent;
   white-space: nowrap;
   background: none;
   border: 0;
   cursor: pointer;
+  transition: color var(--duration-normal) var(--ease-out), text-decoration-color var(--duration-normal) var(--ease-out);
 }
 
-.alert__action:hover {
+.alert__action:hover:not(:disabled, [aria-disabled="true"]),
+.alert__action:focus-visible {
+  font-weight: var(--fw-bold);
   color: var(--color-text-1);
+  text-decoration-color: currentcolor;
+}
+
+.alert__action:disabled,
+.alert__action[aria-disabled="true"] {
+  color: var(--color-text-disabled-default);
+  cursor: not-allowed;
+}
+
+/* 8px on top of the content gap: 12px between the description and the actions (Figma "actions" row). */
+.alert__actions,
+.alert__content > .alert__action {
+  margin-top: var(--space-2);
+}
+
+.alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
 }
 
 .alert__action:focus-visible,
@@ -150,6 +167,6 @@
 
 @media (forced-colors: active) {
   .alert {
-    border-color: CanvasText;
+    border: var(--border-width-normal) solid CanvasText;
   }
 }

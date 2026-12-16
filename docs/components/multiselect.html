@@ -118,6 +118,7 @@
               <a class="docs-ds-nav__link" href="../components/pagination.html">Pagination</a>
               <a class="docs-ds-nav__link" href="../components/menu.html">Menu</a>
               <a class="docs-ds-nav__link" href="../components/sidebar.html">Sidebar</a>
+              <a class="docs-ds-nav__link" href="../components/action-bar.html">Action bar</a>
             </div>
             <div class="docs-ds-nav__group">
               <p class="docs-ds-nav__label text-label">Overlays and data</p>
@@ -130,6 +131,8 @@
               <a class="docs-ds-nav__link" href="../components/tag.html">Tag</a>
               <a class="docs-ds-nav__link" href="../components/accordion.html">Accordion</a>
               <a class="docs-ds-nav__link" href="../components/chart.html">Chart</a>
+              <a class="docs-ds-nav__link" href="../components/stat-card.html">Stat card</a>
+              <a class="docs-ds-nav__link" href="../components/settings-row.html">Settings row</a>
             </div>
             <div class="docs-ds-nav__group">
               <p class="docs-ds-nav__label text-label">Primitives</p>
@@ -463,6 +466,32 @@
                       </div>
                     </div>
                     <p class="field__help" id="ms-scroll-help">The list scrolls after 200px.</p>
+                  </div>
+                  <div class="field multiselect" data-multiselect>
+                    <span class="field__label" id="ms-search-label">Exam</span>
+                    <div class="field__control">
+                      <button type="button" class="multiselect__trigger" id="ms-search-trigger" data-popover-trigger data-empty aria-haspopup="dialog" aria-expanded="false" aria-controls="ms-search-panel" aria-labelledby="ms-search-label ms-search-value">
+                        <span class="multiselect__value" id="ms-search-value">Select options</span>
+                      </button>
+                      <svg class="field__icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+                      <div class="multiselect__panel" id="ms-search-panel" role="dialog" aria-labelledby="ms-search-label" hidden>
+                        <div class="multiselect__search field__control">
+                          <input type="search" class="input input--sm" data-multiselect-search aria-label="Search exams" placeholder="Search">
+                        </div>
+                        <div class="multiselect__actions">
+                          <button type="button" class="link" data-multiselect-action="all">Select all</button>
+                          <button type="button" class="link" data-multiselect-action="clear">Clear</button>
+                        </div>
+                        <fieldset class="multiselect__list">
+                          <legend class="visually-hidden">Exam</legend>
+                          <div class="multiselect__option"><div class="checkbox"><input type="checkbox" class="checkbox__input" id="ms-search-0" name="exam" value="0"><label class="checkbox__label" for="ms-search-0">Português 2024</label></div></div>
+                          <div class="multiselect__option"><div class="checkbox"><input type="checkbox" class="checkbox__input" id="ms-search-1" name="exam" value="1"><label class="checkbox__label" for="ms-search-1">Matemática 2024</label></div></div>
+                          <div class="multiselect__option"><div class="checkbox"><input type="checkbox" class="checkbox__input" id="ms-search-2" name="exam" value="2"><label class="checkbox__label" for="ms-search-2">Português 2025</label></div></div>
+                          <div class="multiselect__option"><div class="checkbox"><input type="checkbox" class="checkbox__input" id="ms-search-3" name="exam" value="3"><label class="checkbox__label" for="ms-search-3">Informática 2025</label></div></div>
+                        </fieldset>
+                        <p class="multiselect__empty" role="status" hidden>No results found.</p>
+                      </div>
+                    </div>
                   </div><!-- demo:end -->
               </div>
             </div>
@@ -778,6 +807,32 @@
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;p class=&quot;field__help&quot; id=&quot;ms-scroll-help&quot;&gt;The list scrolls after 200px.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;field multiselect&quot; data-multiselect&gt;
+  &lt;span class=&quot;field__label&quot; id=&quot;ms-search-label&quot;&gt;Exam&lt;/span&gt;
+  &lt;div class=&quot;field__control&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;multiselect__trigger&quot; id=&quot;ms-search-trigger&quot; data-popover-trigger data-empty aria-haspopup=&quot;dialog&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;ms-search-panel&quot; aria-labelledby=&quot;ms-search-label ms-search-value&quot;&gt;
+      &lt;span class=&quot;multiselect__value&quot; id=&quot;ms-search-value&quot;&gt;Select options&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;svg class=&quot;field__icon&quot; viewBox=&quot;0 0 256 256&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z&quot;/&gt;&lt;/svg&gt;
+    &lt;div class=&quot;multiselect__panel&quot; id=&quot;ms-search-panel&quot; role=&quot;dialog&quot; aria-labelledby=&quot;ms-search-label&quot; hidden&gt;
+      &lt;div class=&quot;multiselect__search field__control&quot;&gt;
+        &lt;input type=&quot;search&quot; class=&quot;input input--sm&quot; data-multiselect-search aria-label=&quot;Search exams&quot; placeholder=&quot;Search&quot;&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;multiselect__actions&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;link&quot; data-multiselect-action=&quot;all&quot;&gt;Select all&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;link&quot; data-multiselect-action=&quot;clear&quot;&gt;Clear&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;fieldset class=&quot;multiselect__list&quot;&gt;
+        &lt;legend class=&quot;visually-hidden&quot;&gt;Exam&lt;/legend&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;&lt;div class=&quot;checkbox&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-search-0&quot; name=&quot;exam&quot; value=&quot;0&quot;&gt;&lt;label class=&quot;checkbox__label&quot; for=&quot;ms-search-0&quot;&gt;Português 2024&lt;/label&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;&lt;div class=&quot;checkbox&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-search-1&quot; name=&quot;exam&quot; value=&quot;1&quot;&gt;&lt;label class=&quot;checkbox__label&quot; for=&quot;ms-search-1&quot;&gt;Matemática 2024&lt;/label&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;&lt;div class=&quot;checkbox&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-search-2&quot; name=&quot;exam&quot; value=&quot;2&quot;&gt;&lt;label class=&quot;checkbox__label&quot; for=&quot;ms-search-2&quot;&gt;Português 2025&lt;/label&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;multiselect__option&quot;&gt;&lt;div class=&quot;checkbox&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;checkbox__input&quot; id=&quot;ms-search-3&quot; name=&quot;exam&quot; value=&quot;3&quot;&gt;&lt;label class=&quot;checkbox__label&quot; for=&quot;ms-search-3&quot;&gt;Informática 2025&lt;/label&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;/fieldset&gt;
+      &lt;p class=&quot;multiselect__empty&quot; role=&quot;status&quot; hidden&gt;No results found.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</pre>
             </details>
           </section>
@@ -799,7 +854,7 @@
 
           <section class="docs-ds-section" id="contract" aria-labelledby="contract-title">
             <h2 class="text-body-xs-semibold text-tertiary" id="contract-title">Markup contract</h2>
-            <ul class="docs-ds-list"><li>The root is .field.multiselect with data-multiselect. It holds the label (.field__label), .field__control and the helper (.field__help).</li><li>Inside .field__control: the trigger button (.multiselect__trigger, type=&quot;button&quot;, data-popover-trigger, aria-haspopup=&quot;dialog&quot;, aria-expanded, aria-controls), the 16px CaretDown (.field__icon) right after it, then the panel (.multiselect__panel, role=&quot;dialog&quot;, hidden).</li><li>The trigger holds one span, .multiselect__value, with an id. aria-labelledby on the trigger lists the label id and the value id.</li><li>The panel holds .multiselect__actions (two .link buttons with data-multiselect-action=&quot;all&quot; and &quot;clear&quot;) and a fieldset.multiselect__list with a visually hidden legend.</li><li>Each option is .multiselect__option &gt; .checkbox with a real input (type=&quot;checkbox&quot;, name, value, a unique id) and its .checkbox__label (for). Options with the same name submit as several values.</li><li>Small: add .multiselect__trigger--sm. Error: aria-invalid=&quot;true&quot; on the trigger. Disabled: the disabled attribute on the trigger. Empty: data-empty on the trigger (the script keeps it).</li><li>Load js/position.js, js/popover.js and js/multiselect.js, in that order. Without the scripts the panel can be shown by removing hidden, and the CSS places it below the trigger.</li></ul>
+            <ul class="docs-ds-list"><li>The root is .field.multiselect with data-multiselect. It holds the label (.field__label), .field__control and the helper (.field__help).</li><li>Inside .field__control: the trigger button (.multiselect__trigger, type=&quot;button&quot;, data-popover-trigger, aria-haspopup=&quot;dialog&quot;, aria-expanded, aria-controls), the 16px CaretDown (.field__icon) right after it, then the panel (.multiselect__panel, role=&quot;dialog&quot;, hidden).</li><li>The trigger holds one span, .multiselect__value, with an id. aria-labelledby on the trigger lists the label id and the value id.</li><li>The panel holds .multiselect__actions (two .link buttons with data-multiselect-action=&quot;all&quot; and &quot;clear&quot;) and a fieldset.multiselect__list with a visually hidden legend.</li><li>Each option is .multiselect__option &gt; .checkbox with a real input (type=&quot;checkbox&quot;, name, value, a unique id) and its .checkbox__label (for). Options with the same name submit as several values.</li><li>Small: add .multiselect__trigger--sm. Error: aria-invalid=&quot;true&quot; on the trigger. Disabled: the disabled attribute on the trigger. Empty: data-empty on the trigger (the script keeps it).</li><li>Load js/position.js, js/popover.js and js/multiselect.js, in that order. Without the scripts the panel can be shown by removing hidden, and the CSS places it below the trigger.</li><li>Search (optional): .multiselect__search with input[data-multiselect-search] as the first child of the panel, and .multiselect__empty (hidden) after the list.</li></ul>
           </section>
 
           <section class="docs-ds-section" id="variants" aria-labelledby="variants-title">
@@ -849,6 +904,16 @@
         <th scope="row" class="data-table__row-header"><code>.multiselect__option</code></th>
         <td class="data-table__cell">One row: 44 high at least, the whole row is the click target.</td>
         <td class="data-table__cell"><code>--size-control-md</code> <code>--space-2</code> <code>--space-3</code> <code>--radius-sm</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.multiselect__search</code></th>
+        <td class="data-table__cell"></td>
+        <td class="data-table__cell"><code>--space-4</code> <code>--space-none</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header"><code>.multiselect__empty</code></th>
+        <td class="data-table__cell"></td>
+        <td class="data-table__cell"><code>--space-4</code> <code>--fs-body-sm</code> <code>--lh-160</code> <code>--color-text-2</code></td>
       </tr>
     </tbody>
   </table>
