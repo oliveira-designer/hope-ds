@@ -1,0 +1,130 @@
+/* Hope DS: css/components/card-interactive.css
+   Figma: Core, Card interactive. Edit this file, then run: npm run css:build.
+   The whole card is one link or one button.
+   State (Default, Hover, Selected, Focus, Disabled) x Size (md, sm). No Variant: the surface is the Default card.
+   States come from the element: :hover, :focus-visible, :disabled or aria-disabled, and Selected from aria-pressed
+   (button), aria-current (link) or the --selected modifier.
+   Markup:
+     <a class="card-interactive [card-interactive--sm]" href="...">...</a>
+     <button type="button" class="card-interactive [card-interactive--sm]" aria-pressed="false">...</button>
+   Do not put another link, button or input inside. */
+
+.card-interactive {
+  --card-interactive-radius: var(--radius-lg);
+  --card-interactive-border-width: var(--border-width-normal);
+  --card-interactive-border-color: transparent;  /* flat: Default has no visible edge (Hope 2.30.0) */
+  --card-interactive-bg: var(--color-bg);
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-element);
+  width: 100%;
+  min-width: 0;
+  min-height: var(--size-control-md);
+  margin: 0;
+  /* Border drawn inside the box as an inset shadow (Chrome floors a 1.5px border to 1px, and the focus ring is
+     positioned from the box). The content does not move on select. */
+  padding: var(--space-6);
+  font: inherit;
+  color: var(--color-text-1);
+  text-align: start;
+  text-decoration: none;
+  background-color: var(--card-interactive-bg);
+  border: 0;
+  border-radius: var(--card-interactive-radius);
+  box-shadow: inset 0 0 0 var(--card-interactive-border-width) var(--card-interactive-border-color);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+/* Size */
+.card-interactive--sm {
+  --card-interactive-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+/* Focus ring: separate ring 4px outside on every side (gap + stroke), radius = card radius + 4, follows the card size. */
+.card-interactive::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * (var(--focus-ring-gap) + var(--focus-ring-width)));
+  box-sizing: border-box;
+  border: var(--focus-ring-width) solid transparent;
+  border-radius: calc(var(--card-interactive-radius) + var(--focus-ring-gap) + var(--focus-ring-width));
+  pointer-events: none;
+}
+
+.card-interactive:focus-visible {
+  outline: none;
+}
+
+.card-interactive:focus-visible::after {
+  border-color: var(--color-border-focus-ring);
+}
+
+/* Hover */
+.card-interactive:hover {
+  /* Flat hover: the white fill plus a translucent Ink layer (Background/Default/Tertiary), no border. */
+  background-image: linear-gradient(var(--color-bg-tertiary), var(--color-bg-tertiary));
+}
+
+/* Where color-mix() exists the tint is a real color (the same Ink at 10%), so the hover fades in instead of switching. */
+@supports (color: color-mix(in srgb, red, blue)) {
+  .card-interactive:hover:not(:disabled, [aria-disabled='true'], .card-interactive--selected, [aria-pressed='true'], [aria-current]:not([aria-current='false'])) {
+    background-image: none;
+    background-color: color-mix(in srgb, var(--card-interactive-bg), var(--color-text-1) 10%);
+  }
+}
+
+/* Pressed: a small press, in the quick duration (a large surface moves less than a button: 0.99). */
+.card-interactive:active:not(:disabled, [aria-disabled='true']) {
+  transform: scale(0.99);
+}
+
+/* Selected */
+.card-interactive--selected,
+.card-interactive[aria-pressed='true'],
+.card-interactive[aria-current]:not([aria-current='false']) {
+  --card-interactive-bg: var(--color-bg-brand-secondary);
+  --card-interactive-border-color: var(--color-bg-brand-default);
+  --card-interactive-border-width: var(--border-width-medium);
+  background-image: none;
+}
+
+/* Disabled (wins over hover and selected) */
+.card-interactive:disabled,
+.card-interactive[aria-disabled='true'] {
+  --card-interactive-bg: var(--color-bg-disabled-default);
+  --card-interactive-border-color: var(--color-border-disabled-default);
+  --card-interactive-border-width: var(--border-width-normal);
+  color: var(--color-text-disabled-default);
+  background-image: none;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-interactive:active {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  /* Shadows are dropped in forced colors: the border becomes an inset outline. */
+  .card-interactive {
+    outline: var(--card-interactive-border-width) solid CanvasText;
+    outline-offset: calc(-1 * var(--card-interactive-border-width));
+  }
+  .card-interactive--selected,
+  .card-interactive[aria-pressed='true'],
+  .card-interactive[aria-current]:not([aria-current='false']) {
+    outline-color: Highlight;
+  }
+  .card-interactive:focus-visible::after {
+    border-color: Highlight;
+  }
+}

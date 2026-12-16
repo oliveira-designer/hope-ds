@@ -4445,7 +4445,7 @@
   "aria": [
     "The header is a <button> with aria-expanded and aria-controls pointing at the panel. It sits inside a heading; the level is the author's.",
     "The panel has role=\"region\" and aria-labelledby (the header) only when the list has 6 items or fewer; with more, both are omitted so the landmark list is not flooded. js/accordion.js applies the rule.",
-    "A closed panel uses the hidden attribute, so it is out of the accessibility tree.",
+    "A closed panel is out of the accessibility tree and the tab order: the markup carries the hidden attribute and, once js/accordion.js runs, the panel is closed with visibility hidden plus inert (data-open=\"false\") so it can animate (250ms, ease-out). With reduced motion the change is instant.",
     "Disabled uses the disabled attribute."
   ],
   "accessibility": {
@@ -4832,6 +4832,512 @@
   "mapKeys": [
     "BarRow",
     "Chart"
+  ]
+},
+{
+  "slug": "card",
+  "name": "Card",
+  "mapKeys": [
+    "Card"
+  ],
+  "navGroup": "Primitives",
+  "figma": {
+    "pageId": "2722:4",
+    "sets": [
+      {
+        "name": "Card",
+        "id": "2725:27"
+      }
+    ]
+  },
+  "summary": "A static surface that groups content. Flat: no visible border and no shadow; the fill separates it from the page.",
+  "whenToUse": [
+    "Grouping related content: a section of a form, a summary, a list of counts."
+  ],
+  "whenNotToUse": [
+    "Anything the person can click: use Card interactive.",
+    "Content that already has its own container (Alert, Modal)."
+  ],
+  "properties": [
+    {
+      "name": "Variant",
+      "type": "variant",
+      "options": [
+        "Default",
+        "Alt",
+        "Gray"
+      ],
+      "default": "Default"
+    },
+    {
+      "name": "Size",
+      "type": "variant",
+      "options": [
+        "md",
+        "sm"
+      ],
+      "default": "md"
+    },
+    {
+      "name": "Content",
+      "type": "slot"
+    }
+  ],
+  "layout": {
+    "md": {
+      "padding": "Spacing/space-6",
+      "radius": "Radius/radius-lg"
+    },
+    "sm": {
+      "padding": "Spacing/space-4",
+      "radius": "Radius/radius-md"
+    }
+  },
+  "stateTokens": {
+    "Default": {
+      "fill": "Background/Default/Default"
+    },
+    "Alt, Gray": {
+      "fill": "Background/Default/Secondary"
+    }
+  },
+  "anatomy": [
+    "Surface: padding Spacing/space-6 (md) or space-4 (sm), radius-lg (md) or radius-md (sm), gap Spacing/gap-element between children.",
+    "Fill: Background/Default/Default (Default), Background/Default/Secondary (Alt and Gray)."
+  ],
+  "states": [
+    [
+      "Default",
+      "White surface, no visible edge.",
+      "--color-bg"
+    ],
+    [
+      "Alt and Gray",
+      "Gray surface (Background/Default/Secondary), no edge.",
+      "--color-bg-alt"
+    ]
+  ],
+  "keyboard": [],
+  "aria": [
+    "A card is a plain container: it has no role. Use the element that fits (div, section, article, aside) and aria-labelledby when it is a labelled region.",
+    "Forced colors keep a 1px outline, so the card stays visible."
+  ],
+  "accessibility": {
+    "contrastText": [],
+    "contrastNonText": [],
+    "meaning": "A card is a plain container: it has no role. Use the element that fits (div, section, article, aside) and aria-labelledby when it is a labelled region.",
+    "note": "Contrast ratios not measured yet; see knownGaps."
+  },
+  "example": {
+    "markup": "<div class=\"card\">\n    <h3 class=\"text-h3\">Default card</h3>\n    <p>A flat surface that groups content.</p>\n  </div>\n  <div class=\"card card--alt\">\n    <h3 class=\"text-h3\">Gray card</h3>\n    <p>Same card on the secondary background.</p>\n  </div>\n  <div class=\"card card--sm\">\n    <p>Small card.</p>\n  </div>"
+  },
+  "essential": [
+    "when",
+    "variants",
+    "accessibility"
+  ],
+  "knownGaps": [
+    "Figma has both Alt and Gray with the same look (Background/Default/Secondary); Gray uses a raw #F7F7F9 instead of the variable, and the component description still lists Elevated. Decide which to keep: the CSS accepts card--alt and card--gray."
+  ],
+  "unverified": [
+    "Contrast ratios of the states were not computed for this entry."
+  ]
+},
+{
+  "slug": "card-interactive",
+  "name": "Card interactive",
+  "mapKeys": [
+    "CardInteractive"
+  ],
+  "navGroup": "Primitives",
+  "figma": {
+    "pageId": "2722:4",
+    "sets": [
+      {
+        "name": "Card interactive",
+        "id": "2725:70"
+      }
+    ]
+  },
+  "summary": "A card that is one link or one button as a whole. It has hover, selected, focus and disabled states.",
+  "whenToUse": [
+    "A choice among cards (a filter option, a plan, a shortcut).",
+    "A card that opens a page."
+  ],
+  "whenNotToUse": [
+    "A card with its own links or buttons inside: use Card and put the actions in it.",
+    "A group of choices that the person answers: use Answer choice."
+  ],
+  "properties": [
+    {
+      "name": "State",
+      "type": "variant",
+      "options": [
+        "Default",
+        "Hover",
+        "Selected",
+        "Focus",
+        "Disabled"
+      ],
+      "default": "Default"
+    },
+    {
+      "name": "Size",
+      "type": "variant",
+      "options": [
+        "md",
+        "sm"
+      ],
+      "default": "md"
+    },
+    {
+      "name": "Content",
+      "type": "slot"
+    }
+  ],
+  "layout": {
+    "md": {
+      "padding": "Spacing/space-6",
+      "radius": "Radius/radius-lg"
+    },
+    "sm": {
+      "padding": "Spacing/space-4",
+      "radius": "Radius/radius-md"
+    }
+  },
+  "stateTokens": {
+    "Default": {
+      "fill": "Background/Default/Default"
+    },
+    "Hover": {
+      "fill": "Default plus Background/Default/Tertiary"
+    },
+    "Selected": {
+      "fill": "Background/Brand/Secondary",
+      "stroke": "Background/Brand/Default"
+    },
+    "Disabled": {
+      "fill": "Background/Disabled/Default",
+      "text": "Text/Disabled/Default"
+    }
+  },
+  "anatomy": [
+    "The whole card is the <a> or <button>; no other interactive element inside.",
+    "Hover adds Background/Default/Tertiary over the white fill; Selected uses Background/Brand/Secondary with a 1.5px inset edge.",
+    "Focus ring: a separate ring 4px outside the card, radius of the card plus 4."
+  ],
+  "states": [
+    [
+      "Default",
+      "White surface, no visible edge.",
+      "--color-bg"
+    ],
+    [
+      "Hover",
+      "Translucent Ink layer over the white fill.",
+      "--color-bg-tertiary"
+    ],
+    [
+      "Selected",
+      "aria-pressed=\"true\" (button), aria-current (link) or the --selected modifier. Brand fill and inset edge.",
+      "--color-bg-brand-secondary, --color-bg-brand-default"
+    ],
+    [
+      "Focus",
+      "A ring 4px outside every side.",
+      "--focus-ring-width, --focus-ring-gap, --color-border-focus-ring"
+    ],
+    [
+      "Disabled",
+      "disabled or aria-disabled=\"true\"; disabled fill, edge and text.",
+      "--color-bg-disabled-default, --color-text-disabled-default"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Enter",
+      "On a link or button: activates it."
+    ],
+    [
+      "Space",
+      "On a button: activates it."
+    ],
+    [
+      "Tab and Shift+Tab",
+      "Move between cards."
+    ]
+  ],
+  "aria": [
+    "Selected is carried by aria-pressed (button) or aria-current (link), not by color alone.",
+    "A disabled card uses the disabled attribute (button) or aria-disabled=\"true\" (link).",
+    "Where forced colors are active the edge becomes an outline and Selected uses Highlight."
+  ],
+  "accessibility": {
+    "contrastText": [],
+    "contrastNonText": [],
+    "meaning": "Selected is carried by aria-pressed (button) or aria-current (link), not by color alone.",
+    "note": "Contrast ratios not measured yet; see knownGaps."
+  },
+  "example": {
+    "markup": "<div class=\"answer-group__list\">\n    <button type=\"button\" class=\"card-interactive\" aria-pressed=\"false\">\n      <span class=\"text-h3\">Option one</span>\n      <span>A short description.</span>\n    </button>\n    <button type=\"button\" class=\"card-interactive\" aria-pressed=\"true\">\n      <span class=\"text-h3\">Option two</span>\n      <span>The selected one.</span>\n    </button>\n    <button type=\"button\" class=\"card-interactive\" disabled>\n      <span class=\"text-h3\">Option three</span>\n      <span>Not available.</span>\n    </button>\n  </div>"
+  },
+  "essential": [
+    "when",
+    "variants",
+    "accessibility"
+  ],
+  "knownGaps": [
+    "The Hover tint is a translucent layer painted with a background-image (a flat fill, no gradient look); a token for it may be cleaner."
+  ],
+  "unverified": [
+    "Contrast ratios of the states were not computed for this entry."
+  ]
+},
+{
+  "slug": "answer-choice",
+  "name": "Answer choice",
+  "mapKeys": [
+    "AnswerChoice"
+  ],
+  "navGroup": "Forms",
+  "figma": {
+    "pageId": "2722:3",
+    "sets": [
+      {
+        "name": "Answer choice",
+        "id": "2724:44"
+      }
+    ]
+  },
+  "summary": "A full-row radio for answering a question, with the letter in a round marker. After the answer is revealed it shows right or wrong.",
+  "whenToUse": [
+    "The alternatives of a multiple choice question, inside an Answer group."
+  ],
+  "whenNotToUse": [
+    "Options in a form: use Radio.",
+    "More than one selectable answer: use Checkbox."
+  ],
+  "properties": [
+    {
+      "name": "State",
+      "type": "variant",
+      "options": [
+        "Default",
+        "Hover",
+        "Selected",
+        "Focus",
+        "Disabled",
+        "Correct",
+        "Incorrect",
+        "Revealed"
+      ],
+      "default": "Default"
+    },
+    {
+      "name": "Letter",
+      "type": "text",
+      "default": "A"
+    },
+    {
+      "name": "Text",
+      "type": "text",
+      "default": "Texto da alternativa de resposta"
+    }
+  ],
+  "layout": {
+    "all": {
+      "padding": "Spacing/space-3 and space-4 minus the 1px edge",
+      "radius": "Radius/radius-md",
+      "marker": "28 (Size/marker-md)"
+    }
+  },
+  "stateTokens": {
+    "Default": {
+      "fill": "Background/Default/Default"
+    },
+    "Selected": {
+      "fill": "Background/Brand/Secondary"
+    },
+    "Correct": {
+      "fill": "Background/Positive/Secondary"
+    },
+    "Incorrect": {
+      "fill": "Background/Danger/Secondary"
+    }
+  },
+  "anatomy": [
+    "Row: padding 12 and 16, radius-md, gap 12; the real radio covers the row, invisible.",
+    "Marker: a 28px circle with the letter.",
+    "Result label (Correct and Incorrect): text and a 18px icon under the answer text."
+  ],
+  "states": [
+    [
+      "Default",
+      "White row, gray marker.",
+      "--color-bg, --color-bg-alt"
+    ],
+    [
+      "Hover",
+      "Secondary fill, 1px strong edge, white marker.",
+      "--color-bg-alt, --color-border-strong"
+    ],
+    [
+      "Selected",
+      "Brand fill, Brand marker. No edge.",
+      "--color-bg-brand-secondary, --color-bg-brand-default"
+    ],
+    [
+      "Focus",
+      "Ring 4px outside the row.",
+      "--color-border-focus-ring"
+    ],
+    [
+      "Disabled",
+      "Disabled fill, edge, text and marker.",
+      "--color-bg-disabled-default"
+    ],
+    [
+      "Correct",
+      "Positive fill and marker, label Resposta correta with a check.",
+      "--color-bg-positive-secondary"
+    ],
+    [
+      "Incorrect",
+      "Danger fill and marker, label Resposta incorreta with an X.",
+      "--color-bg-danger-secondary"
+    ],
+    [
+      "Revealed",
+      "The other rows after the reveal: default edge, locked.",
+      "--color-border"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Arrow keys",
+      "Move and select inside the group (native radio behavior)."
+    ],
+    [
+      "Tab",
+      "Moves to the group and out of it."
+    ]
+  ],
+  "aria": [
+    "The row is a <label> around a real radio, so the name, the selection and the arrow keys come from the browser.",
+    "The text starts with a visually hidden \"Alternativa A:\" so the letter is read.",
+    "The result label is visible text inside the label, so it is read with the row, not by color alone.",
+    "In the simulado, the rows that are neither the pick nor the key use Disabled, not Revealed."
+  ],
+  "accessibility": {
+    "contrastText": [],
+    "contrastNonText": [],
+    "meaning": "The row is a <label> around a real radio, so the name, the selection and the arrow keys come from the browser.",
+    "note": "Contrast ratios not measured yet; see knownGaps."
+  },
+  "example": {
+    "markup": "<fieldset class=\"answer-group\">\n    <legend class=\"visually-hidden\">Alternativas de resposta</legend>\n    <div class=\"answer-group__list\">\n      <label class=\"answer-choice\">\n        <input type=\"radio\" class=\"answer-choice__input\" name=\"ac-demo\" value=\"A\">\n        <span class=\"answer-choice__marker\" aria-hidden=\"true\">A</span>\n        <span class=\"answer-choice__body\"><span class=\"answer-choice__text\"><span class=\"visually-hidden\">Alternativa A: </span>First alternative</span></span>\n      </label>\n      <label class=\"answer-choice\">\n        <input type=\"radio\" class=\"answer-choice__input\" name=\"ac-demo\" value=\"B\" checked>\n        <span class=\"answer-choice__marker\" aria-hidden=\"true\">B</span>\n        <span class=\"answer-choice__body\"><span class=\"answer-choice__text\"><span class=\"visually-hidden\">Alternativa B: </span>Selected alternative</span></span>\n      </label>\n      <label class=\"answer-choice answer-choice--correct\">\n        <input type=\"radio\" class=\"answer-choice__input\" name=\"ac-demo-2\" value=\"C\" disabled>\n        <span class=\"answer-choice__marker\" aria-hidden=\"true\">C</span>\n        <span class=\"answer-choice__body\"><span class=\"answer-choice__text\"><span class=\"visually-hidden\">Alternativa C: </span>Correct alternative</span><span class=\"answer-choice__label\">Resposta correta <svg class=\"icon answer-choice__icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/></svg></span></span>\n      </label>\n      <label class=\"answer-choice answer-choice--incorrect\">\n        <input type=\"radio\" class=\"answer-choice__input\" name=\"ac-demo-3\" value=\"D\" disabled>\n        <span class=\"answer-choice__marker\" aria-hidden=\"true\">D</span>\n        <span class=\"answer-choice__body\"><span class=\"answer-choice__text\"><span class=\"visually-hidden\">Alternativa D: </span>Wrong alternative</span><span class=\"answer-choice__label\">Resposta incorreta <svg class=\"icon answer-choice__icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32Z\"/></svg></span></span>\n      </label>\n    </div>\n  </fieldset>"
+  },
+  "essential": [
+    "when",
+    "variants",
+    "accessibility"
+  ],
+  "knownGaps": [
+    "Dark mode: the Incorrect marker uses --color-error-light with Ink text; to check in Figma."
+  ],
+  "unverified": [
+    "Contrast ratios of the states were not computed for this entry."
+  ]
+},
+{
+  "slug": "answer-group",
+  "name": "Answer group",
+  "mapKeys": [
+    "AnswerGroup"
+  ],
+  "navGroup": "Forms",
+  "figma": {
+    "pageId": "2722:3",
+    "sets": [
+      {
+        "name": "Answer group",
+        "id": "2724:160"
+      }
+    ]
+  },
+  "summary": "A fieldset that holds the Answer choice rows of one question, 8px apart. The legend names the group for screen readers.",
+  "whenToUse": [
+    "Around the alternatives of one question."
+  ],
+  "whenNotToUse": [
+    "A group of options in a form: use a fieldset with Radio."
+  ],
+  "properties": [
+    {
+      "name": "State",
+      "type": "variant",
+      "options": [
+        "Blank",
+        "Answered",
+        "Revealed"
+      ],
+      "default": "Blank"
+    }
+  ],
+  "layout": {
+    "all": {
+      "gap": "Spacing/space-2"
+    }
+  },
+  "stateTokens": {},
+  "anatomy": [
+    "Fieldset with a visually hidden legend and a column of rows with gap Spacing/space-2."
+  ],
+  "states": [
+    [
+      "Blank",
+      "No row is selected.",
+      "answer-choice"
+    ],
+    [
+      "Answered",
+      "One row is Selected.",
+      "answer-choice"
+    ],
+    [
+      "Revealed",
+      "The rows show Correct, Incorrect, Revealed or Disabled.",
+      "answer-choice"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Arrow keys",
+      "Move between the rows."
+    ]
+  ],
+  "aria": [
+    "The legend is visually hidden (.visually-hidden) and names the group; the default text is Alternativas de resposta."
+  ],
+  "accessibility": {
+    "contrastText": [],
+    "contrastNonText": [],
+    "meaning": "The legend is visually hidden (.visually-hidden) and names the group; the default text is Alternativas de resposta.",
+    "note": "Contrast ratios not measured yet; see knownGaps."
+  },
+  "example": {
+    "markup": "<fieldset class=\"answer-group\">\n    <legend class=\"visually-hidden\">Alternativas de resposta</legend>\n    <div class=\"answer-group__list\">\n      <label class=\"answer-choice\"><input type=\"radio\" class=\"answer-choice__input\" name=\"ag-demo\" value=\"A\"><span class=\"answer-choice__marker\" aria-hidden=\"true\">A</span><span class=\"answer-choice__body\"><span class=\"answer-choice__text\"><span class=\"visually-hidden\">Alternativa A: </span>First</span></span></label>\n      <label class=\"answer-choice\"><input type=\"radio\" class=\"answer-choice__input\" name=\"ag-demo\" value=\"B\"><span class=\"answer-choice__marker\" aria-hidden=\"true\">B</span><span class=\"answer-choice__body\"><span class=\"answer-choice__text\"><span class=\"visually-hidden\">Alternativa B: </span>Second</span></span></label>\n    </div>\n  </fieldset>"
+  },
+  "essential": [
+    "when",
+    "variants",
+    "accessibility"
+  ],
+  "knownGaps": [
+    "The three Figma states of the group come from its rows; the group itself has no state class."
+  ],
+  "unverified": [
+    "Contrast ratios of the states were not computed for this entry."
   ]
 }
 ]

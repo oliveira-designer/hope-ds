@@ -5,6 +5,33 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.31.0 · 15 de dezembro de 2026 · Card, Answer choice, accordion animado e direção de arte (MINOR)
+
+**Versão: MINOR (2.30.1 para 2.31.0), a confirmar pelo Renan no fim, depois de ver o que sobe.** Componentes novos entram como MINOR. Regra aplicada: seção 3 do `GOVERNANCE.md`, comportamento novo em componente existente (`__panel-inner` e `data-open`, aditivo, sem quebrar markup).
+
+**Decisões do Renan (15/12/2026)**
+- O accordion animado do Checkbox sobe para o Hope.
+- `--ease-bounce` é aposentado (obsoleto agora, removido na próxima MAJOR, porque remover token quebra compatibilidade).
+- Fundo base de aplicações de produto: `--color-bg-alt` (como no Checkbox).
+
+**Adicionado**
+- `accordion.css`: painel abre e fecha com `grid-template-rows` 0fr para 1fr (`duration-slow`, `ease-out`), chevron gira junto, fechado fica `visibility: hidden` e `inert`. Overflow volta a `visible` com o painel aberto, para não cortar o foco do que está dentro. `prefers-reduced-motion` zera os atrasos.
+- **Card, Card interactive, Answer choice e Answer group** (vindos do `pending-hope` do Checkbox): `css/components/card.css`, `card-interactive.css`, `answer-choice.css`, `answer-group.css`, com páginas de docs, mapa de variantes (6, 10, 8 e 3 variantes do Figma) e inventário. Card tem as classes `--alt` e `--gray` (o Figma tem as duas com o mesmo visual).
+- Movimento de estado: Answer choice (preenchimento, marcador e deslize de 4px no hover em 250ms `ease-in-out`, pressionado `scale(0.99)`) e Card interactive (hover em cor que desvanece, pressionado `scale(0.99)`); sem deslize nem escala com `prefers-reduced-motion`.
+- Tokens `--size-marker-md` (28px) e `--size-icon-result` (18px).
+- `js/accordion.js`: embrulha o conteúdo em `.accordion__panel-inner`, remove o `hidden` e controla `data-open` e `inert`. Sem JS, o markup com `hidden` continua funcionando.
+- Para o Checkbox: depois da tag, apagar `src/components/pending-hope` e usar as classes do Hope (o markup dos componentes não muda).
+- `design-organization/ART-DIRECTION.md` v0.1: direção de arte do Hope.
+
+**Alterado**
+- `DESIGN.md`, Motion: exceção registrada para o Accordion; `ease-bounce` marcado como obsoleto.
+- `tokens.css`: comentário de obsoleto em `--ease-bounce` (o valor não mudou).
+
+**Para o Checkbox**
+- Depois da tag, o CSS `.app-accordion-panel` do Checkbox pode ser removido e o markup passar a `data-open` no `.accordion__panel`.
+
+---
+
 ## v2.30.1 · 14 de dezembro de 2026 · Logo: símbolo centralizado na vertical (PATCH)
 
 **Versão escolhida: PATCH (2.30.0 para 2.30.1).** Regra aplicada: seção 3 do `GOVERNANCE.md`; só muda o desenho de dois arquivos de imagem, sem API, token ou classe novos. Proposta do Claude, a confirmar pelo Renan.

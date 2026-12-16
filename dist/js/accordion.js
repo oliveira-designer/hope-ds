@@ -1,10 +1,11 @@
-/*! Hope Design System v2.30.1 (@renanmoura/hope-css) · js/accordion.js */
+/*! Hope Design System v2.31.0 (@renanmoura/hope-css) · js/accordion.js */
 /* Hope DS: js/accordion.js
    Progressive behavior for css/components/accordion.css. The header is a <button class="accordion__trigger"> with
    aria-expanded and aria-controls; a click, Enter or Space toggles the panel (the native button handles the keys) by setting
    aria-expanded and the hidden attribute. Items open independently. The panel is a region (role="region" plus
    aria-labelledby the trigger) only when the list has 6 items or fewer; with more it loses both, so the landmark list is not
-   flooded. There is no height animation (Figma defines none). */
+   flooded. Motion (2.31.0): the content is wrapped in .accordion__panel-inner, the hidden attribute is removed and data-open
+   ("true" or "false") plus inert drive the open and close animation in css/components/accordion.css (grid row 0fr to 1fr, 250ms). */
 (function () {
   'use strict';
 
@@ -26,12 +27,24 @@
         panel.removeAttribute('aria-labelledby');
       }
 
-      panel.hidden = trigger.getAttribute('aria-expanded') !== 'true';
+      if (!panel.querySelector(':scope > .accordion__panel-inner')) {
+        var inner = document.createElement('div');
+        inner.className = 'accordion__panel-inner';
+        while (panel.firstChild) inner.appendChild(panel.firstChild);
+        panel.appendChild(inner);
+      }
+
+      function set(open) {
+        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        panel.setAttribute('data-open', open ? 'true' : 'false');
+        panel.inert = !open;
+      }
+
+      panel.hidden = false;
+      set(trigger.getAttribute('aria-expanded') === 'true');
 
       trigger.addEventListener('click', function () {
-        var open = trigger.getAttribute('aria-expanded') === 'true';
-        trigger.setAttribute('aria-expanded', open ? 'false' : 'true');
-        panel.hidden = open;
+        set(trigger.getAttribute('aria-expanded') !== 'true');
       });
     });
   }

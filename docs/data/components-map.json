@@ -3106,6 +3106,233 @@
         }
       ],
       "renderOnPage": "chart"
+    },
+    "Card": {
+      "figmaVariants": 6,
+      "implemented": 6,
+      "base": ".card",
+      "stateMechanisms": {
+        "hover": "not applicable",
+        "focus": "not applicable",
+        "disabled": "not applicable"
+      },
+      "variants": [
+        {
+          "variant": "Default",
+          "size": "md",
+          "selector": ".card",
+          "rule": ".card",
+          "mechanism": "base rule"
+        },
+        {
+          "variant": "Alt",
+          "size": "md",
+          "selector": ".card--alt",
+          "rule": ".card--alt, .card--gray",
+          "mechanism": "modifier"
+        },
+        {
+          "variant": "Gray",
+          "size": "md",
+          "selector": ".card--gray",
+          "rule": ".card--alt, .card--gray",
+          "mechanism": "modifier"
+        },
+        {
+          "variant": "Default",
+          "size": "sm",
+          "selector": ".card--sm",
+          "rule": ".card--sm",
+          "mechanism": "modifier"
+        },
+        {
+          "variant": "Alt",
+          "size": "sm",
+          "selector": ".card--alt.card--sm",
+          "rule": ".card--alt, .card--gray",
+          "mechanism": "modifier"
+        },
+        {
+          "variant": "Gray",
+          "size": "sm",
+          "selector": ".card--gray.card--sm",
+          "rule": ".card--alt, .card--gray",
+          "mechanism": "modifier"
+        }
+      ],
+      "note": "Figma Alt and Gray look the same; both classes exist."
+    },
+    "CardInteractive": {
+      "figmaVariants": 10,
+      "implemented": 10,
+      "base": ".card-interactive",
+      "stateMechanisms": {
+        "hover": ":hover",
+        "focus": ":focus-visible, ring on ::after",
+        "disabled": "disabled attribute or aria-disabled"
+      },
+      "variants": [
+        {
+          "state": "Default",
+          "size": "md",
+          "selector": ".card-interactive",
+          "rule": ".card-interactive",
+          "mechanism": "base rule"
+        },
+        {
+          "state": "Hover",
+          "size": "md",
+          "selector": ".card-interactive",
+          "rule": ".card-interactive:hover",
+          "mechanism": ":hover"
+        },
+        {
+          "state": "Selected",
+          "size": "md",
+          "selector": ".card-interactive",
+          "rule": ".card-interactive[aria-pressed='true']",
+          "mechanism": "aria-pressed, aria-current or --selected"
+        },
+        {
+          "state": "Focus",
+          "size": "md",
+          "selector": ".card-interactive",
+          "rule": ".card-interactive:focus-visible::after",
+          "mechanism": ":focus-visible"
+        },
+        {
+          "state": "Disabled",
+          "size": "md",
+          "selector": ".card-interactive",
+          "rule": ".card-interactive:disabled",
+          "mechanism": ":disabled or aria-disabled"
+        },
+        {
+          "state": "Default",
+          "size": "sm",
+          "selector": ".card-interactive.card-interactive--sm",
+          "rule": ".card-interactive",
+          "mechanism": "base rule"
+        },
+        {
+          "state": "Hover",
+          "size": "sm",
+          "selector": ".card-interactive.card-interactive--sm",
+          "rule": ".card-interactive:hover",
+          "mechanism": ":hover"
+        },
+        {
+          "state": "Selected",
+          "size": "sm",
+          "selector": ".card-interactive.card-interactive--sm",
+          "rule": ".card-interactive[aria-pressed='true']",
+          "mechanism": "aria-pressed, aria-current or --selected"
+        },
+        {
+          "state": "Focus",
+          "size": "sm",
+          "selector": ".card-interactive.card-interactive--sm",
+          "rule": ".card-interactive:focus-visible::after",
+          "mechanism": ":focus-visible"
+        },
+        {
+          "state": "Disabled",
+          "size": "sm",
+          "selector": ".card-interactive.card-interactive--sm",
+          "rule": ".card-interactive:disabled",
+          "mechanism": ":disabled or aria-disabled"
+        }
+      ]
+    },
+    "AnswerChoice": {
+      "figmaVariants": 8,
+      "implemented": 8,
+      "base": ".answer-choice",
+      "stateMechanisms": {
+        "hover": ":hover on the row",
+        "focus": ":has(:focus-visible), ring on ::after",
+        "disabled": "disabled radio"
+      },
+      "variants": [
+        {
+          "state": "Default",
+          "selector": ".answer-choice",
+          "rule": ".answer-choice",
+          "mechanism": "base rule"
+        },
+        {
+          "state": "Hover",
+          "selector": ".answer-choice",
+          "rule": ".answer-choice:has(.answer-choice__input:enabled):hover",
+          "mechanism": ":hover"
+        },
+        {
+          "state": "Selected",
+          "selector": ".answer-choice",
+          "rule": ".answer-choice:has(.answer-choice__input:enabled:checked)",
+          "mechanism": ":checked"
+        },
+        {
+          "state": "Focus",
+          "selector": ".answer-choice",
+          "rule": ".answer-choice:has(.answer-choice__input:focus-visible)::after",
+          "mechanism": ":focus-visible"
+        },
+        {
+          "state": "Disabled",
+          "selector": ".answer-choice",
+          "rule": ".answer-choice:has(.answer-choice__input:disabled):not(.answer-choice--correct, .answer-choice--incorrect, .answer-choice--revealed)",
+          "mechanism": "disabled radio"
+        },
+        {
+          "state": "Correct",
+          "selector": ".answer-choice",
+          "rule": ".answer-choice--correct",
+          "mechanism": "modifier"
+        },
+        {
+          "state": "Incorrect",
+          "selector": ".answer-choice",
+          "rule": ".answer-choice--incorrect",
+          "mechanism": "modifier"
+        },
+        {
+          "state": "Revealed",
+          "selector": ".answer-choice",
+          "rule": ".answer-choice--revealed",
+          "mechanism": "modifier"
+        }
+      ]
+    },
+    "AnswerGroup": {
+      "figmaVariants": 3,
+      "implemented": 3,
+      "base": ".answer-group",
+      "stateMechanisms": {
+        "hover": "not applicable",
+        "focus": "not applicable",
+        "disabled": "not applicable"
+      },
+      "variants": [
+        {
+          "state": "Blank",
+          "selector": ".answer-group",
+          "rule": ".answer-group",
+          "mechanism": "base rule; the state comes from the rows"
+        },
+        {
+          "state": "Answered",
+          "selector": ".answer-group",
+          "rule": ".answer-group",
+          "mechanism": "base rule; the state comes from the rows"
+        },
+        {
+          "state": "Revealed",
+          "selector": ".answer-group",
+          "rule": ".answer-group",
+          "mechanism": "base rule; the state comes from the rows"
+        }
+      ]
     }
   },
   "codeOnly": [

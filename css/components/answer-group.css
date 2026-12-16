@@ -1,0 +1,22 @@
+/* Hope DS: css/components/answer-group.css
+   Figma: Core, Answer group. Edit this file, then run: npm run css:build.
+   fieldset reset, visually hidden legend (Hope .visually-hidden), 8px between rows.
+   Markup:
+     <fieldset class="answer-group">
+       <legend class="visually-hidden">Alternativas de resposta</legend>
+       <div class="answer-group__list">...answer-choice rows...</div>
+     </fieldset> */
+
+.answer-group {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.answer-group__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}

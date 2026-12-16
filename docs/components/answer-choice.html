@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <script>
+    (function () {
+      var KEY = 'hope-docs-theme';
+      var html = document.documentElement;
+      var mq = null;
+      try { mq = window.matchMedia('(prefers-color-scheme: dark)'); } catch (e) {}
+      var current = null; // in-memory choice, used when localStorage is blocked
+      function stored() {
+        if (current) return current;
+        try {
+          var v = localStorage.getItem(KEY);
+          return v === 'dark' || v === 'system' ? v : 'light';
+        } catch (e) { return 'light'; }
+      }
+      function resolve(choice) { return choice === 'system' ? (mq && mq.matches ? 'dark' : 'light') : choice; }
+      function apply(choice) { html.setAttribute('data-theme', resolve(choice)); }
+      window.hopeDocsTheme = {
+        get: stored,
+        set: function (choice) {
+          current = choice;
+          try { localStorage.setItem(KEY, choice); } catch (e) {}
+          apply(choice);
+        },
+        apply: apply,
+        mq: mq
+      };
+      apply(stored());
+    })();
+  </script>
+  <title>Answer choice | Hope DS docs</title>
+  <link rel="icon" type="image/svg+xml" href="../../logos/logo-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/hope.css" />
+  <link rel="stylesheet" href="../docs-header.css" />
+  <link rel="stylesheet" href="../docs.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top" role="banner">
+      <nav class="nav" role="navigation" aria-label="Docs navigation">
+        <a href="../index.html" class="nav__logo" aria-label="Hope DS docs home">
+          <img src="../../logos/logo-light-mode.svg" alt="Renan Moura" class="nav__logo-light" />
+          <img src="../../logos/logo-dark-mode.svg" alt="Renan Moura" class="nav__logo-dark" />
+        </a>
+        <div class="nav__controls">
+          <div class="nav__links">
+            <a href="../index.html" class="nav__link">Overview</a>
+            <a href="../tokens.html" class="nav__link">Tokens</a>
+            <a href="../components/index.html" class="nav__link nav__link--active" aria-current="page">Components</a>
+            <a href="https://www.renanmoura.dev/" class="nav__link">Portfolio site</a>
+          </div>
+          <div class="docs-theme" role="group" aria-label="Theme">
+            <button type="button" class="docs-theme__btn" data-theme-choice="light" aria-pressed="false">Light</button>
+            <button type="button" class="docs-theme__btn" data-theme-choice="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="docs-theme__btn" data-theme-choice="system" aria-pressed="false">System</button>
+          </div>
+          <button class="nav__hamburger" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+            <svg viewBox="0 0 256 256" fill="currentColor" id="iconBurger" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>
+            <svg viewBox="0 0 256 256" fill="currentColor" id="iconClose" aria-hidden="true" focusable="false" style="display:none"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
+          </button>
+        </div>
+      </nav>
+      <div class="nav__mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+        <a href="../index.html" class="nav__mobile-link">Overview</a>
+        <a href="../tokens.html" class="nav__mobile-link">Tokens</a>
+        <a href="../components/index.html" class="nav__mobile-link nav__link--active">Components</a>
+        <a href="https://www.renanmoura.dev/" class="nav__mobile-link">Portfolio site</a>
+      </div>
+    </header>
+
+  <main id="main" class="docs-main">
+    <div class="docs-ds-layout">
+        <aside class="docs-ds-sidebar">
+          <nav aria-label="Docs pages">
+            <div class="docs-ds-nav__group">
+              <p class="docs-ds-nav__label text-label">Pages</p>
+              <a class="docs-ds-nav__link" href="../index.html">Overview</a>
+              <a class="docs-ds-nav__link" href="../tokens.html">Tokens</a>
+              <a class="docs-ds-nav__link" href="../components/index.html">Components</a>
+            </div>
+            <div class="docs-ds-nav__group">
+              <p class="docs-ds-nav__label text-label">Components</p>
+              <a class="docs-ds-nav__link" href="../components/button.html">Button</a>
+              <a class="docs-ds-nav__link" href="../components/badge.html">Badge</a>
+              <a class="docs-ds-nav__link" href="../components/link.html">Link</a>
+              <a class="docs-ds-nav__link" href="../components/separator.html">Separator</a>
+              <a class="docs-ds-nav__link" href="../components/logo.html">Logo</a>
+              <a class="docs-ds-nav__link" href="../components/input.html">Input</a>
+              <a class="docs-ds-nav__link" href="../components/textarea.html">Textarea</a>
+              <a class="docs-ds-nav__link" href="../components/select.html">Select</a>
+              <a class="docs-ds-nav__link" href="../components/multiselect.html">Multiselect</a>
+              <a class="docs-ds-nav__link" href="../components/checkbox.html">Checkbox</a>
+              <a class="docs-ds-nav__link" href="../components/radio.html">Radio</a>
+              <a class="docs-ds-nav__link" href="../components/switch.html">Switch</a>
+              <a class="docs-ds-nav__link" href="../components/alert.html">Alert</a>
+              <a class="docs-ds-nav__link" href="../components/toast.html">Toast</a>
+              <a class="docs-ds-nav__link" href="../components/empty-state.html">Empty state</a>
+              <a class="docs-ds-nav__link" href="../components/tooltip.html">Tooltip</a>
+              <a class="docs-ds-nav__link" href="../components/progress.html">Progress</a>
+              <a class="docs-ds-nav__link" href="../components/spinner.html">Spinner</a>
+              <a class="docs-ds-nav__link" href="../components/skeleton.html">Skeleton</a>
+              <a class="docs-ds-nav__link" href="../components/icon-button.html">Icon Button</a>
+              <a class="docs-ds-nav__link" href="../components/review.html">Review (temporary)</a>
+            </div>
+            <div class="docs-ds-nav__group">
+              <p class="docs-ds-nav__label text-label">Navigation</p>
+              <a class="docs-ds-nav__link" href="../components/tabs.html">Tabs</a>
+              <a class="docs-ds-nav__link" href="../components/breadcrumb.html">Breadcrumb</a>
+              <a class="docs-ds-nav__link" href="../components/pagination.html">Pagination</a>
+              <a class="docs-ds-nav__link" href="../components/menu.html">Menu</a>
+              <a class="docs-ds-nav__link" href="../components/sidebar.html">Sidebar</a>
+            </div>
+            <div class="docs-ds-nav__group">
+              <p class="docs-ds-nav__label text-label">Overlays and data</p>
+              <a class="docs-ds-nav__link" href="../components/table.html">Table</a>
+              <a class="docs-ds-nav__link" href="../components/modal.html">Modal</a>
+              <a class="docs-ds-nav__link" href="../components/bottom-sheet.html">Bottom Sheet</a>
+              <a class="docs-ds-nav__link" href="../components/popover.html">Popover</a>
+              <a class="docs-ds-nav__link" href="../components/lightbox.html">Lightbox</a>
+              <a class="docs-ds-nav__link" href="../components/avatar.html">Avatar</a>
+              <a class="docs-ds-nav__link" href="../components/tag.html">Tag</a>
+              <a class="docs-ds-nav__link" href="../components/accordion.html">Accordion</a>
+              <a class="docs-ds-nav__link" href="../components/chart.html">Chart</a>
+            </div>
+            <div class="docs-ds-nav__group">
+              <p class="docs-ds-nav__label text-label">Primitives</p>
+              <a class="docs-ds-nav__link" href="../components/card.html">Card</a>
+              <a class="docs-ds-nav__link" href="../components/card-interactive.html">Card interactive</a>
+            </div>
+            <div class="docs-ds-nav__group">
+              <p class="docs-ds-nav__label text-label">Forms</p>
+              <a class="docs-ds-nav__link" href="../components/answer-choice.html" aria-current="page">Answer choice</a>
+              <a class="docs-ds-nav__link" href="../components/answer-group.html">Answer group</a>
+            </div>
+          </nav>
+        </aside>
+        <div class="docs-ds-content">
+          <header class="docs-ds-head">
+            <h1 class="text-h1">Answer choice</h1>
+            <p class="docs-ds-desc">A full-row radio for answering a question, with the letter in a round marker. After the answer is revealed it shows right or wrong.</p>
+          </header>
+
+          <section class="docs-ds-section" id="example" aria-labelledby="example-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="example-title">Live example</h2>
+            <div class="docs-ds-card">
+              <div class="docs-ds-preview">
+                <!-- demo:start --><fieldset class="answer-group">
+                      <legend class="visually-hidden">Alternativas de resposta</legend>
+                      <div class="answer-group__list">
+                        <label class="answer-choice">
+                          <input type="radio" class="answer-choice__input" name="ac-demo" value="A">
+                          <span class="answer-choice__marker" aria-hidden="true">A</span>
+                          <span class="answer-choice__body"><span class="answer-choice__text"><span class="visually-hidden">Alternativa A: </span>First alternative</span></span>
+                        </label>
+                        <label class="answer-choice">
+                          <input type="radio" class="answer-choice__input" name="ac-demo" value="B" checked>
+                          <span class="answer-choice__marker" aria-hidden="true">B</span>
+                          <span class="answer-choice__body"><span class="answer-choice__text"><span class="visually-hidden">Alternativa B: </span>Selected alternative</span></span>
+                        </label>
+                        <label class="answer-choice answer-choice--correct">
+                          <input type="radio" class="answer-choice__input" name="ac-demo-2" value="C" disabled>
+                          <span class="answer-choice__marker" aria-hidden="true">C</span>
+                          <span class="answer-choice__body"><span class="answer-choice__text"><span class="visually-hidden">Alternativa C: </span>Correct alternative</span><span class="answer-choice__label">Resposta correta <svg class="icon answer-choice__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span></span>
+                        </label>
+                        <label class="answer-choice answer-choice--incorrect">
+                          <input type="radio" class="answer-choice__input" name="ac-demo-3" value="D" disabled>
+                          <span class="answer-choice__marker" aria-hidden="true">D</span>
+                          <span class="answer-choice__body"><span class="answer-choice__text"><span class="visually-hidden">Alternativa D: </span>Wrong alternative</span><span class="answer-choice__label">Resposta incorreta <svg class="icon answer-choice__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></span>
+                        </label>
+                      </div>
+                    </fieldset><!-- demo:end -->
+              </div>
+            </div>
+            <details class="docs-ds-code">
+              <summary>HTML</summary>
+<pre class="docs-ds-code__block">&lt;fieldset class=&quot;answer-group&quot;&gt;
+    &lt;legend class=&quot;visually-hidden&quot;&gt;Alternativas de resposta&lt;/legend&gt;
+    &lt;div class=&quot;answer-group__list&quot;&gt;
+      &lt;label class=&quot;answer-choice&quot;&gt;
+        &lt;input type=&quot;radio&quot; class=&quot;answer-choice__input&quot; name=&quot;ac-demo&quot; value=&quot;A&quot;&gt;
+        &lt;span class=&quot;answer-choice__marker&quot; aria-hidden=&quot;true&quot;&gt;A&lt;/span&gt;
+        &lt;span class=&quot;answer-choice__body&quot;&gt;&lt;span class=&quot;answer-choice__text&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Alternativa A: &lt;/span&gt;First alternative&lt;/span&gt;&lt;/span&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;answer-choice&quot;&gt;
+        &lt;input type=&quot;radio&quot; class=&quot;answer-choice__input&quot; name=&quot;ac-demo&quot; value=&quot;B&quot; checked&gt;
+        &lt;span class=&quot;answer-choice__marker&quot; aria-hidden=&quot;true&quot;&gt;B&lt;/span&gt;
+        &lt;span class=&quot;answer-choice__body&quot;&gt;&lt;span class=&quot;answer-choice__text&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Alternativa B: &lt;/span&gt;Selected alternative&lt;/span&gt;&lt;/span&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;answer-choice answer-choice--correct&quot;&gt;
+        &lt;input type=&quot;radio&quot; class=&quot;answer-choice__input&quot; name=&quot;ac-demo-2&quot; value=&quot;C&quot; disabled&gt;
+        &lt;span class=&quot;answer-choice__marker&quot; aria-hidden=&quot;true&quot;&gt;C&lt;/span&gt;
+        &lt;span class=&quot;answer-choice__body&quot;&gt;&lt;span class=&quot;answer-choice__text&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Alternativa C: &lt;/span&gt;Correct alternative&lt;/span&gt;&lt;span class=&quot;answer-choice__label&quot;&gt;Resposta correta &lt;svg class=&quot;icon answer-choice__icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;answer-choice answer-choice--incorrect&quot;&gt;
+        &lt;input type=&quot;radio&quot; class=&quot;answer-choice__input&quot; name=&quot;ac-demo-3&quot; value=&quot;D&quot; disabled&gt;
+        &lt;span class=&quot;answer-choice__marker&quot; aria-hidden=&quot;true&quot;&gt;D&lt;/span&gt;
+        &lt;span class=&quot;answer-choice__body&quot;&gt;&lt;span class=&quot;answer-choice__text&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Alternativa D: &lt;/span&gt;Wrong alternative&lt;/span&gt;&lt;span class=&quot;answer-choice__label&quot;&gt;Resposta incorreta &lt;svg class=&quot;icon answer-choice__icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32Z&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/fieldset&gt;</pre>
+            </details>
+          </section>
+
+          <section class="docs-ds-section" id="when" aria-labelledby="when-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="when-title">When to use</h2>
+            <ul class="docs-ds-list"><li>The alternatives of a multiple choice question, inside an Answer group.</li></ul>
+          </section>
+
+          <section class="docs-ds-section" id="variants" aria-labelledby="variants-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="variants-title">Variants and tokens</h2>
+            <div class="data-table" role="region" aria-labelledby="answer-choice-variants-caption" tabindex="0">
+  <table class="data-table__grid">
+    <caption class="data-table__caption" id="answer-choice-variants-caption">Answer choice variants, the CSS class of each and the tokens its rule uses</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="data-table__head-cell">Variant</th>
+        <th scope="col" class="data-table__head-cell">Class</th>
+        <th scope="col" class="data-table__head-cell">Tokens</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" class="data-table__row-header">Answer choice</th>
+        <td class="data-table__cell"><code>.answer-choice</code></td>
+        <td class="data-table__cell"><code>--radius-md</code> <code>--border-width-normal</code> <code>--color-bg</code> <code>--color-text-1</code> <code>--color-bg-alt</code> <code>--space-3</code> <code>--size-control-md</code> <code>--answer-choice-border-width</code> <code>--space-4</code> <code>--font-body</code> <code>--fs-body-sm</code> <code>--fw-regular</code> <code>--lh-160</code> <code>--answer-choice-fg</code> <code>--answer-choice-bg</code> <code>--answer-choice-border-color</code> <code>--answer-choice-radius</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+          </section>
+
+          <section class="docs-ds-section" id="accessibility" aria-labelledby="accessibility-title">
+            <h2 class="text-body-xs-semibold text-tertiary" id="accessibility-title">Accessibility</h2>
+            <p class="docs-ds-note">Contrast ratios not measured yet; see knownGaps. The row is a &lt;label&gt; around a real radio, so the name, the selection and the arrow keys come from the browser.</p>
+          </section>
+        </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const iconBurger = document.getElementById('iconBurger');
+      const iconClose = document.getElementById('iconClose');
+
+      const theme = window.hopeDocsTheme;
+      const choices = document.querySelectorAll('[data-theme-choice]');
+      function syncSwitch() {
+        const current = theme ? theme.get() : 'light';
+        choices.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-choice') === current));
+        });
+      }
+      function setMenu(open) {
+        mobileMenu.classList.toggle('is-open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        iconBurger.style.display = open ? 'none' : 'block';
+        iconClose.style.display = open ? 'block' : 'none';
+      }
+
+      choices.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (theme) theme.set(btn.getAttribute('data-theme-choice'));
+          syncSwitch();
+        });
+      });
+      if (theme && theme.mq) {
+        const onChange = function () { if (theme.get() === 'system') theme.apply('system'); };
+        try { theme.mq.addEventListener('change', onChange); } catch (e) { try { theme.mq.addListener(onChange); } catch (e2) {} }
+      }
+      syncSwitch();
+
+      menuToggle.addEventListener('click', function () {
+        setMenu(!mobileMenu.classList.contains('is-open'));
+      });
+      mobileMenu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenu(false); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+          setMenu(false);
+          menuToggle.focus();
+        }
+      });
+    })();
+  </script>
+  
+</body>
+</html>

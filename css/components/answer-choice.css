@@ -1,0 +1,245 @@
+/* Hope DS: css/components/answer-choice.css
+   Figma: Core, Answer choice. Edit this file, then run: npm run css:build.
+   A full-row radio with the letter in a 28px
+   marker.
+
+   One State axis, as in Figma: Default, Hover, Selected, Focus, Disabled, Correct, Incorrect, Revealed.
+   - Default, Hover, Selected, Focus and Disabled come from the radio (:hover, :checked, :focus-visible, :disabled).
+   - Correct, Incorrect and Revealed are modifiers set after the answer is revealed, one per row, and the row locks.
+     In the simulado, a row that is neither the pick nor the answer key uses Disabled, not Revealed .
+   Borders : none on Default, Selected, Correct and Incorrect (fill only); 1px on Hover and Focus
+   (strong), Disabled (disabled border) and Revealed (default border). The border is always there and transparent
+   when hidden, so hovering does not move the content, and the focus ring is positioned from a constant 1px.
+
+   Markup:
+     <label class="answer-choice [answer-choice--correct|--incorrect|--revealed]">
+       <input type="radio" class="answer-choice__input" name="..." value="A" [disabled]>
+       <span class="answer-choice__marker" aria-hidden="true">A</span>
+       <span class="answer-choice__body">
+         <span class="answer-choice__text"><span class="visually-hidden">Alternativa A: </span>Text</span>
+         <span class="answer-choice__label">Resposta correta <svg class="icon answer-choice__icon">...</svg></span>
+       </span>                                          (label only on Correct and Incorrect)
+     </label> */
+
+.answer-choice {
+  --answer-choice-radius: var(--radius-md);
+  --answer-choice-border-width: var(--border-width-normal);
+  --answer-choice-bg: var(--color-bg);
+  --answer-choice-border-color: transparent;
+  --answer-choice-fg: var(--color-text-1);
+  --answer-choice-marker-bg: var(--color-bg-alt);
+  --answer-choice-marker-fg: var(--color-text-1);
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: var(--size-control-md);
+  /* Border drawn inside the box (Hope rule): its constant 1px is discounted from the padding. */
+  padding: calc(var(--space-3) - var(--answer-choice-border-width)) calc(var(--space-4) - var(--answer-choice-border-width));
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  color: var(--answer-choice-fg);
+  background-color: var(--answer-choice-bg);
+  border: var(--answer-choice-border-width) solid var(--answer-choice-border-color);
+  border-radius: var(--answer-choice-radius);
+  cursor: pointer;
+  /* Motion: fill, border and marker fade in 250ms and the row slides 4px right on hover (see Hover below). */
+  transition:
+    background-color var(--duration-slow) var(--ease-in-out),
+    border-color var(--duration-slow) var(--ease-in-out),
+    transform var(--duration-slow) var(--ease-in-out);
+}
+
+/* The real radio covers the whole row, invisible. Arrow keys come from the browser. */
+.answer-choice__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+  appearance: none;
+}
+
+.answer-choice__marker {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--size-marker-md);
+  height: var(--size-marker-md);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--answer-choice-marker-fg);
+  background-color: var(--answer-choice-marker-bg);
+  transition:
+    background-color var(--duration-slow) var(--ease-in-out),
+    color var(--duration-slow) var(--ease-in-out);
+}
+
+/* Text, then the result label (Correct and Incorrect), 4px apart. */
+.answer-choice__body {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  /* Centers a one-line text on the 28px marker; long text wraps from the top. */
+  padding-block: calc((var(--size-marker-md) - 1lh) / 2);
+}
+
+.answer-choice__text {
+  user-select: text;
+}
+
+.answer-choice__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-body-xs);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-160);
+}
+
+.answer-choice__icon {
+  flex: none;
+  width: var(--size-icon-result);
+  height: var(--size-icon-result);
+  color: currentColor;
+}
+
+/* Focus ring : a separate ring 4px outside the row on every side (gap + stroke), radius = row radius
+   + 4. Positioned from the padding box plus the constant 1px border, so it follows the row when long text or the
+   result label makes it taller. Hidden until focus. */
+.answer-choice::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * (var(--answer-choice-border-width) + var(--focus-ring-gap) + var(--focus-ring-width)));
+  box-sizing: border-box;
+  border: var(--focus-ring-width) solid transparent;
+  border-radius: calc(var(--answer-choice-radius) + var(--focus-ring-gap) + var(--focus-ring-width));
+  pointer-events: none;
+}
+
+.answer-choice:has(.answer-choice__input:focus-visible)::after {
+  border-color: var(--color-border-focus-ring);
+}
+
+/* ---------- Before reveal: Default, Hover, Selected, Focus, Disabled ---------- */
+.answer-choice:has(.answer-choice__input:enabled):hover {
+  --answer-choice-bg: var(--color-bg-alt);
+  --answer-choice-border-color: var(--color-border-strong);
+  --answer-choice-marker-bg: var(--color-bg);
+  transform: translateX(var(--space-1));
+}
+
+/* Pressed: a small press on top of the slide, in the quick duration. */
+.answer-choice:has(.answer-choice__input:enabled):active {
+  transform: translateX(var(--space-1)) scale(0.99);
+  transition-duration: var(--duration-fast);
+}
+
+/* :has() outranks :hover, so a selected row keeps its fill (and no border) under the pointer. */
+.answer-choice:has(.answer-choice__input:enabled:checked) {
+  --answer-choice-bg: var(--color-bg-brand-secondary);
+  --answer-choice-border-color: transparent;
+  --answer-choice-marker-bg: var(--color-bg-brand-default);
+  --answer-choice-marker-fg: var(--color-text-brand-inverse);
+}
+
+/* Focus: the ring (::after, above) is the only edge. Hope 2.30.0 removed the Strong border from this state. */
+
+/* Disabled: also every row after reveal that is neither the pick nor the answer key (the radio is really disabled). */
+.answer-choice:has(.answer-choice__input:disabled):not(.answer-choice--correct, .answer-choice--incorrect, .answer-choice--revealed) {
+  --answer-choice-bg: var(--color-bg-disabled-default);
+  --answer-choice-border-color: var(--color-border-disabled-default);
+  --answer-choice-fg: var(--color-text-disabled-default);
+  --answer-choice-marker-bg: var(--color-bg-disabled-default);
+  --answer-choice-marker-fg: var(--color-text-disabled-default);
+  cursor: not-allowed;
+}
+
+/* ---------- After reveal: Correct, Incorrect, Revealed (locked) ---------- */
+.answer-choice--correct,
+.answer-choice--incorrect,
+.answer-choice--revealed {
+  cursor: default;
+}
+
+.answer-choice--correct {
+  --answer-choice-bg: var(--color-bg-positive-secondary);
+  --answer-choice-marker-bg: var(--color-success-deep);
+  --answer-choice-marker-fg: var(--color-text-positive-inverse);
+}
+
+.answer-choice--correct .answer-choice__label {
+  color: var(--color-text-positive-default);
+}
+
+.answer-choice--incorrect {
+  --answer-choice-bg: var(--color-bg-danger-secondary);
+  --answer-choice-marker-bg: var(--color-bg-danger-default);
+  --answer-choice-marker-fg: var(--color-text-danger-inverse);
+}
+
+.answer-choice--incorrect .answer-choice__label {
+  color: var(--color-text-danger-default);
+}
+
+/* Kept for parity with Figma; the simulado uses Disabled for these rows . */
+.answer-choice--revealed {
+  --answer-choice-border-color: var(--color-border);
+}
+
+/* Dark mode: --color-bg-danger-default becomes --color-night-error-soft, close to the row background, so the marker would lose
+   contrast. The marker uses --color-error-light with Ink text. To check in Figma. */
+[data-theme='dark'] .answer-choice--incorrect {
+  --answer-choice-marker-bg: var(--color-error-light);
+  --answer-choice-marker-fg: var(--color-ink);
+}
+
+/* Reduced motion: no slide or press, only the color change (tokens.css already shortens the durations). */
+@media (prefers-reduced-motion: reduce) {
+  .answer-choice:has(.answer-choice__input:enabled):hover,
+  .answer-choice:has(.answer-choice__input:enabled):active {
+    transform: none;
+  }
+}
+
+/* Forced colors: fills are lost, so every state that differs by fill gets a border or an outline instead. Selected,
+   Correct and Incorrect get a Highlight outline (2 strokes: border + outline), Disabled uses GrayText. */
+@media (forced-colors: active) {
+ .answer-choice {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+ .answer-choice:has(.answer-choice__input:enabled:checked),
+ .answer-choice--correct,
+ .answer-choice--incorrect {
+    border-color: Highlight;
+    outline: var(--answer-choice-border-width) solid Highlight;
+  }
+ .answer-choice:has(.answer-choice__input:disabled):not(.answer-choice--correct, .answer-choice--incorrect, .answer-choice--revealed) {
+    color: GrayText;
+    border-color: GrayText;
+  }
+ .answer-choice:has(.answer-choice__input:focus-visible)::after {
+    border-color: Highlight;
+  }
+ .answer-choice__marker,
+ .answer-choice:has(.answer-choice__input:disabled) .answer-choice__marker {
+    background-color: Canvas;
+    color: inherit;
+    outline: var(--border-width-normal) solid currentColor;
+  }
+ .answer-choice__label {
+    color: CanvasText;
+  }
+}

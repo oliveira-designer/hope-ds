@@ -166,3 +166,62 @@
     color: GrayText;
   }
 }
+
+/* ----------------------------------------------------------
+   MOTION (2.31.0, proposed by the Checkbox accordion of 14/12/2026)
+   js/accordion.js wraps the panel content in .accordion__panel-inner, removes the hidden attribute and sets data-open="true|false".
+   Only then does this block apply (no JS: the hidden attribute keeps working as before). The panel animates its grid row from 0fr to 1fr
+   (250ms, ease-out) and the chevron turns with it. The 8px gap of the item moves into the panel so a closed item keeps its Figma height.
+   Closed: visibility hidden (after the transition) plus inert, so the content is out of the accessibility tree and the tab order.
+   Exception to the "never animate layout" rule of DESIGN.md Motion, recorded there: it is one text panel, only on click.
+   ---------------------------------------------------------- */
+.accordion__item:has(> .accordion__panel[data-open]) {
+  gap: 0;
+}
+
+.accordion__panel[data-open] {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--duration-slow) var(--ease-out),
+    visibility 0s linear var(--duration-slow);
+}
+
+.accordion__panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--duration-slow) var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.accordion__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Open and settled: overflow visible again, so the focus ring of something inside the panel (a link, a checkbox) is not cut. */
+.accordion__panel[data-open="true"] > .accordion__panel-inner {
+  overflow: visible;
+  transition: overflow 0s linear var(--duration-slow);
+  transition-behavior: allow-discrete;
+}
+
+/* The gap of the item, inside the panel. */
+.accordion__panel[data-open] > .accordion__panel-inner > :first-child {
+  margin-top: var(--space-2);
+}
+
+.accordion__item:has(> .accordion__panel[data-open]) .accordion__chevron {
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+/* Reduced motion: tokens.css already shortens the durations; the delays of visibility and overflow go to zero too. */
+@media (prefers-reduced-motion: reduce) {
+  .accordion__panel[data-open],
+  .accordion__panel[data-open="true"],
+  .accordion__panel[data-open="true"] > .accordion__panel-inner {
+    transition-delay: 0s !important;
+  }
+}

@@ -1,0 +1,40 @@
+/* Hope DS: css/components/card.css
+   Figma: Core, Card (Variant Default|Gray, Size md|sm). Static surface that groups content.
+   Flat: no visible border, no shadow (GOVERNANCE 12.8; the Elevated variant is gone). The clickable card is a separate component,
+   Card interactive (card-interactive.css).
+   Edit this file, then run: npm run css:build.
+   Markup: <div class="card [card--alt|card--gray] [card--sm]">...</div> */
+
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-element);
+  min-width: 0;
+  padding: var(--space-6);
+  background-color: var(--color-bg);
+  border: var(--border-width-normal) solid transparent;  /* flat: no visible edge, same box (GOVERNANCE 12.8) */
+  border-radius: var(--radius-lg);
+  color: var(--color-text-1);
+  font-family: var(--font-body);
+  text-align: start;
+}
+
+/* Variants: Alt and Gray are the same look in Figma (Background/Default/Secondary); both classes exist. */
+.card--alt,
+.card--gray {
+  background-color: var(--color-bg-alt);
+  border-color: transparent;
+}
+
+/* Sizes */
+.card--sm {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+@media (forced-colors: active) {
+  .card {
+    border: var(--border-width-normal) solid CanvasText;
+  }
+}

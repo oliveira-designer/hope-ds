@@ -1,6 +1,6 @@
 /* ============================================================
    HOPE DESIGN SYSTEM — tokens.css
-   v2.30.1 · December 2026
+   v2.31.0 · December 2026
    Source of truth: Figma Foundation for VALUES; DESIGN.md
    for prose and rules (GOVERNANCE.md §7)
    ============================================================ */
@@ -346,6 +346,8 @@
      asks for 24px; Medium also meets 2.5.5 (44px). */
   --size-control-md: 44px;
   --size-control-sm: 36px;
+  --size-marker-md:   calc(var(--space-6) + var(--space-1));  /* 28px: Answer choice marker */
+  --size-icon-result: calc(var(--space-4) + var(--space-1) / 2);  /* 18px: Answer choice result icon */
 
   /* Stroke scale (Figma Stroke/*). Intentional name offset: CSS "thin" is
      Figma Stroke/hairline (0.8px), CSS "normal" and "strong" are Figma
@@ -378,7 +380,7 @@
   --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);  /* deprecated 2026-12: the Hope has no spring or bounce, no component uses it; removed in the next MAJOR */
 
   /* ----------------------------------------------------------
      Z-INDEX
