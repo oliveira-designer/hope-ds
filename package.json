@@ -1,6 +1,6 @@
 {
   "name": "@renanmoura/hope-css",
-  "version": "2.32.0",
+  "version": "2.33.0",
   "description": "Hope Design System: tokens, reset and Core component CSS, with the behaviour scripts.",
   "main": "dist/hope.css",
   "style": "dist/hope.css",

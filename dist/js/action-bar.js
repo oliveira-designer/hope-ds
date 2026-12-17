@@ -1,4 +1,4 @@
-/*! Hope Design System v2.32.0 (@renanmoura/hope-css) · js/action-bar.js */
+/*! Hope Design System v2.33.0 (@renanmoura/hope-css) · js/action-bar.js */
 /* Hope DS: js/action-bar.js
    Progressive behavior for css/components/action-bar.css. For each [data-action-bar] that is fixed, it publishes the space the
    bar takes at the bottom of the viewport as --action-bar-height on <html> (height plus its distance from the edge), so

@@ -1,15 +1,15 @@
-/*! Hope Design System v2.32.0 (@renanmoura/hope-css) · hope.css */
+/*! Hope Design System v2.33.0 (@renanmoura/hope-css) · hope.css */
 /* ============================================================
    HOPE DESIGN SYSTEM: hope.css
    GENERATED FILE. Do not edit by hand.
-   Built by scripts/build-css.mjs (npm run css:build) from 47 source files:
+   Built by scripts/build-css.mjs (npm run css:build) from 48 source files:
    tokens, reset, components/*. Edit the sources, then rebuild.
    ============================================================ */
 
 /* ===== css/tokens.css ===== */
 /* ============================================================
    HOPE DESIGN SYSTEM — tokens.css
-   v2.32.0 · December 2026
+   v2.33.0 · December 2026
    Source of truth: Figma Foundation for VALUES; DESIGN.md
    for prose and rules (GOVERNANCE.md §7)
    ============================================================ */
@@ -2584,7 +2584,7 @@ p { max-width: 70ch; }
    Flat: no visible border, no shadow (GOVERNANCE 12.8; the Elevated variant is gone). The clickable card is a separate component,
    Card interactive (card-interactive.css).
    Edit this file, then run: npm run css:build.
-   Markup: <div class="card [card--alt|card--gray] [card--sm]">...</div> */
+   Markup: <div class="card [card--alt|card--gray] [card--sm]">...</div>   (optional parts below: card__header, card__icon, card__title, card__value, card__description) */
 
 .card {
   box-sizing: border-box;
@@ -2612,6 +2612,60 @@ p { max-width: 70ch; }
 .card--sm {
   padding: var(--space-4);
   border-radius: var(--radius-md);
+}
+
+/* Optional parts (Figma: Card properties Show icon + Icon, Title, Show value + Value, Show description + Description).
+   Header: icon beside the title (start side), then an optional large value and a description. All optional.
+   Markup: <div class="card card--alt">
+             <div class="card__header"><svg class="icon card__icon" aria-hidden="true">...</svg><h3 class="card__title">Title</h3></div>
+             <p class="card__value">31% to 52%</p>
+             <p class="card__description">Short description.</p>
+           </div> */
+.card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.card__icon {
+  flex: none;
+  width: var(--space-6);
+  height: var(--space-6);
+  color: var(--icon-color-default);
+}
+
+.card--sm .card__icon {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+.card__title {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-175);
+  color: var(--color-text-1);
+}
+
+.card__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-120);
+  color: var(--color-text-1);
+  overflow-wrap: anywhere;
+}
+
+.card__description {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  color: var(--color-text-2);
 }
 
 @media (forced-colors: active) {
@@ -4053,6 +4107,68 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--duration-fast) var(--ease-in), display var(--duration-fast) allow-discrete;
+}
+
+/* ===== css/components/metric-card.css ===== */
+/* Hope DS: css/components/metric-card.css
+   Figma: Core, Metric card, page "Metric card". One centered metric: large value, label, optional hint.
+   Same surface as Card Alt (Background/Default/Secondary), flat: no border, no shadow (GOVERNANCE 12.8). Not clickable.
+   Difference from Stat card: Stat card is start-aligned with an icon; Metric card is centered, no icon. Use it for result blocks in
+   a row (for example Impact in a case study).
+   Edit this file, then run: npm run css:build.
+
+   Markup contract:
+     <div class="metric-card">
+       <p class="metric-card__value">+21pp</p>
+       <p class="metric-card__label">Home-to-fuel conversion rate</p>
+       <p class="metric-card__hint">From 31% to 52%</p>   (optional)
+     </div> */
+
+.metric-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-6);
+  font-family: var(--font-body);
+  text-align: center;
+  background-color: var(--color-bg-alt);
+  border: var(--border-width-normal) solid transparent;
+  border-radius: var(--radius-lg);
+}
+
+.metric-card__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-120);
+  color: var(--color-text-1);
+  overflow-wrap: anywhere;
+}
+
+.metric-card__label {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  color: var(--color-text-2);
+}
+
+.metric-card__hint {
+  margin: 0;
+  font-size: var(--fs-body-xs);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  color: var(--color-text-3);
+}
+
+@media (forced-colors: active) {
+  .metric-card {
+    border-color: CanvasText;
+  }
 }
 
 /* ===== css/components/modal.css ===== */

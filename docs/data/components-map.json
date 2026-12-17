@@ -3169,7 +3169,7 @@
           "mechanism": "modifier"
         }
       ],
-      "note": ".card--gray is a synonym of .card--alt, kept in code; Figma removed the Gray variant on 2026-12-16.",
+      "note": ".card--gray is a synonym of .card--alt, kept in code; Figma removed the Gray variant on 2026-12-16. Optional parts (Show icon, Title, Show value, Show description): .card__header, .card__icon, .card__title, .card__value, .card__description.",
       "renderOnPage": "card"
     },
     "CardInteractive": {
@@ -3469,6 +3469,24 @@
         }
       ],
       "renderOnPage": "alert"
+    },
+    "MetricCard": {
+      "figmaVariants": 1,
+      "implemented": 1,
+      "base": ".metric-card",
+      "stateMechanisms": {
+        "hover": "not applicable",
+        "focus": "not applicable",
+        "disabled": "not applicable"
+      },
+      "variants": [
+        {
+          "selector": ".metric-card",
+          "rule": ".metric-card",
+          "mechanism": "base rule"
+        }
+      ],
+      "renderOnPage": "metric-card"
     }
   },
   "codeOnly": [

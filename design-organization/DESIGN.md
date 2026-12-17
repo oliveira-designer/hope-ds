@@ -1,5 +1,5 @@
 ---
-version: v2.32.0
+version: v2.33.0
 name: Hope
 description: >
   Design system pessoal de Renan Moura. Tradução técnica do Brandbook V2.2
@@ -1098,6 +1098,8 @@ Card de case study é o componente mais usado no portfólio. Estrutura padrão:
 
 Hover: borda Âncora + sombra `md`. Sem transform.
 
+**Card do Hope (v2.33.0).** `.card` é a superfície plana (sem borda, sem sombra), com `.card--alt` e `.card--sm`. Partes opcionais, todas com tokens: `.card__header` com `.card__icon` ao lado de `.card__title`, `.card__value` (tamanho H2, bold) e `.card__description`. No Figma são as propriedades Show icon, Icon, Title, Show value, Value, Show description, Description e Show content do Card. O card de resultado do portfólio (ícone, título, valor, descrição) é esta configuração em `.card--alt`, não um componente à parte. Para um número centralizado com rótulo e dica, use o **Metric card** (`.metric-card`). O **Stat card** continua, porque o Checkbox o usa.
+
 **Nome acessível do link com texto visível.** Um link que tem texto visível precisa ter um nome acessível que contenha esse texto. O contexto (o título do case, por exemplo) vai num `<span class="visually-hidden">` depois do texto visível, e não num `aria-label`: `View case study<span class="visually-hidden">: Shell Box Home Redesign</span>` dá o nome "View case study: Shell Box Home Redesign". Dentro de um `.btn` (flex com `gap`), o `span` vai por último, depois do ícone `aria-hidden`: com o `span` entre o texto e o ícone, o espaço em branco que o segue abre um espaço de 8px a mais no botão (medido em 2/12/2026). Critério: SC 2.5.3 (Label in Name) do WCAG 2.1, conforme a página Understanding do W3C (https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html). A mesma página trata o rótulo no início do nome como boa prática, não como requisito; aqui o texto visível vem primeiro.
 
 **Variante "coming soon" (`.case-card--placeholder`).** É o `case-card--glass case-card--placeholder`, usado para um case que ainda não foi escrito. No CSS (`css/components/case-card.css`, nas regras `.case-card--placeholder .case-card__content`, `.case-card--placeholder .case-card__canvas`, `.case-card--placeholder .case-card__tag` e `.case-card--placeholder .metric__value`) o conteúdo fica com `opacity: 0.65`, o visual (`.case-card__canvas`) com `opacity: 0.50` e `grayscale(55%)`, o `.case-card__tag` com 0.55, e o `.metric__value` usa `--color-text-3`. **Fonte no Figma, lida em 02/12/2026:** Hope DS | Portfolio Components (`eJhyCvGmioTfm4eg4Mlqxo`), página `└ Case Card`, component set `1:458`, variante `State=Coming soon` (`1:495`). Nessa variante o frame `content` tem opacidade 0,65 e o frame `visual` tem opacidade 0,5; nenhum outro nó da variante tem opacidade própria, e não há efeito de escala de cinza nem de desfoque nela. Assim, `opacity: 0.65` (conteúdo) e `opacity: 0.50` (visual) conferem com o Figma. O `grayscale(55%)` do visual e o `opacity: 0.55` do `.case-card__tag` não têm correspondente no Figma: são só do código. A correspondência entre os frames `content` e `visual` do Figma e os seletores `.case-card__content` e `.case-card__canvas` é inferência pelos nomes e pelo papel de cada um (não foi conferida nó a nó contra o CSS). No `index.html` (linhas 376 a 415) o card não tem link nem elemento focável: o único controle é `<button class="btn btn--primary" disabled aria-disabled="true">Coming soon</button>`, e o `<li>` leva um `aria-label` que diz "coming soon". O próprio card não é `disabled` nem `aria-disabled`.
@@ -1261,4 +1263,4 @@ Convenções que o código segue hoje, verificadas em `css/`, `js/` e nos arquiv
 
 **Logos:** `logo-light-mode.svg`, `logo-dark-mode.svg`, `logo-icon.svg` — todos no diretório `/logos`.
 
-*Hope Design System · v2.32.0 · dezembro de 2026 · Renan Moura*
+*Hope Design System · v2.33.0 · dezembro de 2026 · Renan Moura*

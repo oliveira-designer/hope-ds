@@ -1,0 +1,60 @@
+/* Hope DS: css/components/metric-card.css
+   Figma: Core, Metric card, page "Metric card". One centered metric: large value, label, optional hint.
+   Same surface as Card Alt (Background/Default/Secondary), flat: no border, no shadow (GOVERNANCE 12.8). Not clickable.
+   Difference from Stat card: Stat card is start-aligned with an icon; Metric card is centered, no icon. Use it for result blocks in
+   a row (for example Impact in a case study).
+   Edit this file, then run: npm run css:build.
+
+   Markup contract:
+     <div class="metric-card">
+       <p class="metric-card__value">+21pp</p>
+       <p class="metric-card__label">Home-to-fuel conversion rate</p>
+       <p class="metric-card__hint">From 31% to 52%</p>   (optional)
+     </div> */
+
+.metric-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-6);
+  font-family: var(--font-body);
+  text-align: center;
+  background-color: var(--color-bg-alt);
+  border: var(--border-width-normal) solid transparent;
+  border-radius: var(--radius-lg);
+}
+
+.metric-card__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-120);
+  color: var(--color-text-1);
+  overflow-wrap: anywhere;
+}
+
+.metric-card__label {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  color: var(--color-text-2);
+}
+
+.metric-card__hint {
+  margin: 0;
+  font-size: var(--fs-body-xs);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  color: var(--color-text-3);
+}
+
+@media (forced-colors: active) {
+  .metric-card {
+    border-color: CanvasText;
+  }
+}

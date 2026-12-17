@@ -5,6 +5,22 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.33.0 · 17 de dezembro de 2026 · Card com ícone, valor e descrição, e Metric card (MINOR)
+
+**Versão: MINOR (2.32.0 para 2.33.0), a confirmar pelo Renan.** Partes e componente novos; nenhuma classe ou token removido. O Stat card continua (o Checkbox o usa).
+
+**Adicionado**
+- **Card:** partes opcionais `.card__header`, `.card__icon`, `.card__title`, `.card__value` e `.card__description` (`card.css`). Só tokens existentes.
+- **Metric card** (`metric-card.css`): número centralizado com rótulo e dica opcional, na superfície do `.card--alt`.
+
+**Figma (Core)**
+- Card com as propriedades Show icon, Icon, Title, Show value, Value, Show description, Description e Show content. Página nova └ Metric card. **Falta publicar a biblioteca.**
+
+**Para o portfólio**
+- Depois da tag: Impact vira `.metric-card`; Outcome vira `.card card--alt` com header, valor e descrição; `highlight-card`, `skill-card` e `result-card` passam para `.card` e o CSS órfão sai.
+
+---
+
 ## v2.32.0 · 16 de dezembro de 2026 · Segunda leva de componentes e alvo de toque de 44px (MINOR)
 
 **Versão: MINOR (2.31.0 para 2.32.0), a confirmar pelo Renan.** Componentes, classes e scripts novos; nenhuma classe ou token removido.

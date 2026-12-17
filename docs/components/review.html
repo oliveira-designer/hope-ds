@@ -132,6 +132,7 @@
               <a class="docs-ds-nav__link" href="../components/accordion.html">Accordion</a>
               <a class="docs-ds-nav__link" href="../components/chart.html">Chart</a>
               <a class="docs-ds-nav__link" href="../components/stat-card.html">Stat card</a>
+              <a class="docs-ds-nav__link" href="../components/metric-card.html">Metric card</a>
               <a class="docs-ds-nav__link" href="../components/settings-row.html">Settings row</a>
             </div>
             <div class="docs-ds-nav__group">
@@ -155,7 +156,7 @@
 
           <aside class="docs-note docs-note--banner" role="note">
             <p><strong>Temporary page.</strong> It exists to review what is built and what is missing while the CSS is being restructured. It will be removed once the components are created. Nothing here is a design decision: coverage comes from <code>docs/data/components-map.json</code>, the inventory from <code>docs/data/figma-components-inventory.json</code>, and the stylesheets from <code>docs/data/css-sources.json</code>.</p>
-            <p>53 components, 385 Figma variants, 385 with a CSS class: 53 Complete, 0 Partial, 0 Not created.</p>
+            <p>54 components, 386 Figma variants, 385 with a CSS class: 53 Complete, 0 Partial, 1 Not created.</p>
           </aside>
 
           <section class="docs-group" id="group-primitives" aria-labelledby="group-primitives-title">
@@ -625,7 +626,7 @@
           </section>
 
           <section class="docs-group" id="group-overlays-and-data" aria-labelledby="group-overlays-and-data-title">
-            <h2 class="text-h2" id="group-overlays-and-data-title">Overlays and data <span class="docs-muted">(16 components)</span></h2>
+            <h2 class="text-h2" id="group-overlays-and-data-title">Overlays and data <span class="docs-muted">(17 components)</span></h2>
           <section class="docs-section docs-unit" id="unit-modal" aria-labelledby="unit-modal-title">
             <h3 class="text-h3" id="unit-modal-title">Modal</h3>
             <p class="docs-badges"><span class="badge badge--anchor">1 Figma variant</span> <span class="badge badge--success">CSS 1 / 1</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2413-472" rel="noopener noreferrer">Figma node 2413:472</a></p>
@@ -763,6 +764,14 @@
             <h3 class="text-h3" id="unit-stat-card-title">Stat card</h3>
             <p class="docs-badges"><span class="badge badge--anchor">1 Figma variant</span> <span class="badge badge--success">CSS 1 / 1</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2789-875" rel="noopener noreferrer">Figma node 2789:875</a></p>
             <p class="docs-section__desc">The 1 covered variants are rendered on <a href="stat-card.html">the Stat card page</a>.</p>
+          </section>
+
+          <section class="docs-section docs-unit" id="unit-metric-card" aria-labelledby="unit-metric-card-title">
+            <h3 class="text-h3" id="unit-metric-card-title">Metric card</h3>
+            <p class="docs-badges"><span class="badge badge--anchor">1 Figma variant</span> <span class="badge badge--neutral">CSS 0 / 1</span> <span class="badge badge--neutral">Not created</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2837-2" rel="noopener noreferrer">Figma node 2837:2</a></p>
+            <p class="docs-placeholder">Not created</p>
+            <h4 class="text-body docs-subhead">Missing variants</h4>
+            <p class="docs-section__desc">All 1 variant (other properties: Show hint, Hint, Label, Value).</p>
           </section>
 
           <section class="docs-section docs-unit" id="unit-settings-row" aria-labelledby="unit-settings-row-title">
@@ -1263,6 +1272,15 @@
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
         <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2789-875" rel="noopener noreferrer">2789:875</a></td>
       </tr>
+      <tr data-unit-row="Metric card">
+        <th scope="row" class="data-table__row-header"><a href="#unit-metric-card">Metric card</a></th>
+        <td class="data-table__cell">Overlays and data</td>
+        <td class="data-table__cell data-table__cell--end">1</td>
+        <td class="data-table__cell data-table__cell--end">0</td>
+        <td class="data-table__cell"><span class="badge badge--neutral">Not created</span></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+        <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2837-2" rel="noopener noreferrer">2837:2</a></td>
+      </tr>
       <tr data-unit-row="Settings row">
         <th scope="row" class="data-table__row-header"><a href="#unit-settings-row">Settings row</a></th>
         <td class="data-table__cell">Overlays and data</td>
@@ -1283,10 +1301,10 @@
       </tr>
       <tr class="docs-row--total" data-totals-row>
         <th scope="row" class="data-table__row-header">Total</th>
-        <td class="data-table__cell">53 components</td>
+        <td class="data-table__cell">54 components</td>
+        <td class="data-table__cell data-table__cell--end">386</td>
         <td class="data-table__cell data-table__cell--end">385</td>
-        <td class="data-table__cell data-table__cell--end">385</td>
-        <td class="data-table__cell">53 Complete, 0 Partial, 0 Not created</td>
+        <td class="data-table__cell">53 Complete, 0 Partial, 1 Not created</td>
         <td class="data-table__cell"><span class="docs-muted">suggestion, not a Figma fact</span></td>
         <td class="data-table__cell"></td>
       </tr>

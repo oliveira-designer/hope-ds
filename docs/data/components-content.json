@@ -6003,6 +6003,42 @@
       "default": "md"
     },
     {
+      "name": "Show icon",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "Icon",
+      "type": "instance-swap"
+    },
+    {
+      "name": "Title",
+      "type": "text"
+    },
+    {
+      "name": "Show value",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "Value",
+      "type": "text"
+    },
+    {
+      "name": "Show description",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "Description",
+      "type": "text"
+    },
+    {
+      "name": "Show content",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "Content",
       "type": "slot"
     }
@@ -6027,7 +6063,10 @@
   },
   "anatomy": [
     "Surface: padding Spacing/space-6 (md) or space-4 (sm), radius-lg (md) or radius-md (sm), gap Spacing/gap-element between children.",
-    "Fill: Background/Default/Default (Default), Background/Default/Secondary (Alt)."
+    "Fill: Background/Default/Default (Default), Background/Default/Secondary (Alt).",
+    "Header (optional): .card__header with an icon (.card__icon, 24px; 20px in sm) beside the title (.card__title, Body 16 semibold).",
+    "Value (optional): .card__value, Heading/H2 size, bold.",
+    "Description (optional): .card__description, body-sm, Text/Default/Secondary."
   ],
   "states": [
     [
@@ -6053,7 +6092,7 @@
     "note": "Contrast ratios not measured yet; see knownGaps."
   },
   "example": {
-    "markup": "<div class=\"card\">\n    <h3 class=\"text-h3\">Default card</h3>\n    <p>A flat surface that groups content.</p>\n  </div>\n  <div class=\"card card--alt\">\n    <h3 class=\"text-h3\">Gray card</h3>\n    <p>Same card on the secondary background.</p>\n  </div>\n  <div class=\"card card--sm\">\n    <p>Small card.</p>\n  </div>"
+    "markup": "<div class=\"card\">\n    <h3 class=\"text-h3\">Default card</h3>\n    <p>A flat surface that groups content.</p>\n  </div>\n  <div class=\"card card--alt\">\n    <h3 class=\"text-h3\">Gray card</h3>\n    <p>Same card on the secondary background.</p>\n  </div>\n  <div class=\"card card--sm\">\n    <p>Small card.</p>\n  </div>\n  <div class=\"card card--alt\">\n    <div class=\"card__header\">\n      <svg class=\"icon card__icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/></svg>\n      <h3 class=\"card__title\">Conversion</h3>\n    </div>\n    <p class=\"card__value\">+20pp</p>\n    <p class=\"card__description\">Share of people who finished the flow.</p>\n  </div>"
   },
   "essential": [
     "when",
@@ -6564,6 +6603,74 @@
   },
   "example": {
     "markup": "<div class=\"stat-card\">\n  <p class=\"stat-card__label\">Accuracy</p>\n  <p class=\"stat-card__value\">72%</p>\n  <p class=\"stat-card__hint\">Last 30 days</p>\n</div>\n<div class=\"stat-card\">\n  <p class=\"stat-card__label\">Questions answered<svg class=\"icon stat-card__icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/></svg></p>\n  <p class=\"stat-card__value\">180</p>\n  <p class=\"stat-card__hint\">12 this week</p>\n</div>"
+  }
+},
+{
+  "whenNotToUse": [
+    "A number with an icon in its label: use Stat card.",
+    "A card with a title and text: use Card."
+  ],
+  "properties": [
+    {
+      "name": "Value",
+      "type": "text"
+    },
+    {
+      "name": "Label",
+      "type": "text"
+    },
+    {
+      "name": "Show hint",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "Hint",
+      "type": "text"
+    }
+  ],
+  "stateTokens": {},
+  "keyboard": [],
+  "aria": [],
+  "knownGaps": [],
+  "unverified": [
+    "Contrast ratios of the states were not computed for this entry."
+  ],
+  "essential": [
+    "when",
+    "anatomy",
+    "accessibility"
+  ],
+  "slug": "metric-card",
+  "name": "Metric card",
+  "mapKeys": [
+    "MetricCard"
+  ],
+  "navGroup": "Overlays and data",
+  "figma": {
+    "pageId": "2837:6",
+    "sets": [
+      {
+        "name": "Metric card",
+        "id": "2837:2"
+      }
+    ]
+  },
+  "summary": "A centered number with a label and an optional hint, on the Alt card surface. For result highlights.",
+  "whenToUse": [
+    "A row of key results in a case study or summary page."
+  ],
+  "anatomy": [
+    "Surface: padding space-6, radius-lg, Background/Default/Secondary, no border, centered.",
+    "Value: Heading/H2, bold.",
+    "Label: body-sm, Text/Default/Secondary.",
+    "Hint (optional): body-xs, Text/Default/Tertiary."
+  ],
+  "accessibility": {
+    "note": "Value, label and hint read in order as plain text. Keep the label next to the value so the number has a meaning."
+  },
+  "example": {
+    "markup": "<div class=\"metric-card\">\n  <p class=\"metric-card__value\">+20pp</p>\n  <p class=\"metric-card__label\">Conversion</p>\n  <p class=\"metric-card__hint\">Shell Box</p>\n</div>"
   }
 },
 {

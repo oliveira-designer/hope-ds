@@ -3,7 +3,7 @@
    Flat: no visible border, no shadow (GOVERNANCE 12.8; the Elevated variant is gone). The clickable card is a separate component,
    Card interactive (card-interactive.css).
    Edit this file, then run: npm run css:build.
-   Markup: <div class="card [card--alt|card--gray] [card--sm]">...</div> */
+   Markup: <div class="card [card--alt|card--gray] [card--sm]">...</div>   (optional parts below: card__header, card__icon, card__title, card__value, card__description) */
 
 .card {
   box-sizing: border-box;
@@ -31,6 +31,60 @@
 .card--sm {
   padding: var(--space-4);
   border-radius: var(--radius-md);
+}
+
+/* Optional parts (Figma: Card properties Show icon + Icon, Title, Show value + Value, Show description + Description).
+   Header: icon beside the title (start side), then an optional large value and a description. All optional.
+   Markup: <div class="card card--alt">
+             <div class="card__header"><svg class="icon card__icon" aria-hidden="true">...</svg><h3 class="card__title">Title</h3></div>
+             <p class="card__value">31% to 52%</p>
+             <p class="card__description">Short description.</p>
+           </div> */
+.card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.card__icon {
+  flex: none;
+  width: var(--space-6);
+  height: var(--space-6);
+  color: var(--icon-color-default);
+}
+
+.card--sm .card__icon {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+.card__title {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-175);
+  color: var(--color-text-1);
+}
+
+.card__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-120);
+  color: var(--color-text-1);
+  overflow-wrap: anywhere;
+}
+
+.card__description {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  color: var(--color-text-2);
 }
 
 @media (forced-colors: active) {
