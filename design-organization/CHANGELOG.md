@@ -5,6 +5,15 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.33.2 · 17 de dezembro de 2026 · Card interactive Disabled sem borda (PATCH)
+
+**Versão: PATCH (2.33.1 para 2.33.2), a confirmar pelo Renan.**
+
+**Alterado (visível)**
+- Card interactive Disabled sem borda visível (a borda fica transparente e a caixa mantém o mesmo tamanho), como no Figma Core, que já foi atualizado.
+
+---
+
 ## v2.33.1 · 17 de dezembro de 2026 · Raio do Stat card (PATCH)
 
 **Versão: PATCH (2.33.0 para 2.33.1), a confirmar pelo Renan.** Ajuste visual pequeno, sem classe nova.

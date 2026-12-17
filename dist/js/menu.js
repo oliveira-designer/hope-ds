@@ -1,4 +1,4 @@
-/*! Hope Design System v2.33.1 (@renanmoura/hope-css) · js/menu.js */
+/*! Hope Design System v2.33.2 (@renanmoura/hope-css) · js/menu.js */
 /* Hope DS: js/menu.js
    Progressive behavior for css/components/menu.css. A trigger with aria-haspopup="menu" and aria-controls points at a
    panel with role="menu". Up and Down move the focus (skipping aria-disabled items), Home and End jump, Escape closes

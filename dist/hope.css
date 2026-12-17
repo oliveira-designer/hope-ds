@@ -1,4 +1,4 @@
-/*! Hope Design System v2.33.1 (@renanmoura/hope-css) · hope.css */
+/*! Hope Design System v2.33.2 (@renanmoura/hope-css) · hope.css */
 /* ============================================================
    HOPE DESIGN SYSTEM: hope.css
    GENERATED FILE. Do not edit by hand.
@@ -9,7 +9,7 @@
 /* ===== css/tokens.css ===== */
 /* ============================================================
    HOPE DESIGN SYSTEM — tokens.css
-   v2.33.1 · December 2026
+   v2.33.2 · December 2026
    Source of truth: Figma Foundation for VALUES; DESIGN.md
    for prose and rules (GOVERNANCE.md §7)
    ============================================================ */
@@ -2549,7 +2549,7 @@ p { max-width: 70ch; }
 .card-interactive:disabled,
 .card-interactive[aria-disabled='true'] {
   --card-interactive-bg: var(--color-bg-disabled-default);
-  --card-interactive-border-color: var(--color-border-disabled-default);
+  --card-interactive-border-color: transparent; /* Disabled has no visible border (Figma, 17/12/2026); the box keeps the same size */
   --card-interactive-border-width: var(--border-width-normal);
   color: var(--color-text-disabled-default);
   background-image: none;

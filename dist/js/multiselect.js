@@ -1,4 +1,4 @@
-/*! Hope Design System v2.33.1 (@renanmoura/hope-css) · js/multiselect.js */
+/*! Hope Design System v2.33.2 (@renanmoura/hope-css) · js/multiselect.js */
 /* Hope DS: js/multiselect.js
    Progressive behavior for css/components/multiselect.css. It sits on top of js/popover.js: the trigger carries data-popover-trigger and
    aria-controls, so popover.js opens and closes the panel (click, Escape, click outside, focus leaving the panel) and places it with

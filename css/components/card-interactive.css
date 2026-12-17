@@ -100,7 +100,7 @@
 .card-interactive:disabled,
 .card-interactive[aria-disabled='true'] {
   --card-interactive-bg: var(--color-bg-disabled-default);
-  --card-interactive-border-color: var(--color-border-disabled-default);
+  --card-interactive-border-color: transparent; /* Disabled has no visible border (Figma, 17/12/2026); the box keeps the same size */
   --card-interactive-border-width: var(--border-width-normal);
   color: var(--color-text-disabled-default);
   background-image: none;
