@@ -5,6 +5,15 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.33.1 · 17 de dezembro de 2026 · Raio do Stat card (PATCH)
+
+**Versão: PATCH (2.33.0 para 2.33.1), a confirmar pelo Renan.** Ajuste visual pequeno, sem classe nova.
+
+**Alterado (visível)**
+- Stat card com raio 16 (`--radius-lg`), igual ao Card md. Antes: 12. Figma Core atualizado e biblioteca publicada.
+
+---
+
 ## v2.33.0 · 17 de dezembro de 2026 · Card com ícone, valor e descrição, e Metric card (MINOR)
 
 **Versão: MINOR (2.32.0 para 2.33.0), a confirmar pelo Renan.** Partes e componente novos; nenhuma classe ou token removido. O Stat card continua (o Checkbox o usa).
