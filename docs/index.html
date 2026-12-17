@@ -15,7 +15,7 @@
         if (current) return current;
         try {
           var v = localStorage.getItem(KEY);
-          return v === 'dark' || v === 'system' ? v : 'light';
+          return v === 'dark' || v === 'gloria' || v === 'system' ? v : 'light';
         } catch (e) { return 'light'; }
       }
       function resolve(choice) { return choice === 'system' ? (mq && mq.matches ? 'dark' : 'light') : choice; }
@@ -61,6 +61,7 @@
           <div class="docs-theme" role="group" aria-label="Theme">
             <button type="button" class="docs-theme__btn" data-theme-choice="light" aria-pressed="false">Light</button>
             <button type="button" class="docs-theme__btn" data-theme-choice="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="docs-theme__btn" data-theme-choice="gloria" aria-pressed="false">Gloria</button>
             <button type="button" class="docs-theme__btn" data-theme-choice="system" aria-pressed="false">System</button>
           </div>
           <button class="nav__hamburger" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -166,7 +167,7 @@
           <section class="docs-section" aria-labelledby="pages-title">
             <h2 class="text-h2" id="pages-title">Pages</h2>
             <ul class="docs-list">
-              <li><a href="tokens.html">Tokens</a>: 240 tokens with Light and Dark values, 71 flagged as unused. Figma sync: 164 match, 2 mismatch, 12 accepted, 12 no Figma mapping, 0 no CSS token.</li>
+              <li><a href="tokens.html">Tokens</a>: 244 tokens with Light and Dark values, 73 flagged as unused. Figma sync: 171 match, 0 mismatch, 12 accepted, 12 no Figma mapping, 0 no CSS token.</li>
               <li><a href="components/index.html">Components</a>: one page per component, generated from the data files. The index lists every page with its status. Run <code>npm run docs:components</code> to regenerate.</li>
             </ul>
           </section>

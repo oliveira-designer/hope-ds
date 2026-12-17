@@ -1,5 +1,5 @@
 ---
-version: v2.33.2
+version: v2.34.0
 name: Hope
 description: >
   Design system pessoal de Renan Moura. Tradução técnica do Brandbook V2.2
@@ -17,9 +17,9 @@ colors:
   # --- Anchor family: profundidades ---
   sky: "#E8F0F9"
   tide: "#8CB4E0"
-  anchor: "#1C5FA8"  # TODO dark mode: o preenchimento da barra do Bar row é `Anchor/anchor` (`--color-anchor`) nos dois modos; no Dark dá 2,06:1 sobre o trilho (`Border/Default/Default`, `#2E2E40`) e 2,64:1 sobre a página (`#1A1A2E`). Preenchimento do Dark adiado por decisão do Renan (2/12/2026): não foi desenhado nem ajustado.
+  anchor: "#1C5FA8"
   deep: "#144278"
-  abyss: "#1A1A2E"
+  abyss: "#1A1A2E"  # só primitivo: desde a v2.34.0 nenhum token semântico aponta para ele
 
   # --- Neutrals: escala editorial ---
   cloud: "#FFFFFF"
@@ -35,6 +35,9 @@ colors:
   error: "#B83434"
   info: "#634590"
   celebrate: "#F5A8C0"
+  # --- Gloria family: tema Gloria ---
+  gloria-pink: "#F0147D"
+  gloria-pink-light: "#FF6BB5"
 
   # --- Tokens semânticos · Tema LIGHT (default) ---
   # Estes são os slots que componentes referenciam.
@@ -43,9 +46,9 @@ colors:
   secondary: "{colors.solar}"
   background: "{colors.cloud}"
   background-alt: "{colors.surface}"
-  background-inverse: "{colors.abyss}"
+  background-inverse: "{colors.ink}"
   background-elevated: "{colors.cloud}"
-  surface-atmospheric: "{colors.abyss}"
+  surface-atmospheric: "{colors.ink}"
   text-primary: "{colors.ink}"
   text-secondary: "{colors.shadow}"
   text-tertiary: "{colors.muted}"
@@ -65,24 +68,24 @@ colors:
   # Mesmos slots semânticos com valores diferentes.
   # Componentes não referenciam estes diretamente — o runtime
   # (CSS prefers-color-scheme ou [data-theme="dark"]) faz o swap.
-  primary-dark: "{colors.solar}"
-  secondary-dark: "{colors.anchor}"
-  background-dark: "{colors.abyss}"
-  background-alt-dark: "#242438"
+  primary-dark: "{colors.solar}"  # preenchimento do botão primário (--color-bg-primary)
+  secondary-dark: "{colors.tide}"
+  background-dark: "{colors.night-800}"
+  background-alt-dark: "{colors.ink}"
   background-inverse-dark: "{colors.cloud}"
-  background-elevated-dark: "#242438"
+  background-elevated-dark: "{colors.night-800}"
   surface-atmospheric-dark: "{colors.ink}"
   text-primary-dark: "{colors.cloud}"
-  text-secondary-dark: "#B4B4C8"
-  text-tertiary-dark: "#9090A8"
+  text-secondary-dark: "{colors.night-300}"
+  text-tertiary-dark: "{colors.night-400}"
   text-inverse-dark: "{colors.ink}"
   text-on-primary-dark: "{colors.ink}"
   text-on-secondary-dark: "{colors.cloud}"
   text-on-atmospheric-dark: "{colors.cloud}"
-  border-dark: "#2E2E40"
-  border-strong-dark: "{colors.night-500}"  # v2.3: contorno de controle no dark, 3,19:1 sobre abismo (era #4A4A60, 1,98:1)
-  link-dark: "{colors.solar}"
-  link-hover-dark: "{colors.night-accent-hover}"  # Figma Night/accent-hover (#FFD96B). Era Daybreak, corrigido na v2.6.14
+  border-dark: "{colors.night-700}"
+  border-strong-dark: "{colors.night-500}"  # 3,36:1 sobre o fundo padrão
+  link-dark: "{colors.cloud}"  # sublinhado no Dark e no Gloria (css/reset.css)
+  link-hover-dark: "{colors.night-300}"
   focus-ring-dark: "{colors.solar}"
   success-dark: "{colors.success}"
   warning-dark: "{colors.warning}"
@@ -90,18 +93,18 @@ colors:
   info-dark: "{colors.info}"
 
   # --- Extras semânticos ---
-  bg-neutral-hover-dark: "{colors.border-base}"  # #E2E2E8. Dark mode btn--primary hover surface. Token --color-bg-neutral-hover. Era borda-dark (#E0E0E8), renomeado e corrigido na v2.6.14
+  bg-neutral-hover-dark: "{colors.border-base}"  # #E2E2E8. Hover das superfícies neutras brancas no dark (Checkbox, Radio, Switch, Icon Button). O botão primário não usa este token desde a v2.34.0
 
   # --- v2.3 (Figma sync, nov/2026): primitivos novos ---
   # Nomes em inglês, como no Figma (Hope · Primitives) e em css/tokens.css.
   # Rampa Night completa (dark mode), valores do Figma Foundation:
-  night-800: "#242438"
-  night-700: "#2E2E40"
-  night-600: "#4A4A60"
-  night-500: "#69697E"
-  night-400: "#9090A8"
-  night-300: "#B4B4C8"
-  night-accent-hover: "#FFD96B"  # Figma Night/accent-hover. Link hover no dark
+  night-800: "#18181B"
+  night-700: "#222226"
+  night-600: "#3A3A40"
+  night-500: "#6B6B75"
+  night-400: "#8E8E98"
+  night-300: "#B8B8C0"
+  night-accent-hover: "#FFD96B"  # Figma Night/accent-hover. Sem uso semântico desde a v2.34.0
   night-aurora-soft: "#2A2618"  # v2.6: fundo soft do Warning no dark
   night-success-soft: "#162418"
   night-error-soft: "#261616"
@@ -114,11 +117,11 @@ colors:
 
   # --- v2.3 · semânticos novos · Tema LIGHT ---
   bg-disabled-default: "{colors.border-base}"
-  text-disabled-default: "#9090A8"
-  text-disabled-inverse: "#9090A8"
+  text-disabled-default: "{colors.night-400}"
+  text-disabled-inverse: "{colors.night-400}"
   border-disabled-default: "{colors.border-base}"
   bg-scrim: "rgba(13, 13, 15, 0.5)"
-  bg-scrim-strong: "rgba(13, 13, 15, 0.88)"  # v2.6: usado no Lightbox. Light #0D0D0F a 88%. NO FIGMA o dark é #000000 a 88% (bg-scrim-strong-dark abaixo); o CSS ainda usa o valor light nos dois temas (divergência conhecida, pendente, adiada de propósito)
+  bg-scrim-strong: "rgba(13, 13, 15, 0.88)"  # usado no Lightbox. No Dark e no Gloria é #000000 a 88%
   # v2.6: Warning na família Solar (decisão de 13/11/2026)
   bg-warning-default: "{colors.solar}"
   bg-warning-secondary: "{colors.aurora}"
@@ -136,12 +139,12 @@ colors:
   border-danger-default: "{colors.error}"
 
   # --- v2.3 · semânticos novos · Tema DARK ---
-  bg-disabled-default-dark: "#2E2E40"
+  bg-disabled-default-dark: "{colors.night-700}"
   text-disabled-default-dark: "{colors.night-500}"
   text-disabled-inverse-dark: "{colors.night-500}"
-  border-disabled-default-dark: "#2E2E40"
+  border-disabled-default-dark: "{colors.night-700}"
   bg-scrim-dark: "rgba(0, 0, 0, 0.65)"
-  bg-scrim-strong-dark: "rgba(0, 0, 0, 0.88)"  # valor do Figma. Ainda não aplicado no CSS (divergência conhecida, pendente)
+  bg-scrim-strong-dark: "rgba(0, 0, 0, 0.88)"
   bg-warning-secondary-dark: "{colors.night-aurora-soft}"
   text-warning-default-dark: "{colors.solar}"
   bg-info-secondary-dark: "{colors.night-info-soft}"
@@ -149,14 +152,15 @@ colors:
   text-positive-default-dark: "{colors.success}"
   text-danger-default-dark: "{colors.error-light}"
   border-danger-default-dark: "{colors.error-light}"
+  border-info-default-dark: "{colors.info-light}"
 
   # --- v2.7.0 (20/11/2026): renomeação semântica do Figma Foundation. Valores Light; Dark conforme o Figma ---
   # Os nomes antigos seguem como alias deprecated em css/tokens.css até uma futura versão MAJOR.
   error-deep: "#7A2020"  # primitivo. Hover do Destructive. Figma Functional/error-deep
-  bg-neutral-tertiary: "{colors.night-700}"  # TODO dark mode (igual ao Light por decisão do Figma)
-  text-neutral-tertiary: "{colors.night-400}"  # TODO dark mode
-  border-neutral-default: "{colors.night-700}"  # TODO dark mode
-  border-neutral-strong: "{colors.night-500}"  # TODO dark mode
+  bg-neutral-tertiary: "{colors.night-700}"  # igual em todos os temas
+  text-neutral-tertiary: "{colors.night-400}"  # igual em todos os temas
+  border-neutral-default: "{colors.night-700}"  # igual em todos os temas
+  border-neutral-strong: "{colors.night-500}"  # igual em todos os temas
   bg-neutral-inverse: "{colors.cloud}"
   bg-neutral-inverse-dark: "{colors.ink}"
   text-neutral-inverse: "{colors.ink}"
@@ -164,23 +168,48 @@ colors:
   bg-brand-default: "{colors.anchor}"
   bg-brand-default-dark: "{colors.tide}"
   bg-brand-hover: "{colors.deep}"
-  bg-brand-hover-dark: "{colors.anchor}"
+  bg-brand-hover-dark: "{colors.sky}"
   bg-brand-tertiary: "rgba(232, 240, 249, 0.40)"  # Sky a 40%. Reservado, nenhum componente usa ainda
   bg-brand-tertiary-dark: "rgba(28, 95, 168, 0.15)"  # Anchor a 15%
   text-brand-inverse: "{colors.cloud}"
   text-brand-inverse-dark: "{colors.ink}"
   bg-accent-default: "{colors.solar}"
-  bg-accent-default-dark: "{colors.daybreak}"
+  bg-accent-default-dark: "{colors.solar}"
   bg-accent-hover: "{colors.amber}"
-  bg-accent-hover-dark: "{colors.solar}"
+  bg-accent-hover-dark: "{colors.daybreak}"
   text-accent-inverse: "{colors.ink}"
   bg-danger-default: "{colors.error}"
-  bg-danger-default-dark: "{colors.night-error-soft}"  # TODO dark mode: o .btn--destructive (Default e Loading) usa --color-error nos dois modos; o Figma liga os dois a bg-danger-default (Dark #261616) e border-danger-default (Dark #F28585, error-light). Igual ao Figma no Light, diferente no Dark. O Dark não está no ar.
-  bg-danger-hover: "{colors.error-deep}"  # TODO dark mode
+  bg-danger-default-dark: "{colors.error}"
+  bg-danger-hover: "{colors.error-deep}"  # igual em todos os temas
   text-danger-inverse: "{colors.cloud}"
-  bg-positive-default: "{colors.success}"
-  bg-positive-default-dark: "{colors.night-success-soft}"
+  bg-positive-default: "{colors.success-deep}"
+  bg-positive-default-dark: "{colors.success-deep}"
   text-positive-inverse: "{colors.cloud}"
+
+  # --- v2.34.0: preenchimento da ação primária (Figma Background/Primary) ---
+  bg-primary: "{colors.ink}"
+  bg-primary-hover: "{colors.shadow}"
+  bg-primary-dark: "{colors.solar}"
+  bg-primary-hover-dark: "{colors.daybreak}"
+
+  # --- v2.34.0: Tema GLORIA. Só o que difere do Dark ---
+  bg-primary-gloria: "{colors.gloria-pink}"
+  bg-primary-hover-gloria: "{colors.gloria-pink-light}"
+  bg-brand-default-gloria: "{colors.gloria-pink}"
+  bg-brand-hover-gloria: "{colors.gloria-pink-light}"
+  bg-brand-secondary-gloria: "rgba(240, 20, 125, 0.16)"
+  bg-brand-tertiary-gloria: "rgba(240, 20, 125, 0.10)"
+  bg-accent-default-gloria: "{colors.gloria-pink}"
+  bg-accent-hover-gloria: "{colors.gloria-pink-light}"
+  bg-accent-secondary-gloria: "rgba(240, 20, 125, 0.15)"
+  bg-accent-tertiary-gloria: "rgba(240, 20, 125, 0.10)"
+  bg-icon-chip-gloria: "rgba(240, 20, 125, 0.15)"
+  border-accent-default-gloria: "{colors.gloria-pink}"
+  focus-ring-gloria: "{colors.gloria-pink}"
+  accent-flip-gloria: "{colors.gloria-pink}"
+  link-gloria: "{colors.gloria-pink-light}"
+  link-hover-gloria: "{colors.night-300}"
+  material-border-hover-gloria: "rgba(240, 20, 125, 0.30)"
 
 typography:
   # v2.6.3 (18/11/2026): a escala segue os estilos de texto do Figma Foundation.
@@ -303,7 +332,7 @@ motion:
   transition-atmospheric: opacity 600ms cubic-bezier(0.65, 0, 0.35, 1)
 
 components:
-  # --- Botões (como no CSS: preto é a ação primária; Solar é acento de marca, ver regra de uso do Solar em Colors) ---
+  # --- Botões (como no CSS: a ação primária usa bg-primary, Tinta no Light, Solar no Dark, rosa no Gloria) ---
   # Padding e altura reais de todo estilo (Figma Core, CSS em css/components/button.css): Medium com altura 44px e padding 0 20px; Small (.btn--sm) com altura 36px e padding 0 16px. A distância do contorno externo ao conteúdo é essa, com ou sem borda: o CSS mantém uma borda de 1px em todo estilo (transparente quando não há) e desconta 1px do padding.
   button-primary:
     backgroundColor: "{colors.ink}"
@@ -314,8 +343,14 @@ components:
   button-primary-hover:
     backgroundColor: "{colors.shadow}"
     textColor: "{colors.cloud}"
+  button-primary-dark:
+    backgroundColor: "{colors.bg-primary-dark}"
+    textColor: "{colors.ink}"
   button-primary-hover-dark:
-    backgroundColor: "{colors.border-base}"
+    backgroundColor: "{colors.bg-primary-hover-dark}"
+    textColor: "{colors.ink}"
+  button-primary-gloria:
+    backgroundColor: "{colors.bg-primary-gloria}"
     textColor: "{colors.ink}"
 
   button-secondary:
@@ -477,7 +512,7 @@ components:
 
   # --- skill-card--metric ---
   # Card de métrica. O fundo é --color-bg-alt (css/components/skill-card.css): --color-surface
-  # (#F7F7F9) no Light e --color-night-800 (#242438) no Dark. Não é o ink (#0D0D0F).
+  # (#F7F7F9) no Light e Tinta (#0D0D0F) no Dark e no Gloria.
   skill-card-metric:
     backgroundColor: "{colors.background-alt}"
     rounded: "{rounded.md}"
@@ -556,7 +591,7 @@ A paleta é organizada em quatro famílias nomeadas. Cada cor tem papel — não
 - **Maré (#8CB4E0):** suporte, bordas de badges azuis
 - **Âncora (#1C5FA8):** ★ acento da marca. Estrutura. Primary brand color
 - **Profundo (#144278):** versão densa do Âncora, hover de primary
-- **Abismo (#1A1A2E):** dark mode base, footer, fundo inverso
+- **Abismo (#1A1A2E):** primitivo de marca. Desde a v2.34.0 não é usado por nenhum token semântico: fundos escuros são Tinta ou preto neutro (Night)
 
 **Neutras** — escala editorial.
 
@@ -579,8 +614,9 @@ A paleta é organizada em quatro famílias nomeadas. Cada cor tem papel — não
 - Aplicações de produto usam `--color-bg-alt` como fundo, com cards e campos em `--color-bg` por cima. Páginas de apresentação (portfólio, documentação) usam `--color-bg`.
 - Texto em corpo deve sempre garantir contraste WCAG AA mínimo (4.5:1)
 - Solar e Âncora coexistem mas não competem em uma mesma seção
-- Em dark mode, Solar substitui Âncora como cor de link (melhor contraste sobre Abismo)
-- **Uso do Solar** (decidido em 13/11/2026; substitui a regra "Solar só na marca/logo"): Solar é o acento da marca e do logo, e também pode aparecer em elementos Warning e no Solar Badge. Fora desses casos, Solar não vira cor de UI funcional: o preto segue como ação primária e o Âncora como estrutura
+- No Dark o fundo é preto neutro (`--color-bg` Night/800, `--color-bg-alt` Tinta), sem azul. O Solar aparece na ação primária, no foco e nos acentos; o link é branco e sublinhado
+- No Gloria o rosa (#F0147D) faz o papel do Solar e do Âncora (ação primária, foco, marca e acento), sobre os mesmos pretos e cinzas do Dark. Texto sobre rosa é sempre Tinta. Warning continua Solar
+- **Uso do Solar** (decidido em 13/11/2026; substitui a regra "Solar só na marca/logo"; revisto em 17/12/2026): Solar é o acento da marca e do logo, e também pode aparecer em elementos Warning e no Solar Badge. No Light, fora desses casos, Solar não vira cor de UI funcional: Tinta é a ação primária e o Âncora a estrutura. No Dark, o Solar é o preenchimento do botão primário (só dele: Checkbox, Radio, Switch, aba ativa, Progress, Spinner, Tooltip, Icon Button e Pagination continuam brancos)
 - Contraste na família Solar: Tinta sobre Solar 12,2:1 e Crepúsculo sobre Aurora 4,78:1 passam para texto de corpo. Crepúsculo sobre Solar dá só 3,2:1, então não use como texto sobre Solar. Texto sobre Solar ou Aurora é sempre Tinta ou Crepúsculo (este só sobre Aurora ou branco)
 
 ### Cores de família — uso narrativo
@@ -601,7 +637,7 @@ As cores funcionais (**Folha Navalha**, **Choque do Trovão**, **Marte**, **Satu
 - Ícones e indicadores visuais grandes (não-texto)
 - Backgrounds de elementos pequenos (dots, status indicators)
 - Acentos em ilustrações e composições editoriais
-- Texto sobre fundo escuro (Abismo), onde o contraste é suficiente
+- Texto sobre fundo escuro (Tinta ou preto neutro), onde o contraste é suficiente
 
 **Uso incorreto**:
 - Texto sobre fundo claro — não passam no contraste WCAG AA
@@ -615,13 +651,13 @@ Os tokens `success`, `warning`, `info` apontam para as senshi e aparecem como ó
 
 ### Tokens de tema dark — órfãos por arquitetura
 
-Todos os tokens com sufixo `-dark` (`background-dark`, `text-primary-dark`, `link-dark`, etc.) aparecem como órfãos no linter. Isso é **esperado e intencional**.
+Todos os tokens com sufixo `-dark` ou `-gloria` (`background-dark`, `text-primary-dark`, `link-gloria`, etc.) aparecem como órfãos no linter. Isso é **esperado e intencional**.
 
 O linter do Google Labs valida referências **estáticas** entre componentes e tokens. Mas o swap de tema acontece em **runtime** (via CSS `@media (prefers-color-scheme: dark)` ou seletor `[data-theme="dark"]`), fora do escopo do linter. Os tokens `-dark` são consumidos por essa camada de runtime, não por componentes diretamente.
 
 Não tente "consertar" esses warnings adicionando componentes-fantasma. A arquitetura está correta — o linter apenas não modela temas multi-modo.
 
-**`--color-bg-neutral-hover` (dark)**: hover do `btn--primary` em dark mode, igual a `--color-border-base` (#E2E2E8).
+**`--color-bg-primary` e `--color-bg-primary-hover`**: preenchimento do botão primário e do seu hover (Light Tinta e Sombra, Dark Solar e Madrugada, Gloria rosa e rosa claro). O texto é `--color-text-neutral-default`. **`--color-bg-neutral-hover` (dark, #E2E2E8)** segue como hover das superfícies neutras brancas.
 
 ### Avisos de contraste do linter que permanecem
 
@@ -656,40 +692,41 @@ Slots funcionais que apontam para cores da paleta. Definem **papéis na interfac
 
 **Tema light (default)**: definido nos tokens sem sufixo (`background`, `text-primary`, `link`, etc.). Otimizado para fundos claros (Nuvem, Superfície). Link em Âncora.
 
-**Tema dark**: definido nos tokens com sufixo `-dark` (`background-dark`, `text-primary-dark`, `link-dark`, etc.). Otimizado para fundos escuros (Abismo). **Link muda para Solar** — Âncora não tem contraste suficiente sobre Abismo, mas Solar brilha (11.2:1).
+**Tema dark**: definido nos tokens com sufixo `-dark`. Preto neutro (Night e Tinta), texto branco e cinza, Solar na ação primária, no foco e nos acentos. O link é branco, com hover cinza (Night/300) e sublinhado.
+
+**Tema Gloria**: `[data-theme="gloria"]`, tokens com sufixo `-gloria`. Parte dos valores do Dark e troca o que é Solar ou Âncora por rosa (#F0147D). Link em rosa claro (#FF6BB5), sublinhado. Warning continua Solar. Logo: por enquanto o mesmo do Dark.
 
 **Como o swap acontece em runtime**:
 
 ```css
 /* Default: tema light */
 :root {
-  --background: var(--colors-cloud);
-  --text-primary: var(--colors-ink);
-  --link: var(--colors-anchor);
+  --color-bg: var(--color-cloud);
+  --color-text-1: var(--color-ink);
+  --color-bg-primary: var(--color-ink);
 }
 
-/* Auto: respeita preferência do sistema */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: var(--colors-abyss);
-    --text-primary: var(--colors-cloud);
-    --link: var(--colors-solar);
-  }
+/* Dark e Gloria dividem a mesma base */
+[data-theme="dark"],
+[data-theme="gloria"] {
+  --color-bg: var(--color-night-800);
+  --color-text-1: var(--color-cloud);
+  --color-bg-primary: var(--color-solar);
 }
 
-/* Manual: usuário escolhe */
-[data-theme="dark"] {
-  --background: var(--colors-abyss);
-  --text-primary: var(--colors-cloud);
-  --link: var(--colors-solar);
+/* Gloria troca só o que muda */
+[data-theme="gloria"] {
+  --color-bg-primary: var(--color-gloria-pink);
 }
+
+/* Não há regra de prefers-color-scheme: quem escolhe o tema é a aplicação */
 ```
 
 Componentes consomem **apenas os slots semânticos** (`var(--background)`, `var(--text-primary)`). Nunca cores da paleta diretamente. Isso garante que qualquer componente funcione em qualquer tema sem reescrita.
 
 ### Multi-theme — projeção futura
 
-A arquitetura suporta temas adicionais além de light/dark. Possíveis temas futuros:
+A arquitetura suporta temas adicionais além de Light, Dark e Gloria. Possíveis temas futuros:
 
 - **High-contrast**: para acessibilidade — Tinta absoluto, Nuvem absoluto, sem cinzas
 - **Print**: ajustes para impressão (sem cores escuras de fundo, fontes maiores)
@@ -805,7 +842,7 @@ Limites. A verificação não vê valores definidos por JavaScript, por `content
 - **Caixa alta (D-46).** Dois estilos de rótulo, e só eles: `Label/label-caps` (11px, Regular 400, line height 140%, 0.12em, uppercase, `--fs-label`) para rótulos de **até três palavras**, e `Body/SemiBold/body-xs semibold` (11px, 600, line height 160%, sem tracking, sem transform) para tudo que passa de três palavras. Siglas e iniciais (HTML, UX, B2B2C) ficam como escritas nos dois. Uma classe vai para a caixa de frase se qualquer texto que ela estiliza tiver mais de três palavras, em qualquer idioma do site (um "&" sozinho conta como palavra, travessão e dois-pontos não). As duas definições ficam em `css/reset.css` (`.text-label`, `.text-body-xs-semibold` e os grupos de seletores), e é o único lugar com `text-transform: uppercase`. Não existem tokens de peso, line height ou tracking: 400, 600, 1.4, 1.6 e 0.12em estão escritos ali, uma vez. Aplicação: `npm run docs:check` falha com `text-transform: uppercase` fora da definição única (CSS, blocos e atributos `style` das páginas) e com texto de mais de três palavras em elemento com o estilo Label no HTML estático do site e dos docs; texto inserido por JavaScript ou por `content` do CSS não é visto, e fica por conta de quem escreve.
 - **Label caps é sempre Regular (400).** Não existe variante bold de label: overlines, metadata, números de seção e separadores de fase usam 400, 11px, uppercase, 0.12em. Hierarquia vem de posição, cor e tamanho, não de peso
 - **Itálico nunca** — ênfase é feita por peso (bold) ou cor (Âncora), nunca por inclinação
-- Métricas (+21%, +12%) sempre em Plus Jakarta Sans 700 com cor Âncora (light) ou Solar (dark), no tamanho `--fs-h2` e line height 1.4. Não existe `--fs-metric`
+- Métricas (+21%, +12%) sempre em Plus Jakarta Sans 700 com cor de marca (`--color-accent`: Âncora no Light, Solar no Dark, rosa no Gloria), no tamanho `--fs-h2` e line height 1.4. Não existe `--fs-metric`
 - Em mobile, Display, H1, H2 e Body xl reduzem via `clamp()`. H3 (`--fs-h3`, desde a v2.6.12), Body (`--fs-body`), Body sm (`--fs-body-sm`, desde a v2.6.11), Body xs e Label caps são fixos e não reduzem
 
 ### Tracking (letter-spacing) — nota do skill `apple-design`
@@ -1029,7 +1066,8 @@ Movimento maior que 5px de deslocamento é considerado "movimento real" e deve s
     --color-material-bg: var(--color-cloud);
     --color-material-border: var(--color-border-base);
   }
-  [data-theme="dark"] {
+  [data-theme="dark"],
+  [data-theme="gloria"] {
     --blur-glass: none;
     --color-material-bg: var(--color-night-800);
     --color-material-border: var(--color-night-700);
@@ -1241,7 +1279,7 @@ Convenções que o código segue hoje, verificadas em `css/`, `js/` e nos arquiv
 - Respeite `prefers-reduced-motion` em todas as animações
 - Trate o monogram (ícone solar isolado) como mark — funciona sozinho em favicon e avatar
 - No YAML, use kebab simples (`case-card-glass`). No CSS, use BEM com `--` (`case-card--glass`). São convenções diferentes para o mesmo componente — YAML não suporta `--` em chaves.
-- Use o logo claro (`logo-light-mode.svg`) sobre fundos claros (`--color-cloud`, `#FFFFFF`, e `--color-surface`, `#F7F7F9`) e o escuro (`logo-dark-mode.svg`) sobre fundos escuros (`--color-abyss`, `#1A1A2E`, e `--color-ink`, `#0D0D0F`). O header do site troca os dois com o tema (`.nav__logo-light` e `.nav__logo-dark`), e o logo em `<img>` leva `alt="Renan Moura"`
+- Use o logo claro (`logo-light-mode.svg`) sobre fundos claros (`--color-cloud`, `#FFFFFF`, e `--color-surface`, `#F7F7F9`) e o escuro (`logo-dark-mode.svg`) sobre fundos escuros (`--color-ink`, `#0D0D0F`, e o preto neutro `--color-night-800`, `#18181B`). O header do site troca os dois com o tema (`.nav__logo-light` e `.nav__logo-dark`), e o logo em `<img>` leva `alt="Renan Moura"`
 - Reserve ao redor do logo uma área de proteção igual à altura do ícone solar, nos quatro lados: nenhum elemento gráfico, texto ou borda entra nela (Brandbook, cap. 06)
 - Respeite os tamanhos mínimos do logo (Brandbook, cap. 06). No digital: logo completo com 120 px de largura, ícone sozinho com 24 px (favicon) e ícone como avatar com 32 px recomendado. Em impressão: logo completo com 25 mm, ícone com 8 mm, e 20 mm recomendado em cartão de visita ou currículo
 - Dê `alt` a toda `<img>` (decorativa: `alt=""`) e nome acessível a todo `<button>` e `<a>` (texto visível ou `aria-label`). Link diz o destino ("Ver case Shell Box"), não "clique aqui"
@@ -1263,4 +1301,4 @@ Convenções que o código segue hoje, verificadas em `css/`, `js/` e nos arquiv
 
 **Logos:** `logo-light-mode.svg`, `logo-dark-mode.svg`, `logo-icon.svg` — todos no diretório `/logos`.
 
-*Hope Design System · v2.33.2 · dezembro de 2026 · Renan Moura*
+*Hope Design System · v2.34.0 · dezembro de 2026 · Renan Moura*

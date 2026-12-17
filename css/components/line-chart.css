@@ -50,7 +50,7 @@
 
 .line-chart__line {
   fill: none;
-  stroke: var(--color-anchor);
+  stroke: var(--color-bg-brand-default);
   stroke-width: 2;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -60,7 +60,7 @@
   position: absolute;
   width: var(--space-2);
   height: var(--space-2);
-  background-color: var(--color-anchor);
+  background-color: var(--color-bg-brand-default);
   border-radius: var(--radius-pill);
   transform: translate(-50%, 50%);
 }

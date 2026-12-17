@@ -5,6 +5,39 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.34.0 · 17 de dezembro de 2026 · Dark em preto neutro e tema Gloria (MINOR)
+
+**Versão: MINOR (2.33.2 para 2.34.0), a confirmar pelo Renan.** Tema e tokens novos; nenhuma classe ou token removido. Valores copiados do Figma Foundation, já publicado.
+
+**Adicionado**
+- **Tema Gloria** (`data-theme="gloria"`): os valores do Dark com rosa no lugar de Solar e Âncora. Primitivos `--color-gloria-pink` (#F0147D) e `--color-gloria-pink-light` (#FF6BB5).
+- **Tokens** `--color-bg-primary` e `--color-bg-primary-hover`: Light Tinta e Sombra, Dark Solar e Madrugada, Gloria rosa e rosa claro.
+- Botão **Gloria** no seletor de tema dos docs e coluna Gloria na página de tokens.
+
+**Alterado (visível)**
+- **Rampa Night** neutra: 800 #18181B, 700 #222226, 600 #3A3A40, 500 #6B6B75, 400 #8E8E98, 300 #B8B8C0. Muda no Light o contorno de campo e o texto desabilitado (Night/400).
+- **Dark:** fundo Night/800, fundo alternativo Tinta, Material neutro, Icon chip a 15%.
+- **Botão primário no Dark:** Solar, hover Madrugada (antes branco). Checkbox, Radio, Switch, aba ativa, Progress, Spinner, Tooltip, Icon Button e Pagination continuam brancos.
+- **Acento no Dark:** fundo Solar e hover Madrugada (estavam invertidos).
+- **Link no Dark:** branco, hover Night/300, sublinhado em `a` sem classe (antes Solar). Foco continua Solar.
+- **Status:** Danger/Default no Dark #B83434 (antes o fundo escuro suave); Positive/Default #2A7347 no Light e no Dark; borda Info no Dark #B89EDB; hover de marca no Dark é Céu; scrim forte no Dark #000000 a 88% (resolve a divergência pendente desde a v2.6).
+- **Abismo fora da semântica:** `--color-bg-inverse` (Light) e `--color-bg-brand-strong` usam Tinta.
+- **Line chart e Bar row** usam `--color-bg-brand-default` em vez de `--color-anchor`: Âncora no Light, Maré no Dark, rosa no Gloria.
+- **Destructive** usa `--color-bg-danger-default` (mesma cor de antes). O Answer choice incorreto perde a regra própria de Dark e passa a usar os tokens de Danger.
+
+**Removido**
+- Modo SigmaMD do snapshot do Figma e da página de tokens.
+
+**Contraste medido (cálculo WCAG sobre os valores dos tokens)**
+- Texto: mínimo 4,72:1 (Tinta sobre rosa e rosa sobre Tinta). Contorno de controle no Dark: 3,36:1 sobre o fundo padrão e 3,68:1 sobre o alternativo (antes 2,83:1 no alternativo).
+- O foco e o gráfico em rosa sobre o fundo padrão dão 4,30:1: passam como não texto (3:1). Para texto rosa, use o rosa claro (6,77:1).
+
+**Pendente**
+- Logo próprio do Gloria: adiado; usa o logo do Dark.
+- Borda do botão Destructive no Dark segue igual ao preenchimento.
+
+---
+
 ## v2.33.2 · 17 de dezembro de 2026 · Card interactive Disabled sem borda (PATCH)
 
 **Versão: PATCH (2.33.1 para 2.33.2), a confirmar pelo Renan.**

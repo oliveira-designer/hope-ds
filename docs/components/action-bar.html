@@ -15,7 +15,7 @@
         if (current) return current;
         try {
           var v = localStorage.getItem(KEY);
-          return v === 'dark' || v === 'system' ? v : 'light';
+          return v === 'dark' || v === 'gloria' || v === 'system' ? v : 'light';
         } catch (e) { return 'light'; }
       }
       function resolve(choice) { return choice === 'system' ? (mq && mq.matches ? 'dark' : 'light') : choice; }
@@ -61,6 +61,7 @@
           <div class="docs-theme" role="group" aria-label="Theme">
             <button type="button" class="docs-theme__btn" data-theme-choice="light" aria-pressed="false">Light</button>
             <button type="button" class="docs-theme__btn" data-theme-choice="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="docs-theme__btn" data-theme-choice="gloria" aria-pressed="false">Gloria</button>
             <button type="button" class="docs-theme__btn" data-theme-choice="system" aria-pressed="false">System</button>
           </div>
           <button class="nav__hamburger" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">

@@ -1,4 +1,4 @@
-/*! Hope Design System v2.33.2 (@renanmoura/hope-css) · js/line-chart.js */
+/*! Hope Design System v2.34.0 (@renanmoura/hope-css) · js/line-chart.js */
 /* Hope DS: js/line-chart.js
    Draws the plot of css/components/line-chart.css from the data-value of each item of .line-chart__labels, for every
    [data-line-chart]. The plot is decorative (aria-hidden); the list keeps the values readable without this script.

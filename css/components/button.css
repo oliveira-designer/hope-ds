@@ -69,13 +69,13 @@
 
 /* Primary */
 .btn--primary {
-  background-color: var(--color-bg-neutral-default);
+  background-color: var(--color-bg-primary);
   color: var(--color-text-neutral-default);
-  border-color: var(--color-bg-neutral-default);
+  border-color: var(--color-bg-primary);
 }
 .btn--primary:hover {
-  background-color: var(--color-bg-neutral-hover);
-  border-color: var(--color-bg-neutral-hover);
+  background-color: var(--color-bg-primary-hover);
+  border-color: var(--color-bg-primary-hover);
   color: var(--color-text-neutral-default);
 }
 
@@ -131,9 +131,9 @@
 
 /* Destructive */
 .btn--destructive {
-  background-color: var(--color-error);
+  background-color: var(--color-bg-danger-default);
   color: var(--color-text-danger-inverse);
-  border-color: var(--color-error);
+  border-color: var(--color-bg-danger-default);
 }
 .btn--destructive:hover {
   background-color: var(--color-bg-danger-hover);

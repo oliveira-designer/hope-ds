@@ -8,7 +8,7 @@
 /* ===== css/tokens.css ===== */
 /* ============================================================
    HOPE DESIGN SYSTEM — tokens.css
-   v2.33.2 · December 2026
+   v2.34.0 · December 2026
    Source of truth: Figma Foundation for VALUES; DESIGN.md
    for prose and rules (GOVERNANCE.md §7)
    ============================================================ */
@@ -56,6 +56,13 @@
   --color-info:        #634590;
   --color-celebrate:   #F5A8C0;
 
+  /* ----------------------------------------------------------
+     COLORS — Gloria Family (Gloria theme)
+     Text on Gloria pink is Ink.
+     ---------------------------------------------------------- */
+  --color-gloria-pink:       #F0147D;
+  --color-gloria-pink-light: #FF6BB5;
+
   /* Contrast variants (Figma Foundation v2.2): same hue as the
      functional color, adjusted so text passes WCAG 1.4.3 (4.5:1). */
   --color-success-deep: #2A7347;  /* success text on light: 5.77:1 on white */
@@ -67,16 +74,16 @@
   /* ----------------------------------------------------------
      COLORS — Night Family (dark-mode ramp)
      ---------------------------------------------------------- */
-  --color-night-800:          #242438;
-  --color-night-700:          #2E2E40;
-  --color-night-600:          #4A4A60;
-  --color-night-400:          #9090A8;
-  --color-night-300:          #B4B4C8;
+  --color-night-800:          #18181B;
+  --color-night-700:          #222226;
+  --color-night-600:          #3A3A40;
+  --color-night-400:          #8E8E98;
+  --color-night-300:          #B8B8C0;
   --color-night-accent-hover: #FFD96B;
   --color-night-aurora-soft:  #2A2618;
   --color-night-success-soft: #162418;
   --color-night-error-soft:   #261616;
-  --color-night-500:          #69697E;  /* disabled text/icon/stroke and control outline in dark mode */
+  --color-night-500:          #6B6B75;  /* disabled text/icon/stroke and control outline in dark mode */
   --color-night-warning-soft: #2A1E10;
   --color-night-info-soft:    #1E182A;
 
@@ -85,10 +92,10 @@
      ---------------------------------------------------------- */
   --color-bg:            var(--color-cloud);
   --color-bg-alt:        var(--color-surface);
-  --color-bg-inverse:    var(--color-abyss);
+  --color-bg-inverse:    var(--color-ink);
   --color-border:        var(--color-border-base);
   --color-border-strong: var(--color-muted);
-  --color-border-input:  var(--color-night-400);  /* Figma Border/Utilities/Input: 3.12:1 on white (WCAG 1.4.11); --color-border is 1.29:1 */
+  --color-border-input:  var(--color-night-400);  /* Figma Border/Utilities/Input: 3.24:1 on white (WCAG 1.4.11); --color-border is 1.29:1 */
   --color-text-1:        var(--color-ink);
   --color-text-2:        var(--color-shadow);
   --color-text-3:        var(--color-muted);
@@ -154,7 +161,11 @@
   --color-bg-tertiary:            rgba(13, 13, 15, 0.10);   /* Ink at 10%: Secondary fill, neutral Badge and Tag. Works on bg and bg-alt (about 1.24:1 against either) */
   --color-text-neutral-default:   var(--color-cloud);
 
-  --color-bg-brand-secondary:     var(--color-sky);
+  /* Primary action fill (Figma Background/Primary). Only the primary Button uses it; its label is --color-text-neutral-default. */
+  --color-bg-primary:             var(--color-ink);
+  --color-bg-primary-hover:       var(--color-shadow);
+
+  --color-bg-brand-secondary:    var(--color-sky);
   --color-bg-brand-tertiary:      rgba(232, 240, 249, 0.40);  /* Sky at 40%. Reserved: no component uses it yet */
   --color-text-brand-secondary:   var(--color-deep);
 
@@ -164,7 +175,7 @@
   --color-bg-neutral-secondary:   var(--color-night-800);  /* was Surface; Foundation rename 2026-11-20 */
   --color-text-neutral-secondary: var(--color-night-300);  /* was Muted; Foundation rename 2026-11-20 */
 
-  --color-bg-brand-strong:        var(--color-abyss);
+  --color-bg-brand-strong:        var(--color-ink);
   --color-border-accent-default:   var(--color-solar);
   --color-text-brand-strong-inverse:   var(--color-cloud);
 
@@ -174,18 +185,19 @@
      FOUNDATION RENAME 2026-11-20 — new semantic tokens
      Grammar: Property/Role/Level[ Modifier]. Level: Default, Secondary,
      Tertiary, Strong. Inverse = text/icon/border on the role's contrasting
-     fill. Values below are the Light value; dark mode is parked, so the
-     dark block does not override them yet unless stated.
+     fill. Values below are the Light value; the dark and Gloria blocks
+     override the ones that change. The Neutral tertiary and border
+     tokens have the same value in every theme (Figma).
      ---------------------------------------------------------- */
   /* Neutral */
-  --color-bg-neutral-tertiary:    var(--color-night-700);  /* TODO dark mode */
+  --color-bg-neutral-tertiary:    var(--color-night-700);
   --color-bg-neutral-inverse:     #ffffff;
-  --color-text-neutral-tertiary:  var(--color-night-400);  /* TODO dark mode */
+  --color-text-neutral-tertiary:  var(--color-night-400);
   --color-text-neutral-inverse:   #0d0d0f;
-  --color-border-neutral-default: var(--color-night-700);  /* TODO dark mode */
-  --color-border-neutral-strong:  var(--color-night-500);  /* TODO dark mode */
+  --color-border-neutral-default: var(--color-night-700);
+  --color-border-neutral-strong:  var(--color-night-500);
 
-  /* Brand. Light and Dark values from the Foundation snapshot of 2026-11-20 (dark overrides in [data-theme="dark"]) */
+  /* Brand. Theme values in [data-theme="dark"] and [data-theme="gloria"] */
   --color-bg-brand-default:       var(--color-anchor);
   --color-bg-brand-hover:         var(--color-deep);
   --color-text-brand-inverse:     var(--color-cloud);
@@ -197,9 +209,9 @@
 
   /* Danger and Positive */
   --color-bg-danger-default:      var(--color-error);
-  --color-bg-danger-hover:        var(--color-error-deep); /* TODO dark mode */
+  --color-bg-danger-hover:        var(--color-error-deep);
   --color-text-danger-inverse:    var(--color-cloud);
-  --color-bg-positive-default:    var(--color-success);
+  --color-bg-positive-default:    var(--color-success-deep);
   --color-text-positive-inverse:  var(--color-cloud);
 
   /* Focus ring (outline, all interactive components) */
@@ -413,24 +425,27 @@
 
 /* ----------------------------------------------------------
    DARK MODE — enabled via data-theme="dark"
+   The Gloria theme (data-theme="gloria") starts from these same
+   values and overrides the pink ones in the block below.
    ---------------------------------------------------------- */
-[data-theme="dark"] {
+[data-theme="dark"],
+[data-theme="gloria"] {
   --color-bg-accent-tertiary:   var(--color-night-aurora-soft);   /* 7.7:1 on #B4B4C8 */
   --color-bg-positive-secondary: var(--color-night-success-soft);  /* 8.3:1 on #B4B4C8 */
   --color-bg-danger-secondary:   var(--color-night-error-soft);    /* 8.9:1 on #B4B4C8 */
 
-  --color-bg:            var(--color-abyss);
-  --color-bg-alt:        var(--color-night-800);
+  --color-bg:            var(--color-night-800);
+  --color-bg-alt:        var(--color-ink);
   --color-bg-inverse:    var(--color-cloud);
   --color-border:        var(--color-night-700);
-  --color-border-strong: var(--color-night-500);  /* 3.19:1 on abyss (WCAG 1.4.11) */
-  --color-border-input:  var(--color-night-500);  /* Figma Border/Utilities/Input: 3.19:1 on abyss (WCAG 1.4.11) */
+  --color-border-strong: var(--color-night-500);  /* 3.36:1 on --color-bg (WCAG 1.4.11) */
+  --color-border-input:  var(--color-night-500);  /* Figma Border/Utilities/Input: 3.36:1 on --color-bg (WCAG 1.4.11) */
   --color-text-1:        var(--color-cloud);
   --color-text-2:        var(--color-night-300);
-  --color-text-3:        var(--color-night-400);  /* WCAG AA: 4.6:1 on dark mode cards */
+  --color-text-3:        var(--color-night-400);  /* WCAG AA: 5.46:1 on --color-bg */
   --color-text-inverse:  var(--color-ink);
-  --color-text-brand-default:          var(--color-solar);
-  --color-text-brand-hover:    var(--color-night-accent-hover);
+  --color-text-brand-default:          var(--color-cloud);  /* links are underlined in this theme (css/reset.css) */
+  --color-text-brand-hover:    var(--color-night-300);
   --color-border-focus-ring:    var(--color-solar);
   --color-accent:               var(--color-solar);
 
@@ -440,16 +455,21 @@
   --color-border-disabled-default:   var(--color-night-700);
 
   --color-bg-scrim: rgba(0, 0, 0, 0.65);
+  --color-bg-scrim-strong: rgba(0, 0, 0, 0.88);
 
-  --color-bg-warning-secondary:  var(--color-night-aurora-soft);
+  --color-bg-warning-secondary: var(--color-night-aurora-soft);
   --color-text-warning-default:     var(--color-solar);
   --color-bg-info-secondary:     var(--color-night-info-soft);
   --color-text-info-default:        var(--color-info-light);
   --color-text-positive-default:     var(--color-success);
   --color-text-danger-default:       var(--color-error-light);
   --color-border-danger-default:     var(--color-error-light);
+  --color-border-info-default:       var(--color-info-light);
 
-  --color-bg-neutral-default:     var(--color-cloud);
+  --color-bg-primary:             var(--color-solar);
+  --color-bg-primary-hover:       var(--color-daybreak);
+
+  --color-bg-neutral-default:    var(--color-cloud);
   --color-bg-neutral-hover:       var(--color-border-base);
   --color-bg-tertiary:            rgba(255, 255, 255, 0.10);
   --color-text-neutral-default:   var(--color-ink);
@@ -457,15 +477,15 @@
   --color-bg-neutral-inverse:     #0d0d0f;
   --color-text-neutral-inverse:   #ffffff;
 
-  /* Foundation 2026-11-20 Dark values (Semantic collection, Dark mode) */
+  /* Foundation Dark values (Semantic collection, Dark mode) */
   --color-bg-brand-default:       var(--color-tide);
-  --color-bg-brand-hover:         var(--color-anchor);
+  --color-bg-brand-hover:         var(--color-sky);
   --color-text-brand-inverse:     var(--color-ink);
-  --color-bg-accent-default:      var(--color-daybreak);
-  --color-bg-accent-hover:        var(--color-solar);
+  --color-bg-accent-default:      var(--color-solar);
+  --color-bg-accent-hover:        var(--color-daybreak);
   --color-text-accent-inverse:    var(--color-ink);
-  --color-bg-danger-default:      var(--color-night-error-soft);
-  --color-bg-positive-default:    var(--color-night-success-soft);
+  --color-bg-danger-default:      var(--color-error);
+  --color-bg-positive-default:    var(--color-success-deep);
   --color-text-positive-inverse:  var(--color-cloud);
   --color-text-danger-inverse:    var(--color-cloud);
 
@@ -479,14 +499,44 @@
   --color-bg-neutral-secondary:   var(--color-night-800);
   --color-text-neutral-secondary: var(--color-night-300);
 
-  --color-bg-icon-chip: rgba(245, 200, 66, 0.14);
+  --color-bg-icon-chip: rgba(245, 200, 66, 0.15);
 
-  --color-material-bg:                rgba(26, 26, 46, 0.52);
-  --color-material-border:            rgba(74, 74, 96, 0.32);
+  --color-material-bg:                rgba(24, 24, 27, 0.52);
+  --color-material-border:            rgba(58, 58, 64, 0.32);
   --color-material-border-hover:      rgba(245, 200, 66, 0.30);
   --color-material-shadow-drop:       0 4px 16px rgba(0, 0, 0, 0.22);
   --color-material-shadow-drop-hover: 0 12px 32px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(245, 200, 66, 0.10);
   --color-material-shadow-inset:      rgba(255, 255, 255, 0.05);
+}
+
+/* ----------------------------------------------------------
+   GLORIA THEME — enabled via data-theme="gloria"
+   Only what differs from Dark. Surfaces, neutrals and status
+   colors come from the block above; Warning stays Solar.
+   ---------------------------------------------------------- */
+[data-theme="gloria"] {
+  --color-bg-primary:             var(--color-gloria-pink);
+  --color-bg-primary-hover:       var(--color-gloria-pink-light);
+
+  --color-border-focus-ring:      var(--color-gloria-pink);
+  --color-accent:                 var(--color-gloria-pink);
+  --color-text-brand-default:     var(--color-gloria-pink-light);
+  --color-text-brand-secondary:   var(--color-gloria-pink-light);
+  --color-text-accent-default:    var(--color-gloria-pink-light);
+
+  --color-bg-brand-default:       var(--color-gloria-pink);
+  --color-bg-brand-hover:         var(--color-gloria-pink-light);
+  --color-bg-brand-secondary:     rgba(240, 20, 125, 0.16);
+  --color-bg-brand-tertiary:      rgba(240, 20, 125, 0.10);
+  --color-bg-accent-default:      var(--color-gloria-pink);
+  --color-bg-accent-hover:        var(--color-gloria-pink-light);
+  --color-bg-accent-secondary:    rgba(240, 20, 125, 0.15);
+  --color-bg-accent-tertiary:     rgba(240, 20, 125, 0.10);
+  --color-border-accent-default:  var(--color-gloria-pink);
+  --color-bg-icon-chip:           rgba(240, 20, 125, 0.15);
+
+  --color-material-border-hover:      rgba(240, 20, 125, 0.30);
+  --color-material-shadow-drop-hover: 0 12px 32px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(240, 20, 125, 0.10);
 }
 
 /* ----------------------------------------------------------
@@ -516,7 +566,8 @@
     --color-material-border:       var(--color-border-base);
     --color-material-border-hover: var(--color-border-strong);
   }
-  [data-theme="dark"] {
+  [data-theme="dark"],
+  [data-theme="gloria"] {
     --blur-glass:                  none;
     --color-material-bg:           var(--color-night-800);
     --color-material-border:       var(--color-night-700);
@@ -603,6 +654,9 @@ a {
   transition: color var(--duration-normal) var(--ease-out);
 }
 a:hover { color: var(--color-text-brand-hover); }
+/* Dark and Gloria: the link color is too close to the text to tell a link apart by color, so plain links are underlined.
+   Components give their anchors a class and keep their own look. */
+:where([data-theme="dark"], [data-theme="gloria"]) a:not([class]) { text-decoration: underline; }
 a:focus-visible {
   outline: var(--focus-ring-width) solid var(--color-border-focus-ring);
   outline-offset: var(--focus-ring-gap);
@@ -1527,13 +1581,6 @@ p { max-width: 70ch; }
   --answer-choice-border-color: var(--color-border);
 }
 
-/* Dark mode: --color-bg-danger-default becomes --color-night-error-soft, close to the row background, so the marker would lose
-   contrast. The marker uses --color-error-light with Ink text. To check in Figma. */
-[data-theme='dark'] .answer-choice--incorrect {
-  --answer-choice-marker-bg: var(--color-error-light);
-  --answer-choice-marker-fg: var(--color-ink);
-}
-
 /* Reduced motion: no slide or press, only the color change (tokens.css already shortens the durations). */
 @media (prefers-reduced-motion: reduce) {
   .answer-choice:has(.answer-choice__input:enabled):hover,
@@ -1796,7 +1843,7 @@ p { max-width: 70ch; }
   width: calc(var(--bar-value) * 1%);
   height: 100%;
   border-radius: var(--radius-xs);
-  background-color: var(--color-anchor);
+  background-color: var(--color-bg-brand-default);
 }
 
 .bar-row__value {
@@ -2279,13 +2326,13 @@ p { max-width: 70ch; }
 
 /* Primary */
 .btn--primary {
-  background-color: var(--color-bg-neutral-default);
+  background-color: var(--color-bg-primary);
   color: var(--color-text-neutral-default);
-  border-color: var(--color-bg-neutral-default);
+  border-color: var(--color-bg-primary);
 }
 .btn--primary:hover {
-  background-color: var(--color-bg-neutral-hover);
-  border-color: var(--color-bg-neutral-hover);
+  background-color: var(--color-bg-primary-hover);
+  border-color: var(--color-bg-primary-hover);
   color: var(--color-text-neutral-default);
 }
 
@@ -2341,9 +2388,9 @@ p { max-width: 70ch; }
 
 /* Destructive */
 .btn--destructive {
-  background-color: var(--color-error);
+  background-color: var(--color-bg-danger-default);
   color: var(--color-text-danger-inverse);
-  border-color: var(--color-error);
+  border-color: var(--color-bg-danger-default);
 }
 .btn--destructive:hover {
   background-color: var(--color-bg-danger-hover);
@@ -3725,7 +3772,7 @@ p { max-width: 70ch; }
 
 .line-chart__line {
   fill: none;
-  stroke: var(--color-anchor);
+  stroke: var(--color-bg-brand-default);
   stroke-width: 2;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -3735,7 +3782,7 @@ p { max-width: 70ch; }
   position: absolute;
   width: var(--space-2);
   height: var(--space-2);
-  background-color: var(--color-anchor);
+  background-color: var(--color-bg-brand-default);
   border-radius: var(--radius-pill);
   transform: translate(-50%, 50%);
 }

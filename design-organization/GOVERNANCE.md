@@ -1,6 +1,8 @@
 # GOVERNANCE.md
 # Hope Design System — Regras de Evolução
-# Versão 1.12.0 · dezembro de 2026
+# Versão 1.13.0 · dezembro de 2026
+
+**Changelog v1.13.0 (MINOR, 17/12/2026)**: a seção 12 ganha a subseção 12.9, "Temas": Light, Dark e Gloria como modos da coleção Semantic. Registra as decisões do Renan sobre o Dark (preto neutro, Solar na ação primária), o tema Gloria, a saída do modo SigmaMD e do Abismo da camada semântica.
 
 **Changelog v1.12.0 (MINOR, 14/12/2026)**: a seção 12 ganha a subseção 12.8, "Borda e sombra": o Hope é flat por padrão, borda só quando for a única forma de mostrar um limite ou um estado, sombra só em quem flutua sobre o conteúdo. Decisão do Renan de 14/12/2026, na revisão da paleta e dos acentos (Tinta como cor da ação).
 
@@ -585,6 +587,17 @@ Decisão do Renan de 14/12/2026. O Hope é flat por padrão.
 - **Não usa:** Card, Modal e Bottom Sheet (o scrim já separa), imagem do Lightbox. A variante Elevated do Card foi removida; a variante `Gray` (fundo `Background/Default/Secondary`, sem borda nem sombra) a substitui.
 
 **Fill translúcido.** `Background/Default/Tertiary` (`--color-bg-tertiary`): Tinta a 10% no Light, branco a 10% no Dark. É o fill do Button e do Icon Button Secondary, da Tag e do Badge Neutral, porque escurece (ou clareia) o fundo onde está e funciona sobre `Background/Default/Default` e `Background/Default/Secondary` (cerca de 1,24:1 contra qualquer um dos dois). O Secondary não usa mais `Background/Default/Secondary`, que dava 1,07:1 contra o branco.
+
+### 12.9 Temas
+
+Decisões do Renan de 17/12/2026.
+
+- **Três temas, um conjunto de tokens.** Light (`:root`), Dark (`[data-theme="dark"]`) e Gloria (`[data-theme="gloria"]`) são modos da coleção Semantic. Componente não tem regra por tema: o que muda é o valor do token.
+- **Dark é preto neutro.** Fundo Night/800, fundo alternativo Tinta, sem azul. Link branco e sublinhado. O foco continua Solar.
+- **Ação primária tem token próprio.** `Background/Primary/Default` e `/Hover` (`--color-bg-primary`, `--color-bg-primary-hover`): Tinta no Light, Solar no Dark, rosa no Gloria. Só o botão primário usa. `Background/Neutral/*` continua neutro (branco no Dark) para Checkbox, Radio, Switch e afins.
+- **Gloria** parte do Dark e troca Solar e Âncora por rosa (#F0147D). Texto sobre rosa é Tinta. Warning continua Solar.
+- **Abismo** fica só como primitivo: fundos inversos e de marca forte usam Tinta.
+- **SigmaMD** saiu do Figma Foundation por não ter uso, e saiu dos docs do código.
 
 ---
 

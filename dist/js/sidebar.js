@@ -1,4 +1,4 @@
-/*! Hope Design System v2.33.2 (@renanmoura/hope-css) · js/sidebar.js */
+/*! Hope Design System v2.34.0 (@renanmoura/hope-css) · js/sidebar.js */
 /* Hope DS: js/sidebar.js
    Progressive behavior for css/components/sidebar.css. Without this file the sidebar still works as plain navigation: every
    submenu stays as the markup sets it, and the links go where they point.

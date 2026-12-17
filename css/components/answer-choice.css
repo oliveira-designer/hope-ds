@@ -196,13 +196,6 @@
   --answer-choice-border-color: var(--color-border);
 }
 
-/* Dark mode: --color-bg-danger-default becomes --color-night-error-soft, close to the row background, so the marker would lose
-   contrast. The marker uses --color-error-light with Ink text. To check in Figma. */
-[data-theme='dark'] .answer-choice--incorrect {
-  --answer-choice-marker-bg: var(--color-error-light);
-  --answer-choice-marker-fg: var(--color-ink);
-}
-
 /* Reduced motion: no slide or press, only the color change (tokens.css already shortens the durations). */
 @media (prefers-reduced-motion: reduce) {
   .answer-choice:has(.answer-choice__input:enabled):hover,

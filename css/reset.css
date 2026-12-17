@@ -76,6 +76,9 @@ a {
   transition: color var(--duration-normal) var(--ease-out);
 }
 a:hover { color: var(--color-text-brand-hover); }
+/* Dark and Gloria: the link color is too close to the text to tell a link apart by color, so plain links are underlined.
+   Components give their anchors a class and keep their own look. */
+:where([data-theme="dark"], [data-theme="gloria"]) a:not([class]) { text-decoration: underline; }
 a:focus-visible {
   outline: var(--focus-ring-width) solid var(--color-border-focus-ring);
   outline-offset: var(--focus-ring-gap);

@@ -4,7 +4,7 @@
 //
 // Reads css/tokens.css for NAMES, GROUP banners and trailing notes. VALUES come
 // from the browser: Playwright loads tokens.css and reads getComputedStyle under
-// data-theme="light" and "dark", so var() alias chains are already resolved.
+// data-theme="light", "dark" and "gloria", so var() alias chains are already resolved.
 //
 // Then compares each token with the Figma snapshot in docs/data/figma-tokens.json
 // (matched by cssName) and writes:
@@ -48,6 +48,7 @@ const TEXT_STYLES_JSON = path.join(OUT_DIR, 'data', 'figma-text-styles.json');
 const GROUP_LABELS = {
   'colors-solar-family': 'Solar',
   'colors-anchor-family': 'Anchor',
+  'colors-gloria-family-gloria-theme': 'Gloria',
   'colors-neutrals': 'Neutrals',
   'colors-functional': 'Functional',
   'colors-night-family-dark-mode-ramp': 'Night',
@@ -198,7 +199,9 @@ const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 function parseTokens(css) {
   const rules = splitRules(css);
   const base = rules.find((r) => r.prelude === ':root');
-  const dark = rules.find((r) => r.prelude === '[data-theme="dark"]');
+  // The dark block is shared with Gloria ([data-theme="dark"], [data-theme="gloria"]); the Gloria block holds only its overrides.
+  const selectors = (r) => r.prelude.split(',').map((x) => x.trim());
+  const dark = rules.find((r) => selectors(r).includes('[data-theme="dark"]'));
   const reduced = rules.find((r) => /prefers-reduced-transparency/.test(r.prelude));
   if (!base || !dark) throw new MalformedData('tokens.css: expected a top-level :root and [data-theme="dark"] block');
 
@@ -315,7 +318,7 @@ async function resolveAll(browser, cssText, names) {
   await page.setContent('<!doctype html><html><head></head><body></body></html>');
   await page.addStyleTag({ content: cssText });
   const out = {};
-  for (const theme of ['light', 'dark']) {
+  for (const theme of ['light', 'dark', 'gloria']) {
     out[theme] = await page.evaluate(
       ([t, list]) => {
         document.documentElement.setAttribute('data-theme', t);
@@ -604,7 +607,7 @@ const acceptedTitle = (a) => `Accepted divergence: ${a.reason} Decided by ${a.de
 
 // First color found in a CSS value (a shadow keeps its first layer's color).
 function cssColor(ct, mode) {
-  const v = mode === 'dark' ? ct.dark : ct.light;
+  const v = ct[mode];
   if (!v) return null;
   if (ct.kind === 'color') return parseColor(v);
   if (ct.kind === 'shadow') {
@@ -645,14 +648,14 @@ const firstFamily = (v) => (v || '').split(',')[0].trim().replace(/^['"]|['"]$/g
 // rows: [{ mode, figma, css, ok (true | false | null), note }]
 function compareToken(ft, ct, rootPx) {
   const rows = [];
-  const modeMap = { Primitives: [['Value', 'light']], Semantic: [['Light', 'light'], ['Dark', 'dark']], Typography: [['Desktop', 'light'], ['Mobile', 'light']] }[ft.collection] || [];
+  const modeMap = { Primitives: [['Value', 'light']], Semantic: [['Light', 'light'], ['Dark', 'dark'], ['Gloria', 'gloria']], Typography: [['Desktop', 'light'], ['Mobile', 'light']] }[ft.collection] || [];
   for (const [mode, cssMode] of modeMap) {
     const fv = ft.modes[mode];
     if (fv === undefined) continue;
     if (ft.type === 'COLOR') {
       const f = parseColor(fv);
       const c = cssColor(ct, cssMode);
-      if (!c) rows.push({ mode, figma: colorHex(f), css: cssMode === 'dark' ? ct.dark : ct.light, ok: null, note: 'CSS value is not a color' });
+      if (!c) rows.push({ mode, figma: colorHex(f), css: ct[cssMode], ok: null, note: 'CSS value is not a color' });
       else rows.push({ mode, figma: colorHex(f), css: colorHex(c), ok: colorsEqual(f, c), note: ct.kind === 'shadow' ? 'first shadow layer color' : '' });
     } else if (ft.type === 'FLOAT') {
       const c = cssFloat(ct, mode, rootPx);
@@ -668,9 +671,6 @@ function compareToken(ft, ct, rootPx) {
       const c = firstFamily(ct.light);
       rows.push({ mode, figma: fv, css: c, ok: c === fv, note: 'first family' });
     }
-  }
-  if (ft.collection === 'Semantic' && ft.modes.SigmaMD !== undefined) {
-    rows.push({ mode: 'SigmaMD', figma: colorHex(parseColor(ft.modes.SigmaMD)), css: '', ok: null, note: 'displayed only, not compared' });
   }
   let status = 'uncompared';
   if (rows.some((r) => r.ok === false)) status = 'mismatch';
@@ -755,17 +755,17 @@ function tokenRowHeader(t) {
 function groupTable(g, d) {
   const toks = g.tokens.map((name) => d.byName[name]);
   const hasColor = toks.some((t) => t.kind === 'color');
-  const valueOnly = !hasColor && toks.every((t) => t.dark === t.light && !t.darkOverride);
+  const valueOnly = !hasColor && toks.every((t) => t.dark === t.light && t.gloria === t.light && !t.darkOverride);
   const numeric = valueOnly && toks.every((t) => NUMERIC_KINDS.has(t.kind));
   const cols = valueOnly
     ? [{ label: 'Token' }, { label: 'Value', end: numeric }, { label: 'Figma' }, { label: 'CSS (computed)' }, { label: 'Status' }]
-    : [{ label: 'Token' }, { label: 'Light' }, { label: 'Dark' }, { label: 'Figma' }, { label: 'CSS (computed)' }, { label: 'Status' }];
+    : [{ label: 'Token' }, { label: 'Light' }, { label: 'Dark' }, { label: 'Gloria' }, { label: 'Figma' }, { label: 'CSS (computed)' }, { label: 'Status' }];
   const rows = toks.map((t) => {
     const cell = (v, muted) => (t.kind === 'color' ? colorCell(v, muted) : valueCell(v, muted));
     const same = t.dark === t.light && !t.darkOverride;
     const cells = valueOnly
       ? [tokenRowHeader(t), valueCell(t.light, false), figmaColumn(t), cssColumn(t), statusBadge(t.status, t.acceptedTitle)]
-      : [tokenRowHeader(t), cell(t.light, false), cell(t.dark, same), figmaColumn(t), cssColumn(t), statusBadge(t.status, t.acceptedTitle)];
+      : [tokenRowHeader(t), cell(t.light, false), cell(t.dark, same), cell(t.gloria, t.gloria === t.dark), figmaColumn(t), cssColumn(t), statusBadge(t.status, t.acceptedTitle)];
     return { attrs: `id="${esc(t.name.slice(2))}"${t.status === 'mismatch' ? ' class="docs-row--mismatch"' : ''}`, cells };
   });
   return hopeTable({ id: `tokens-${g.id}-caption`, caption: `${g.label} tokens`, hidden: true, cols, rows });
@@ -776,7 +776,7 @@ function figmaValuesCell(ft) {
     const color = ft.type === 'COLOR' ? parseColor(v) : null;
     const shown = ft.type === 'COLOR' ? colorHex(color) : ft.type === 'FLOAT' ? fmt(v) : v;
     const chip = color ? swatch(colorHex(color), mode) : '';
-    return `<span class="docs-fig${mode === 'SigmaMD' ? ' docs-fig--info' : ''}"><span class="docs-value__tag text-label">${esc(mode)}</span> <code>${esc(shown)}</code>${chip ? ` ${chip}` : ''}</span>`;
+    return `<span class="docs-fig"><span class="docs-value__tag text-label">${esc(mode)}</span> <code>${esc(shown)}</code>${chip ? ` ${chip}` : ''}</span>`;
   });
   return `<span class="docs-value">${parts.join('')}</span>`;
 }
@@ -787,7 +787,7 @@ function tokensBody(d) {
   parts.push(`          <header class="docs-pagehead">
             <p class="text-label text-tertiary">Tokens</p>
             <h1 class="text-h1">Design tokens</h1>
-            <p class="text-body text-secondary docs-lead">${d.tokenCount} custom properties from <code>css/tokens.css</code>, generated by <code>npm run docs:tokens</code>. Light and Dark are the computed values in the browser, so alias chains are already resolved. Figma is canonical for values: the Figma column comes from <code>docs/data/figma-tokens.json</code> (${esc(d.figmaSource)}).</p>
+            <p class="text-body text-secondary docs-lead">${d.tokenCount} custom properties from <code>css/tokens.css</code>, generated by <code>npm run docs:tokens</code>. Light, Dark and Gloria are the computed values in the browser, so alias chains are already resolved. Figma is canonical for values: the Figma column comes from <code>docs/data/figma-tokens.json</code> (${esc(d.figmaSource)}).</p>
           </header>`);
 
   if (d.figma) {
@@ -872,12 +872,11 @@ function tokensBody(d) {
           <section class="docs-section" aria-labelledby="notes-title">
             <h2 class="text-h3" id="notes-title">Reading this page</h2>
             <div class="docs-note">
-              <p><strong>Dark column:</strong> a muted value means the token has no dark override and simply inherits the Light value.</p>
+              <p><strong>Dark column:</strong> a muted value means the token has no dark override and simply inherits the Light value. <strong>Gloria column:</strong> muted means same as Dark.</p>
               <p><strong>Reduced transparency:</strong> four tokens (<code>${d.reducedTokens.map(esc).join('</code>, <code>')}</code>) are redefined under <code>prefers-reduced-transparency: reduce</code>. That is a user setting, not a theme, so the Light and Dark columns show the normal values and the override sits in its own column. It is not compared with Figma.</p>
               <p><strong>Composite values:</strong> <code>--border-*</code> and <code>--blur-glass</code> are shorthands, shown whole and marked composite. Comma and paren values (fonts, <code>clamp()</code>, <code>cubic-bezier()</code>, <code>rgba()</code>) are kept intact.</p>
               <p><strong>Not listed:</strong> ${d.excluded.map((e) => `<code>${esc(e.name)}</code> (${esc(e.reason)})`).join('; ')}.</p>
               <p><strong>Unused:</strong> ${d.unusedCount} tokens below are flagged because nothing outside <code>tokens.css</code> references them and no other token aliases them${d.excluded.some((e) => e.unused) ? '; the excluded URL token is also unused' : ''}.</p>
-              <p><strong>SigmaMD:</strong> a Figma mode kept for display only; it is shown, never compared.</p>
             </div>
           </section>`);
 
@@ -958,6 +957,7 @@ async function main() {
   for (const [name, t] of parsed.tokens) {
     const light = normal.light[name];
     const dark = normal.dark[name];
+    const gloria = normal.gloria[name];
     if (isNonDesignToken(t, light)) {
       excluded.push({ name, reason: 'URL string, not a design token', unused: isUnused(name, corpus, css) });
       continue;
@@ -969,6 +969,7 @@ async function main() {
       declared: t.declared,
       light,
       dark,
+      gloria,
       darkOverride: t.darkDeclared !== null,
       darkDeclared: t.darkDeclared,
       reducedTransparency: reducedResolved && reducedResolved.names.includes(name) ? { light: reducedResolved.light[name], dark: reducedResolved.dark[name] } : null,

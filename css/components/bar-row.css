@@ -67,7 +67,7 @@
   width: calc(var(--bar-value) * 1%);
   height: 100%;
   border-radius: var(--radius-xs);
-  background-color: var(--color-anchor);
+  background-color: var(--color-bg-brand-default);
 }
 
 .bar-row__value {

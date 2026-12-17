@@ -38,13 +38,14 @@ const ICON_CLOSE = '<svg viewBox="0 0 256 256" fill="currentColor" id="iconClose
 
 const STYLESHEETS = ['hope'];
 
-// Theme switch: Light, Dark or System. The site CSS hides #themeToggle (css/site/header.css), so the
+// Theme switch: Light, Dark, Gloria or System. The site CSS hides #themeToggle (css/site/header.css), so the
 // docs use their own control. It drives the same mechanism the CSS already uses for dark mode:
 // the data-theme attribute on <html> (tokens.css `[data-theme="dark"]`). System resolves with
 // matchMedia in JS, because the CSS has no prefers-color-scheme rules.
 const THEME_SWITCH = `<div class="docs-theme" role="group" aria-label="Theme">
             <button type="button" class="docs-theme__btn" data-theme-choice="light" aria-pressed="false">Light</button>
             <button type="button" class="docs-theme__btn" data-theme-choice="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="docs-theme__btn" data-theme-choice="gloria" aria-pressed="false">Gloria</button>
             <button type="button" class="docs-theme__btn" data-theme-choice="system" aria-pressed="false">System</button>
           </div>`;
 
@@ -61,7 +62,7 @@ const THEME_BOOT = `<script>
         if (current) return current;
         try {
           var v = localStorage.getItem(KEY);
-          return v === 'dark' || v === 'system' ? v : 'light';
+          return v === 'dark' || v === 'gloria' || v === 'system' ? v : 'light';
         } catch (e) { return 'light'; }
       }
       function resolve(choice) { return choice === 'system' ? (mq && mq.matches ? 'dark' : 'light') : choice; }
